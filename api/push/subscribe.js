@@ -80,10 +80,17 @@ export default async function handler(req, res) {
     );
 
     if (!response.ok) {
-      return res.status(500).json({
-        error: 'Failed to save subscription'
-      });
-    }
+  const details = await response.json().catch(() => ({}));
+
+  console.error('Supabase save error:', {
+    status: response.status,
+    code: details.code
+  });
+
+  return res.status(500).json({
+    error: 'Failed to save subscription'
+  });
+}
 
     return res.status(200).json({
       success: true
