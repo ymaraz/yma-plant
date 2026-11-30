@@ -90,6 +90,12 @@ export default async function handler(req, res) {
     });
 
   } catch (error) {
+    console.error('Push subscribe error:', {
+      name: error.name,
+      message: error.message,
+      code: error.cause?.code
+    });
+
     return res.status(500).json({
       error: 'Server error'
     });
