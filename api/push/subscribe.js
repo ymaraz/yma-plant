@@ -74,7 +74,8 @@ export default async function handler(req, res) {
           user_id: user.id,
           endpoint: sub.endpoint,
           p256dh: sub.keys.p256dh,
-          auth: sub.keys.auth
+          auth: sub.keys.auth,
+          lang: ['he', 'en', 'th'].includes(req.body?.lang) ? req.body.lang : 'he'
         })
       }
     );
