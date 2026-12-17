@@ -44,6 +44,15 @@ function summary(count, lang) {
   return `יש לך ${count} התראות חדשות`;
 }
 
+// Apple rejects the VAPID token unless the subject is a clean mailto: address or https URL.
+function vapidSubject(value) {
+  const s = String(value || '').trim();
+  if (/^https:\/\/[^\s]+$/.test(s)) return s;
+  const mail = s.replace(/^mailto:\s*/i, '').replace(/[<>\s]/g, '');
+  if (/^[^@]+@[^@]+\.[a-z]{2,}$/i.test(mail) && !/localhost$/i.test(mail)) return 'mailto:' + mail;
+  return 'https://yma-plant.vercel.app';
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST' && req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -111,7 +120,7 @@ export default async function handler(req, res) {
     }
 
     const subs = await subsResponse.json();
-    webpush.setVapidDetails(subject, publicKey, privateKey);
+    webpush.setVapidDetails(vapidSubject(subject), publicKey.trim(), privateKey.trim());
 
     let sent = 0;
     let failed = 0;
