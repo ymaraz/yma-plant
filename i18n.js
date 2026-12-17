@@ -16,13 +16,14 @@ var HEB=/[\u0590-\u05FF]/;
 function tr(s){if(!s||!HEB.test(s))return s;s=String(s);for(var i=0;i<PAT.length;i++)s=s.replace(PAT[i][0],PAT[i][1][li]);return s.replace(rx,function(m){return D[m][li]})}
 window.ymaTr=tr;
 var ATTR=['placeholder','title','aria-label'];
+function trAttrs(n){for(var i=0;i<ATTR.length;i++){var a=n.getAttribute(ATTR[i]);if(a&&HEB.test(a)){var ta=tr(a);if(ta!==a)n.setAttribute(ATTR[i],ta)}}}
 function trNode(n){if(n.nodeType===3){var p=n.parentNode;if(!p||p.nodeName==='SCRIPT'||p.nodeName==='STYLE'||p.nodeName==='TEXTAREA')return;var v=n.nodeValue,t=tr(v);if(t!==v)n.nodeValue=t;return}
 if(n.nodeType!==1||n.nodeName==='SCRIPT'||n.nodeName==='STYLE')return;
-for(var i=0;i<ATTR.length;i++){var a=n.getAttribute(ATTR[i]);if(a&&HEB.test(a))n.setAttribute(ATTR[i],tr(a))}
+trAttrs(n);
 if(n.nodeName==='INPUT'&&(n.type==='button'||n.type==='submit')&&HEB.test(n.value))n.value=tr(n.value);
 for(var c=n.firstChild;c;c=c.nextSibling)trNode(c)}
 trNode(document.body);
-new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='childList'){for(var j=0;j<m.addedNodes.length;j++)trNode(m.addedNodes[j])}else trNode(m.target)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='childList'){for(var j=0;j<m.addedNodes.length;j++)trNode(m.addedNodes[j])}else if(m.type==='attributes'){if(m.target.nodeType===1)trAttrs(m.target)}else trNode(m.target)}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
 ['toLocaleDateString','toLocaleString','toLocaleTimeString'].forEach(function(f){var o=Date.prototype[f];Date.prototype[f]=function(l,op){return o.call(this,l==='he-IL'?LOC:l,op)}});
 ['alert','confirm','prompt'].forEach(function(f){var o=window[f];window[f]=function(m,d){return o.call(window,tr(String(m==null?'':m)),d)}});
 var ow=Document.prototype.write;Document.prototype.write=function(){var a=[].slice.call(arguments);if(this!==document)a=a.map(function(x){return tr(String(x)).replace('lang="he" dir="rtl"','lang="'+L+'" dir="ltr"')});return ow.apply(this,a)};
