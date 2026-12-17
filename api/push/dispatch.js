@@ -115,6 +115,7 @@ export default async function handler(req, res) {
 
     let sent = 0;
     let failed = 0;
+    const errors = [];
     const expired = [];
 
     for (const sub of subs) {
@@ -138,6 +139,7 @@ export default async function handler(req, res) {
           sent++;
         } catch (error) {
           failed++;
+          errors.push({ host: new URL(sub.endpoint).host, status: error.statusCode, reason: String(error.body || '').slice(0, 120) });
           if (error.statusCode === 404 || error.statusCode === 410) {
             expired.push(sub.endpoint);
             break;
@@ -159,7 +161,8 @@ export default async function handler(req, res) {
       claimed: rows.length,
       sent,
       failed,
-      removed: expired.length
+      removed: expired.length,
+      errors
     });
   } catch (error) {
     console.error('Push dispatch server error:', error.name);
