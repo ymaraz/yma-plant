@@ -929,4 +929,14 @@ const opts=document.querySelector('#printChoices .print-options');if(opts)new Mu
 const prevTab=tab;tab=function(t){const r=prevTab(t);if(t==='reports'){D=null;setView(VIEW)}return r};document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>tab(x.dataset.tab));
 setView(VIEW);window.__rv={setView,load,shipRows,palRows,genRows};
 })();
+(function(){
+const LBL={'המשק':'עבודות בשדה','ניהול':'נתונים','אריזה':'עבודה בבית אריזה'};
+let C=[];try{C=JSON.parse(localStorage.getItem('ymaNavCollapsed')||'[]')}catch(e){}if(!Array.isArray(C))C=[];
+const css=document.createElement('style');css.textContent='#mainNav .nav-group.ng{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none;border-radius:8px;padding:4px 6px;margin-inline:4px}#mainNav .nav-group.ng[hidden]{display:none}#mainNav .nav-group.ng:hover{background:var(--tint,#eef3ee)}#mainNav .nav-group.ng:focus-visible{outline:2px solid var(--primary,#2d7a4b)}#mainNav .ng-t{flex:1}#mainNav .ng-ar{display:inline-flex;transition:transform .15s}#mainNav .nav-group.ng[aria-expanded=false] .ng-ar{transform:rotate(90deg)}#mainNav button.ng-hide:not(.active){display:none!important}.nav-compact #mainNav button.ng-hide:not(.hidden){display:flex!important}';document.head.appendChild(css);
+const AR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function save(){try{localStorage.setItem('ymaNavCollapsed',JSON.stringify(C))}catch(e){}}
+function apply(){const nav=$('mainNav');if(!nav)return;nav.querySelectorAll('[data-nav-group]').forEach(h=>{const g=NAV_GROUPS[Number(h.dataset.navGroup)];if(!g)return;const key=g[0];if(!h.classList.contains('ng')){h.classList.add('ng');h.removeAttribute('aria-hidden');h.setAttribute('role','button');h.tabIndex=0;h.innerHTML='<span class="ng-t"></span><span class="ng-ar">'+AR+'</span>';h.querySelector('.ng-t').textContent=LBL[key]||key;const tog=()=>{C=C.includes(key)?C.filter(x=>x!==key):[...C,key];save();apply()};h.addEventListener('click',tog);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}})}const shut=C.includes(key);h.setAttribute('aria-expanded',String(!shut));h.title=shut?'פתח':'סגור';for(const k of g[1]){const b=nav.querySelector('button[data-tab="'+k+'"]');if(b)b.classList.toggle('ng-hide',shut)}})}
+const prev=syncNavGroups;syncNavGroups=function(){const r=prev.apply(this,arguments);try{apply()}catch(e){}return r};
+apply();
+})();
 </script></body></html>
