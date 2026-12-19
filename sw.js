@@ -17,7 +17,7 @@ self.addEventListener('push', (event) => {
     }
   }
 
-  const title = data.title || 'YmaPlan';
+  const title = data.title || 'YMARAZ';
 
   const options = {
     body: data.body || data.message || 'יש לך התראה חדשה',
