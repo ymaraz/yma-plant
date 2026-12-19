@@ -4,7 +4,7 @@ import webpush from 'web-push';
 // Called every few minutes by a scheduled job in Supabase. Each notification is claimed
 // once (pushed_at is set atomically), so repeated or parallel calls never send duplicates.
 const T = {
-  'בדיקת התראות YmaPlan': ['YmaPlan notification test', 'ทดสอบการแจ้งเตือน YmaPlan'],
+  'בדיקת התראות YMARAZ': ['YMARAZ notification test', 'ทดสอบการแจ้งเตือน YMARAZ'],
   'בדיקת התראות': ['Notification test', 'ทดสอบการแจ้งเตือน'],
   'משימה שטרם בוצעה': ['Task not done yet', 'งานที่ยังไม่ได้ทำ'],
   'משימה למחר': ['Task for tomorrow', 'งานพรุ่งนี้'],
@@ -131,9 +131,9 @@ export default async function handler(req, res) {
       const list = byUser.get(sub.user_id) || [];
       const lang = ['he', 'en', 'th'].includes(sub.lang) ? sub.lang : 'he';
       const payloads = list.length > 3
-        ? [{ title: 'YmaPlan', body: summary(list.length, lang), url: '/' }]
+        ? [{ title: 'YMARAZ', body: summary(list.length, lang), url: '/' }]
         : list.map(n => ({
-            title: translate(n.title, lang) || 'YmaPlan',
+            title: translate(n.title, lang) || 'YMARAZ',
             body: translate(n.message, lang) || '',
             url: '/'
           }));
