@@ -71,7 +71,7 @@ export default async function handler(req, res) {
     );
 
     const payload = JSON.stringify({
-      title: 'YmaPlan',
+      title: 'YMARAZ',
       body: 'מערכת ההתראות פועלת בהצלחה!',
       url: '/'
     });
