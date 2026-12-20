@@ -1014,7 +1014,7 @@ const css=document.createElement('style');css.textContent='#home .hm-hero{displa
 const LBL={'המשק':'עבודות בשדה','ניהול':'נתונים','אריזה':'עבודה בבית אריזה'};
 const sec=document.createElement('section');sec.id='home';sec.className='tab card hidden';$('dashboard').parentNode.insertBefore(sec,$('dashboard'));
 const nav=$('mainNav');const nb=document.createElement('button');nb.type='button';nb.dataset.tab='home';nb.title='מסך הבית';nb.setAttribute('aria-label','מסך הבית');nb.innerHTML='<span class="nav-symbol" aria-hidden="true">'+HOUSE+'</span><span class="nav-label">מסך הבית</span>';nb.onclick=()=>tab('home');
-const putNav=()=>{if(nav&&nav.firstElementChild!==nb)nav.prepend(nb)};putNav();
+const putNav=()=>{if(!nav)return;const h=nav.querySelector('[data-nav-group="1"]');if(h&&h.parentNode===nav){if(h.previousElementSibling!==nb)nav.insertBefore(nb,h)}else if(nav.firstElementChild!==nb)nav.prepend(nb)};putNav();
 const g0=groupNav;groupNav=function(){const r=g0.apply(this,arguments);putNav();return r};
 const bb=document.querySelector('#bottomBar [data-go=dashboard]');if(bb){bb.dataset.go='home';const i=bb.querySelector('i');if(i){i.innerHTML=HOUSE;i.dataset.yico='house'}}
 const brand=document.querySelector('header strong');if(brand){brand.style.cursor='pointer';brand.title='מסך הבית';brand.addEventListener('click',()=>{if(profile)tab('home')})}
@@ -1053,14 +1053,14 @@ const brand=document.querySelector('header strong');if(brand){brand.title='דף 
 setInterval(mode,1000);
 })();
 (function(){
-const SUB=[['home','מסך הבית'],['dashboard','לוח בקרה'],['calendar','לוח שנה']];const KEYS=SUB.map(x=>x[0]);
+const SUB=[['dashboard','לוח בקרה'],['calendar','לוח שנה']];const KEYS=SUB.map(x=>x[0]);
 const css=document.createElement('style');css.textContent='#mainNav button[data-tab=dashboard],#mainNav button[data-tab=calendar],#mainNav button[data-tab=gantt],#mainNav [data-nav-group="0"],#bottomBar [data-go=tasks],#bottomBar [data-go=calendar]{display:none!important}.hm-subnav{display:flex;flex-wrap:wrap;gap:6px;padding:4px;margin:0 0 14px;border-radius:12px;background:var(--soft,#edf6f0);width:fit-content;max-width:100%}.hm-subnav button{background:transparent!important;color:var(--ink,#193324)!important;border:0!important;box-shadow:none!important;margin:0!important;padding:8px 14px!important;border-radius:9px!important;font:inherit;font-weight:600;cursor:pointer}.hm-subnav button:hover{background:var(--surface,#fff)!important}.hm-subnav button.on{background:var(--surface,#fff)!important;color:var(--primary,#16a34a)!important;box-shadow:0 1px 3px #0000001a!important}';document.head.appendChild(css);
 const bar=document.createElement('div');bar.className='hm-subnav';bar.setAttribute('role','tablist');
 const nav=$('mainNav');
 const okKey=k=>{if(!profile||profile.packing_only)return k==='home';if(document.body.classList.contains('worker-mode'))return k==='home'||k==='tasks';const b=nav&&nav.querySelector('button[data-tab="'+k+'"]');return !b||!b.classList.contains('hidden')};
 function build(cur){bar.innerHTML='';for(const [k,l] of SUB){if(!okKey(k))continue;const b=document.createElement('button');b.type='button';b.textContent=l;b.dataset.sub=k;if(k===cur){b.className='on';b.setAttribute('aria-current','page')}b.onclick=()=>tab(k);bar.appendChild(b)}}
 function place(){const v=document.querySelector('#app>.tab:not(.hidden)');if(!v||!KEYS.includes(v.id)){if(bar.parentNode)bar.remove();return}build(v.id);if(bar.children.length<2){if(bar.parentNode)bar.remove();}else if(v.firstElementChild!==bar)v.prepend(bar);const hb=nav&&nav.querySelector('button[data-tab=home]');if(hb){hb.classList.add('active');hb.setAttribute('aria-current','page')}}
-const prev=tab;tab=function(t){if(t==='gantt')t='home';const r=prev.apply(this,[t].concat([].slice.call(arguments,1)));place();return r};
+const prev=tab;tab=function(t){if(t==='gantt')t='home';if(t==='home'&&profile&&!profile.packing_only&&(!window.ymaCan||window.ymaCan('dashboard','v')))t='dashboard';const r=prev.apply(this,[t].concat([].slice.call(arguments,1)));place();return r};
 try{new MutationObserver(()=>{const h=$('home');if(h&&!h.classList.contains('hidden')&&h.firstElementChild!==bar)place()}).observe($('home'),{childList:true})}catch(e){}
 })();
 (function(){
