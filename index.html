@@ -1107,4 +1107,23 @@ document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&
 const sync=()=>{b.hidden=!ITEMS.some(([k])=>can(k))};setInterval(sync,1500);const prev=tab;tab=function(){const r=prev.apply(this,arguments);sync();return r};sync();return true}
 if(!start()){const iv=setInterval(()=>{if(start())clearInterval(iv)},500)}
 })();
+(function(){
+function start(){const tools=$('hdrTools'),add=$('hdrAdd'),bell=$('notificationBell'),sett=$('hdrSettings');if(!tools||!add)return false;if($('hdrData'))return true;
+const grp=(typeof NAV_GROUPS!=='undefined'&&NAV_GROUPS.find(g=>g[0]==='ניהול'))||['ניהול',['reports','audit','trash','season']];const KEYS=grp[1];
+const css=document.createElement('style');css.textContent='#mainNav [data-nav-group="2"],'+KEYS.map(k=>'#mainNav button[data-tab='+k+'],#home [data-hm-go='+k+']').join(',')+'{display:none!important}#hdrData{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}#hdrData[hidden]{display:none!important}#hdrData svg{width:1.15em;height:1.15em}#hdrDataMenu{position:absolute;top:calc(100% + 6px);min-width:220px;background:var(--surface,#fff);border:1px solid var(--line,#e1e9e4);border-radius:12px;box-shadow:0 10px 28px #0000001f;padding:6px;z-index:50;display:flex;flex-direction:column;gap:2px}#hdrDataMenu[hidden]{display:none}#hdrDataMenu button{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:transparent!important;color:var(--ink,#193324)!important;border:0!important;box-shadow:none!important;margin:0!important;padding:10px 12px!important;border-radius:9px!important;font:inherit;cursor:pointer}#hdrDataMenu button:hover{background:var(--soft,#edf6f0)!important}#hdrDataMenu .nav-symbol svg{width:20px;height:20px}';document.head.appendChild(css);
+const b=document.createElement('button');b.type='button';b.id='hdrData';b.setAttribute('aria-haspopup','true');b.setAttribute('aria-expanded','false');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span>נתונים</span>';
+if(sett){const cs=getComputedStyle(sett);for(const p of ['background-color','color','border','border-radius','padding','font-size','font-weight','min-height'])b.style.setProperty(p,cs.getPropertyValue(p))}
+tools.insertBefore(b,add.nextSibling);
+const menu=document.createElement('div');menu.id='hdrDataMenu';menu.hidden=true;menu.setAttribute('role','menu');tools.appendChild(menu);
+const nbOf=k=>$('mainNav').querySelector('button[data-tab="'+k+'"]');
+const can=k=>{try{if(!profile||profile.packing_only||document.body.classList.contains('worker-mode'))return false;const nb=nbOf(k);if(!nb||nb.classList.contains('hidden')||nb.classList.contains('po-hide'))return false;return window.ymaCan?window.ymaCan(k,'v'):true}catch(e){return false}};
+function close(){menu.hidden=true;b.setAttribute('aria-expanded','false')}
+function build(){menu.innerHTML='';for(const k of KEYS){if(!can(k))continue;const nb=nbOf(k);const it=document.createElement('button');it.type='button';it.setAttribute('role','menuitem');it.innerHTML='<span class="nav-symbol" aria-hidden="true">'+(nb.querySelector('.nav-symbol')?nb.querySelector('.nav-symbol').innerHTML:'')+'</span><span></span>';it.lastChild.textContent=(nb.querySelector('.nav-label')||nb).textContent.trim();it.onclick=()=>{close();tab(k)};menu.appendChild(it)}return menu.children.length}
+function place(){const tr=tools.getBoundingClientRect(),br=b.getBoundingClientRect();menu.style.right=Math.max(0,tr.right-br.right)+'px';menu.style.left='auto'}
+b.onclick=e=>{e.stopPropagation();const am=$('hdrAddMenu');if(am&&!am.hidden)am.hidden=true;if(!menu.hidden){close();return}if(!build())return;menu.hidden=false;place();b.setAttribute('aria-expanded','true');const f=menu.querySelector('button');f&&f.focus()};
+document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!b.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();b.focus()}});
+if(add)add.addEventListener('click',()=>close());
+const sync=()=>{b.hidden=!KEYS.some(can)};setInterval(sync,1500);const prev=tab;tab=function(){const r=prev.apply(this,arguments);sync();return r};sync();return true}
+if(!start()){const iv=setInterval(()=>{if(start())clearInterval(iv)},500)}
+})();
 </script></body></html>
