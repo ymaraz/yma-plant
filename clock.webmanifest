@@ -1,0 +1,1 @@
+{"name":"YmaTime","short_name":"YmaTime","start_url":"/clock.html","scope":"/clock.html","display":"standalone","background_color":"#f4f7f2","theme_color":"#f4f7f2","icons":[{"src":"/api/icon?s=192","sizes":"192x192","type":"image/png"},{"src":"/api/icon?s=512","sizes":"512x512","type":"image/png"}]}
