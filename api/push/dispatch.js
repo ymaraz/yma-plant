@@ -6,6 +6,9 @@ import webpush from 'web-push';
 const T = {
   'בדיקת התראות YMARAZ': ['YMARAZ notification test', 'ทดสอบการแจ้งเตือน YMARAZ'],
   'בדיקת התראות': ['Notification test', 'ทดสอบการแจ้งเตือน'],
+  'דיווחי נוכחות חסרים': ['Missing attendance reports', 'ลงเวลาไม่ครบ'],
+  'עובדים': ['Workers', 'พนักงาน'],
+  'ועוד': ['and more:', 'และอีก'],
   'משימה שטרם בוצעה': ['Task not done yet', 'งานที่ยังไม่ได้ทำ'],
   'משימה למחר': ['Task for tomorrow', 'งานพรุ่งนี้'],
   'משימה באיחור': ['Overdue task', 'งานเลยกำหนด'],
