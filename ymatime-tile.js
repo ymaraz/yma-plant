@@ -1,18 +1,21 @@
 // Joins the apps on the start page and in the settings screen. The page itself is drawn by app.js.
 (function(){
-const TXT={he:'נוכחות, שעות, דוחות לשכר',en:'Attendance, hours, payroll reports',th:'ลงเวลา ชั่วโมงงาน รายงานเงินเดือน'};
 const me=()=>{try{return profile}catch(e){return null}},ready=()=>window.ymaPerms&&me();
 const s=document.createElement('script');s.src='/yma-perms.js';s.onload=()=>portal();document.head.appendChild(s);
 const s3=document.createElement('script');s3.src='/yma-users.js';s3.async=false;document.head.appendChild(s3);
 const s2=document.createElement('script');s2.src='/yma-core.js';s2.onload=()=>{const iv=setInterval(()=>{if(!me())return;clearInterval(iv);live()},300)};document.head.appendChild(s2);
 // Changes made in another app reach this one without a reload
 function live(){const C=window.ymaCore;C.sync(db,async t=>{const u=me();if(!u)return;if(t.has('notif'))loadNotifications();if(t.has('people')||t.has('fields'))C.whenIdle('data',()=>me()&&refresh());if(t.has('people'))C.whenIdle('users',()=>window.ymaUsers?.reload());
- if(t.has('perms')){const {data:n}=await db.from('profiles').select('role,full_name,packing_only,perms').eq('id',u.id).maybeSingle();if(!n||!me())return;if(n.role!==u.role||n.packing_only!==u.packing_only)return C.whenIdle('role',()=>location.reload());if(JSON.stringify(n.perms||{})!==JSON.stringify(u.perms||{})){u.perms=n.perms;const a=document.getElementById('ptTime');if(a&&!ymaPerms.access(u,'ymatime')){const d=document.createElement('div');d.className='pt-soon';a.replaceWith(d)}portal();const v=document.querySelector('#app>.tab:not(.hidden)');if(v)C.whenIdle('tab',()=>tab(v.id))}}})}
-function portal(){if(!ready())return;const P=document.getElementById('portal');if(!P)return;const m=P.querySelector('#ptMelon');if(m)m.hidden=!ymaPerms.access(me(),'ymawatermelon'),m.style.display=m.hidden?'none':'';
- const slot=P.querySelector('.pt-soon');if(!slot||P.querySelector('#ptTime')||!ymaPerms.access(me(),'ymatime'))return;
- const a=document.createElement('a');a.className='pt-app';a.id='ptTime';a.href='/ymatime.html';a.style.cssText='background:#eef4ff!important;border-color:#a9c4fb!important;color:#1e3a8a!important;text-decoration:none;box-sizing:border-box';
- a.innerHTML='<span class="pt-ico" style="width:92px;height:92px;border-radius:50%;background:#d6e4ff;display:flex;align-items:center;justify-content:center"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M24 13v12l8 5"/></svg></span><b dir="ltr" style="color:#1e3a8a!important">YmaTime</b><small style="color:#1e3a8a!important"></small>';
- a.querySelector('small').textContent=TXT[document.documentElement.lang]||TXT.he;slot.replaceWith(a)}
+ if(t.has('perms')){const {data:n}=await db.from('profiles').select('role,full_name,packing_only,perms').eq('id',u.id).maybeSingle();if(!n||!me())return;if(n.role!==u.role||n.packing_only!==u.packing_only)return C.whenIdle('role',()=>location.reload());if(JSON.stringify(n.perms||{})!==JSON.stringify(u.perms||{})){u.perms=n.perms;portal();const v=document.querySelector('#app>.tab:not(.hidden)');if(v)C.whenIdle('tab',()=>tab(v.id))}}})}
+// Start page: one tile for each app in the catalog that is open for this user. New apps appear by themselves.
+function portal(){if(!ready())return;const P=document.getElementById('portal'),G=P?.querySelector('.pt-grid')||P;if(!P)return;const m=P.querySelector('#ptMelon');if(!m)return;const mo=ymaPerms.access(me(),'ymawatermelon');if(m.hidden===mo){m.hidden=!mo;m.style.display=mo?'':'none'}
+ const slot=P.querySelector('.pt-soon');if(slot)slot.remove();
+ for(const a of ymaPerms.APPS){if(!a.tile)continue;const on=ymaPerms.access(me(),a.key),old=P.querySelector('[data-app-tile='+a.key+']'),wk=me().role==='worker'&&a.tile.worker,kind=wk?'w':'m';if(old&&(!on||old.dataset.kind!==kind))old.remove();else if(old)continue;if(!on)continue;
+  const t=a.tile,e=document.createElement('a'),ic=document.createElement('span'),b=document.createElement('b'),s=document.createElement('small'),tx=wk?t.mine:t.text;e.className='pt-app';e.dataset.appTile=a.key;e.dataset.kind=kind;e.href=wk?'#':t.href;e.style.cssText='background:'+t.bg+'!important;border-color:'+t.line+'!important;color:'+t.ink+'!important;text-decoration:none;box-sizing:border-box';
+  ic.className='pt-ico';ic.style.cssText='width:92px;height:92px;border-radius:50%;background:'+t.ring+';display:flex;align-items:center;justify-content:center';ic.innerHTML=t.icon;b.dir='ltr';b.textContent=a.name;b.style.cssText=s.style.cssText='color:'+t.ink+'!important';s.textContent=tx[document.documentElement.lang]||tx.he;e.append(ic,b,s);if(wk)e.onclick=ev=>{ev.preventDefault();OWN[a.key](s)};G.append(e)}}
+// A worker's own page of an app. YmaTime: his attendance, signed in with his user, without the personal code.
+let going=false;
+const OWN={async ymatime(note){if(going)return;going=true;try{const {data,error}=await db.rpc('yt_my_token');if(data?.token){sessionStorage.setItem('yt_me',data.token);location.href='/clock.html#me';return}if(note)note.textContent=error||data?.error==='auth'?'לא ניתן לפתוח כרגע. נסה שוב.':data.error==='closed'?'הגישה סגורה. פנה למנהל.':'החשבון לא מקושר לעובד. פנה למנהל.'}catch(e){if(note)note.textContent='לא ניתן לפתוח כרגע. נסה שוב.'}finally{going=false}}};
 let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;portal()})}).observe(document.documentElement,{childList:true,subtree:true});
 const COMMON=['portal','settings','me','users','notifSettings'];
 // Opened from the start page, the settings show every app, each under its own name. Opened inside an app: only that app's, with a button to all of them.
@@ -37,6 +40,7 @@ addEventListener('load',()=>{settings();back();
   if(u&&t==='settings'&&!all){const o=document.getElementById('setPackUsers');if(!o||o.hidden)setAll(true)}return r};
  // A screen asked for by another app
  const iv=setInterval(()=>{if(!ready()||document.getElementById('app').classList.contains('hidden'))return;clearInterval(iv);let go;try{go=sessionStorage.getItem('ymaOpen');sessionStorage.removeItem('ymaOpen')}catch(e){}
+  let mine;try{mine=sessionStorage.getItem('ymaMine');sessionStorage.removeItem('ymaMine')}catch(e){}if(mine&&OWN[mine]&&me().role==='worker'){tab('portal');OWN[mine](document.querySelector('[data-app-tile='+mine+'] small'));return}
   const v=document.querySelector('#app>.tab:not(.hidden)');if(v&&!COMMON.includes(v.id)&&!ymaPerms.access(me(),'ymawatermelon'))tab('portal');
   if(go==='all'){all=first=true;tab('settings')}else if(go){tab('settings');const b=document.querySelector('[data-settings-go="'+go+'"]');if(b&&!b.hidden)b.click()}},150)});
 })();
