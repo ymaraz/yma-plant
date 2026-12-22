@@ -410,7 +410,16 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaTime|YmaTime navigation|�
 יום כיפור|Yom Kippur|วันยมคิปปูร์
 סוכות|Sukkot|เทศกาลสุคต
 שמחת תורה|Simchat Torah|ซิมหัตโทราห์
-ערב|Eve of|ก่อน`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
+ערב|Eve of|ก่อน
+משימה|Task|งาน
+ללא משימה|No task|ไม่ระบุงาน
+דיווח 1|Report 1|รายการ 1
+דיווח 2|Report 2|รายการ 2
+דיווח נוסף ביום הזה|Another report on this day|เพิ่มอีกรายการในวันนี้
+דיווח נוסף|Another report|เพิ่มรายการ
+איזה דיווח למחוק?|Which report to delete?|ลบรายการไหน?
+יש שני דיווחים ביום הזה. מחקו אחד מהם לפני שינוי להיעדרות|This day has two reports. Delete one before changing it to an absence|วันนี้มีสองรายการ ลบหนึ่งรายการก่อนเปลี่ยนเป็นวันลา
+חסרות שעות|Hours are missing|ไม่ได้ใส่เวลา`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
 window.YMA_PAT=[[/מעל ב-([\d:]+)/g,['Over by $1','เกิน $1']],[/חסר ([\d:]+)/g,['Short $1','ขาด $1']],[/קראו (\d+) מתוך (\d+)/g,['Read by $1 of $2','อ่านแล้ว $1 จาก $2']],[/שליחה ל-(\d+) עובדים/g,['Send to $1 workers','ส่งถึงพนักงาน $1 คน']],[/לשלוח ל-(\d+) עובדים\?/g,['Send to $1 workers?','ส่งถึงพนักงาน $1 คนหรือไม่?']],[/אין נוסח ב(עברית|תאית|אנגלית): (\d+) עובדים יראו שפה אחרת/g,['No text in $1: $2 workers will see another language','ไม่มีข้อความภาษา$1: พนักงาน $2 คนจะเห็นภาษาอื่น']],
 [/נכון ל-(\d\d:\d\d)/g,['as of $1','ณ เวลา $1']],[/נבחרו (\d+)/g,['Selected: $1','เลือกแล้ว $1']],
 [/בנוסף, (\d+) החלקות מגיעות מ-YmaWatermelon ונערכות שם\./g,['The $1 fields come from YmaWatermelon and are edited there.','แปลง $1 แปลงมาจาก YmaWatermelon และแก้ไขที่นั่น']],
