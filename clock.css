@@ -1,0 +1,5 @@
+.clock{max-width:430px;min-height:100dvh;margin:auto;padding:22px;font-size:17px;display:flex;flex-direction:column;gap:20px}
+#langs{display:flex;gap:8px}#langs button{flex:1;padding:8px;background:#fff;color:var(--ink);border:1px solid var(--line2);font-weight:500}#langs button[aria-pressed=true]{background:var(--blue);color:#fff}
+.clock main{gap:18px}.clock label{flex:none;font-size:16px;color:var(--ink);font-weight:500}.clock input,.clock select{min-height:54px;font-size:18px}.clock form{display:flex;flex-direction:column;gap:18px}.clock form button{min-height:56px;font-size:19px}
+.clock .big{align-self:center;width:230px;height:230px;border-radius:50%;font-size:30px;background:#15803d}.clock .big.out{background:#b91c1c}
+.clock .st{text-align:center;font-size:19px;font-weight:500;margin:0}.clock .err{background:#fee2e2;color:#b91c1c;border-radius:10px;padding:12px;margin:0}.clock .lnk{background:none;color:var(--mut);font-weight:400}
