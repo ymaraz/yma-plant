@@ -25,7 +25,7 @@ const APPS=[
  ...[['customers','טבלת לקוחות'],['growers','טבלת מגדלים'],['producevar','טבלת תוצרת וזנים'],['sizes','טבלת גדלים'],['qualities','טבלת איכויות'],['product_tree','טבלת עץ מוצרים'],['palletsmaster','טבלת משטחים'],['packaging','טבלת אריזות']].map(([k,n])=>[k,n,'טבלאות',{v:'לראות את הטבלה',a:'להוסיף שורה',e:'לערוך שורה',d:'למחוק שורה'}])],
  base(u,k,a){if(u.role==='manager')return !u.packing_only||PACK.includes(k);if(k==='tasks')return a==='v'||a==='e';return k==='staff'&&a==='v'}},
 {key:'ymatime',name:'YmaTime',color:'#1d4ed8',
- settings:[['agreements','הסכמי עבודה','הפסקות ושעות נוספות','/ymatime.html#agreements','yt_agr'],['holidays','חגים ושבת','לוח החגים ואחוזי התשלום','/ymatime.html#holidays','yt_agr'],['lists','רשימות','סיבות היעדרות ומקומות עבודה','/ymatime.html#lists','yt_lists'],['lock','נעילת חודש','אחרי העברה לשכר אי אפשר לשנות דיווחים','/ymatime.html#settings/lock'],['alerts','התראות נוכחות','הודעה בבוקר על דיווחים חסרים מאתמול','/ymatime.html#settings/alerts']],
+ settings:[['agreements','הסכמי עבודה','הפסקות ושעות נוספות','/ymatime.html#agreements','yt_agr'],['holidays','חגים ושבת','לוח החגים ואחוזי התשלום','/ymatime.html#holidays','yt_agr'],['lists','רשימות','סיבות היעדרות ומשימות','/ymatime.html#lists','yt_lists'],['lock','נעילת חודש','אחרי העברה לשכר אי אפשר לשנות דיווחים','/ymatime.html#settings/lock'],['alerts','התראות נוכחות','הודעה בבוקר על דיווחים חסרים מאתמול','/ymatime.html#settings/alerts']],
  defaultOpen:true,may:u=>!u.packing_only,
  tile:{href:'/ymatime.html',worker:'mine',bg:'#eef4ff',line:'#a9c4fb',ink:'#1e3a8a',ring:'#d6e4ff',icon:'<svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M24 13v12l8 5"/></svg>',
   text:{he:'נוכחות, שעות, דוחות לשכר',en:'Attendance, hours, payroll reports',th:'ลงเวลา ชั่วโมงงาน รายงานเงินเดือน'},mine:{he:'דיווח נוכחות והשעות שלי',en:'Clock in and my hours',th:'ลงเวลาและชั่วโมงของฉัน'}},
@@ -38,7 +38,7 @@ const APPS=[
  ['yt_reports','דוחות ושכר','ניהול נוכחות',{v:'לראות ולייצא דוחות, תקן וסיכום חודשי'}],
  ['yt_msg','הודעות לעובדים','ניהול נוכחות',{v:'לראות הודעות שנשלחו',a:'לשלוח ולמחוק הודעות'}],
  ['yt_agr','הסכמי עבודה, חגים ושבת','ניהול נוכחות',{v:'לראות הסכמים',a:'להוסיף הסכם',e:'לערוך הסכם'}],
- ['yt_lists','רשימות','ניהול נוכחות',{v:'לראות סיבות ומקומות',a:'להוסיף לרשימה',e:'לערוך ברשימה'}]],
+ ['yt_lists','רשימות','ניהול נוכחות',{v:'לראות סיבות ומשימות',a:'להוסיף לרשימה',e:'לערוך ברשימה'}]],
  base(u,k){return k==='yt_self'?u.role==='worker':u.role==='manager'}}];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function access(u,key){const a=APPS.find(x=>x.key===key);if(!u||!a)return false;if(u.role==='admin')return true;if(!a.may(u))return false;const v=u.perms?.[key]?.v;return a.defaultOpen===false?v===true:v!==false}
