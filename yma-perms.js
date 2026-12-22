@@ -1,18 +1,22 @@
 // Permissions dialog shared by every app on this site.
 // A new app adds one entry to APPS. defaultOpen:false keeps it closed to everyone but the main admin until opened;
 // its database functions must check the same rule (perms -> key -> v = true).
+// settings: the app's own settings, shown under its name in the settings of all apps: [id, title, text, link, screen it needs (none: main admin only)].
 (function(){'use strict';
 const ACT=[['v','לראות'],['a','להוסיף'],['e','לערוך'],['d','למחוק']],PACK=['shipments','packwork','packsupplies','pallets','customers','dnotes'];
 const APPS=[
-{key:'ymawatermelon',name:'YmaWatermelon',defaultOpen:true,may:()=>true,
+{key:'ymawatermelon',name:'YmaWatermelon',color:'#e8893a',defaultOpen:true,may:()=>true,
  screens:[['dashboard','לוח בקרה','v'],['calendar','לוח שנה','v'],['tasks','משימות','ved'],['fields','חלקות ושתילות','vaed'],['irrigations','השקיות','vaed'],['staff','עובדים וצוותים','vaed'],['reports','דוחות ונתונים','v'],['trash','סל מחזור','ve'],['shipments','משלוחים','v'],['packwork','מעקב עבודה','vaed'],['packsupplies','מעקב אריזות','v'],['pallets','תעודת משטח','vaed'],['customers','מאגר לקוחות','vaed'],['dnotes','תעודות משלוח','vaed']],
  base(u,k,a){if(u.role==='manager')return !u.packing_only||PACK.includes(k);if(k==='tasks')return a==='v'||a==='e';return k==='staff'&&a==='v'}},
-{key:'ymatime',name:'YmaTime',defaultOpen:true,may:u=>u.role==='manager'&&!u.packing_only,no:'YmaTime פתוח רק למנהלי משק. עובד מדווח נוכחות במסך הטלפון, בלי הרשאה כאן.',
+{key:'ymatime',name:'YmaTime',color:'#1d4ed8',
+ settings:[['agreements','הסכמי עבודה','הפסקות ושעות נוספות','/ymatime.html#agreements','yt_agr'],['lists','רשימות','סיבות היעדרות ומקומות עבודה','/ymatime.html#lists','yt_lists'],['lock','נעילת חודש','אחרי העברה לשכר אי אפשר לשנות דיווחים','/ymatime.html#settings/lock'],['alerts','התראות נוכחות','הודעה בבוקר על דיווחים חסרים מאתמול','/ymatime.html#settings/alerts']],
+ defaultOpen:true,may:u=>u.role==='manager'&&!u.packing_only,no:'YmaTime פתוח רק למנהלי משק. עובד מדווח נוכחות במסך הטלפון, בלי הרשאה כאן.',
  screens:[['yt_home','לוח בקרה','v'],['yt_att','עדכון נוכחות','vaed'],['yt_bulk','עדכון מרוכז והעתקה','ve'],['yt_people','עובדים וקודים','vae'],['yt_reports','דוחות ושכר','v'],['yt_agr','הסכמי עבודה','vae'],['yt_lists','רשימות','vae']],
  base(){return true}}];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function access(u,key){const a=APPS.find(x=>x.key===key);if(!u||!a)return false;if(u.role==='admin')return true;if(!a.may(u))return false;const v=u.perms?.[key]?.v;return a.defaultOpen?v!==false:v===true}
 function can(u,key,screen,act){const a=APPS.find(x=>x.key===key);if(!access(u,key))return false;if(u.role==='admin')return true;const p=u.perms?.[screen]||{};return a.base(u,screen,act)&&p.v!==false&&p[act]!==false}
+function own(u,key){const a=APPS.find(x=>x.key===key);return access(u,key)?(a.settings||[]).filter(s=>s[4]?can(u,key,s[4],'v'):u.role==='admin'):[]}
 let D,users=[],cur,app;
 function css(){const s=document.createElement('style');s.textContent='#ymaPerms{border:0;border-radius:16px;padding:0;width:min(760px,95vw);max-height:92vh;color:var(--ink,#193324);background:var(--sur,var(--surface,#fff));font-family:inherit;overflow:auto}#ymaPerms::backdrop{background:#0006}#ymaPerms .h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #e1e9e4;position:sticky;top:0;background:inherit;z-index:1}#ymaPerms .b{padding:18px 20px;display:flex;flex-direction:column;gap:14px}#ymaPerms h2{margin:0;font-size:20px}#ymaPerms label{flex:none}#ymaPerms button{font:inherit!important;font-weight:700!important;min-height:44px;padding:8px 18px!important;margin:0!important;border-radius:10px!important;border:1px solid #c5d3ca!important;background:var(--sur,var(--surface,#fff))!important;color:var(--ink,#193324)!important;cursor:pointer}#ymaPerms button.p,#ymaPerms button[aria-pressed=true]{background:var(--blue,var(--primary,#1d4ed8))!important;color:var(--on,#fff)!important;border-color:transparent!important}#ymaPerms button:disabled{opacity:.5}#ymaPerms select{font:inherit;width:100%;min-height:44px;margin:4px 0 0;padding:8px 12px;border:1px solid #c5d3ca;border-radius:10px;background:var(--sur,var(--surface,#fff));color:inherit;box-sizing:border-box}#ymaPerms .r{display:flex;flex-wrap:wrap;gap:8px}#ymaPerms table{width:100%;min-width:460px;border-collapse:collapse}#ymaPerms th,#ymaPerms td{padding:9px 6px;border-bottom:1px solid #e1e9e4;text-align:center;background:none;color:inherit}#ymaPerms th:first-child{text-align:start;font-weight:500}#ymaPerms input{width:22px;height:22px;margin:0;vertical-align:middle}#ymaPerms .c{display:flex;align-items:center;gap:10px;font-weight:500}#ymaPerms .m{color:inherit;opacity:.75;margin:0}#ymaPerms .er{color:#b91c1c;margin:0}';document.head.appendChild(s)}
 function draw(){const u=users.find(x=>x.id===cur),a=APPS.find(x=>x.key===app),b=D.querySelector('.b');
@@ -27,5 +31,5 @@ function draw(){const u=users.find(x=>x.id===cur),a=APPS.find(x=>x.key===app),b=
 let db_;
 async function open(client,first){db_=client;app=first||app||APPS[0].key;if(!D){css();D=document.createElement('dialog');D.id='ymaPerms';D.innerHTML='<div class="h"><h2>ניהול הרשאות</h2><button type="button">סגירה</button></div><div class="b"></div>';D.querySelector('.h button').onclick=()=>D.close();document.body.appendChild(D)}
  D.querySelector('.b').innerHTML='<p class="m">טוען…</p>';D.showModal();const {data,error}=await client.from('profiles').select('id,email,full_name,role,packing_only,perms').neq('role','admin').order('full_name');if(error){D.querySelector('.b').innerHTML=`<p class="er">הטעינה נכשלה: ${esc(error.message)}</p>`;return}users=data||[];if(!users.some(u=>u.id===cur))cur=users[0]?.id;draw()}
-window.ymaPerms={open,access,can,APPS};
+window.ymaPerms={open,access,can,own,APPS};
 })();
