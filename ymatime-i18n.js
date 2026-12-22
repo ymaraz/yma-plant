@@ -33,6 +33,15 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaTime|YmaTime navigation|�
 איפה עובדים עכשיו|Where people are working now|ตอนนี้ทำงานที่ไหน
 אין עובדים פעילים כרגע|Nobody is working right now|ขณะนี้ไม่มีคนทำงาน
 דיווחים חסרים|Missing reports|ลงเวลาไม่ครบ
+עדכונים של העובדים|Workers’ corrections|การแก้ไขของพนักงาน
+עדכון של העובד|Corrected by worker|พนักงานแก้ไข
+מיקום כניסה|Clock-in location|ตำแหน่งเข้างาน
+מיקום יציאה|Clock-out location|ตำแหน่งออกงาน
+דיוק|Accuracy|ความแม่นยำ
+מטר|m|ม.
+עודכן ב|Updated at|แก้ไขเมื่อ
+שינה דיווח של מנהל|Changed a manager’s report|เปลี่ยนรายการของผู้จัดการ
+סיכום עדכוני נוכחות של העובדים|Summary of workers’ attendance corrections|สรุปการแก้ไขเวลาของพนักงาน
 חסרה יציאה|Clock-out missing|ขาดเวลาออก
 חסרה כניסה|Clock-in missing|ขาดเวลาเข้า
 לתיקון|Correct|แก้ไข

@@ -37,3 +37,5 @@ dialog{border:0;background:var(--sur);border-radius:16px;padding:22px;width:min(
 [data-yma-logo]{height:36px;border-radius:8px}.ycB{background:var(--sur);color:var(--ink);border:1px solid var(--line2);padding:8px 12px;display:inline-flex;align-items:center;gap:6px}.ycB b{min-width:22px;border-radius:11px;padding:0 6px;font-size:13px;line-height:22px}.ycB b.on{background:#b91c1c;color:#fff}.ycN{border-bottom:1px solid var(--line);padding:12px 0}.ycN p{margin:2px 0}.ycN.new{border-inline-start:3px solid var(--blue);padding-inline-start:10px}
 .dark .g{color:#4ade80}.dark .y{color:#fbbf24}.dark .r{color:#f87171}.dark .chip.g{background:#14301f}.dark .chip.y,.dark .note{background:#3a2c0d;color:#fbbf24}.dark .chip.r,.dark #att .need{background:#3b1717}
 @media print{header,nav,.noprint,#toast{display:none!important}#shell{display:block;padding:0}.card{border:0;padding:0;margin-bottom:16px}body{background:#fff;font-size:12px}th,td{padding:5px}}
+
+a.geo{font-size:13px;white-space:nowrap;margin-inline-start:6px}#att a.geo{text-decoration:underline}
