@@ -1,0 +1,294 @@
+// YmaTime texts for the site's translator (i18n.js): [English, Thai].
+window.YMA_DICT=(function(){const D={};`ניווט YmaTime|YmaTime navigation|เมนู YmaTime
+עדכון נוכחות|Edit attendance|แก้ไขการลงเวลา
+עדכון מרוכז|Bulk update|แก้ไขหลายคน
+דוחות ושכר|Reports and payroll|รายงานและเงินเดือน
+הסכמי עבודה|Work agreements|ข้อตกลงการทำงาน
+רשימות|Lists|รายการตัวเลือก
+עבודה|Work|ทำงาน
+היעדרות|Absence|ลา
+היעדרויות|Absences|การลา
+אין חיבור לאינטרנט. נסו שוב.|No internet connection. Try again.|ไม่มีอินเทอร์เน็ต กรุณาลองใหม่
+אין לך הרשאה לפעולה הזאת|You don’t have permission for this action|คุณไม่มีสิทธิ์ดำเนินการนี้
+עובד שנמחק|Deleted worker|พนักงานที่ถูกลบ
+חלקה שנמחקה|Deleted field|แปลงที่ถูกลบ
+מקום אחר|Other place|สถานที่อื่น
+ללא מקום|No place|ไม่ระบุสถานที่
+עדיין אין עובדים ב-YmaTime.|No workers in YmaTime yet.|ยังไม่มีพนักงานใน YmaTime
+הוספת עובדים|Add workers|เพิ่มพนักงาน
+נוכחות היום|Attendance today|การลงเวลาวันนี้
+תיקון נוכחות|Correct attendance|แก้ไขเวลา
+דיווחו היום|Reported today|ลงเวลาแล้ววันนี้
+טרם דיווחו|Not reported yet|ยังไม่ลงเวลา
+בהיעדרות|Absent|ลา
+דיווחים חסרים בשבוע האחרון|Missing reports in the last week|ลงเวลาไม่ครบในสัปดาห์ที่ผ่านมา
+דיווחים היום|Reports today|การลงเวลาวันนี้
+כניסה|In|เข้างาน
+יציאה|Out|ออกงาน
+מקום|Place|สถานที่
+חסרה|missing|ขาด
+חסר דיווח|Report missing|ลงเวลาไม่ครบ
+בעבודה|Working|กำลังทำงาน
+עוד אין דיווחים היום|No reports yet today|วันนี้ยังไม่มีการลงเวลา
+איפה עובדים עכשיו|Where people are working now|ตอนนี้ทำงานที่ไหน
+אין עובדים פעילים כרגע|Nobody is working right now|ขณะนี้ไม่มีคนทำงาน
+דיווחים חסרים|Missing reports|ลงเวลาไม่ครบ
+חסרה יציאה|Clock-out missing|ขาดเวลาออก
+חסרה כניסה|Clock-in missing|ขาดเวลาเข้า
+לתיקון|Correct|แก้ไข
+תוקן ידנית|Corrected by hand|แก้ไขด้วยมือ
+הוזן ידנית|Entered by hand|กรอกด้วยมือ
+תקין|OK|ปกติ
+משמרת נוספת ביום הזה|Another shift on this day|เพิ่มกะในวันนี้
+משמרת נוספת|Another shift|เพิ่มกะ
+העתקה|Copy|คัดลอก
+יומן|Log|ประวัติ
+מחיקת הדיווח|Delete report|ลบการลงเวลา
+מחיקה|Delete|ลบ
+העתקת החודש לעובדים|Copy month to workers|คัดลอกทั้งเดือนให้พนักงาน
+שמירת שינויים|Save changes|บันทึกการแก้ไข
+כל שינוי נשמר עם שם המעדכן, השעה והערך הקודם|Every change is kept with who made it, when, and the previous value|ทุกการแก้ไขจะบันทึกชื่อผู้แก้ เวลา และค่าก่อนหน้า
+החודש נעול, ולכן אי אפשר לשנות בו דיווחים. מנהל ראשי יכול לפתוח אותו בהגדרות.|This month is locked, so its reports can’t be changed. A main admin can unlock it in Settings.|เดือนนี้ถูกล็อก จึงแก้ไขไม่ได้ ผู้ดูแลหลักปลดล็อกได้ในการตั้งค่า
+(לא פעיל)|(inactive)|(ไม่ใช้งาน)
+חודש|Month|เดือน
+יום|Day|วัน
+סוג|Type|ประเภท
+מצב|State|สถานะ
+סה"כ|Total|รวม
+סה"כ לחודש|Month total|รวมทั้งเดือน
+סה"כ שעות|Total hours|ชั่วโมงรวม
+השעות אחרי ניכוי הפסקה ולפי ההסכם:|Hours are after the break, by the agreement:|ชั่วโมงหลังหักเวลาพัก ตามข้อตกลง:
+לא הוגדר הסכם|no agreement set|ยังไม่กำหนดข้อตกลง
+יש שינויים שלא נשמרו. לעבור בלי לשמור?|There are unsaved changes. Leave without saving?|มีการแก้ไขที่ยังไม่บันทึก ออกโดยไม่บันทึกหรือไม่?
+שמרו את השינויים לפני ההעתקה|Save the changes before copying|บันทึกการแก้ไขก่อนคัดลอก
+היסטוריה|History|ประวัติ
+מתי|When|เมื่อ
+מי|Who|ใคร
+לפני|Before|ก่อน
+אחרי|After|หลัง
+סגירה|Close|ปิด
+ביטול|Cancel|ยกเลิก
+שמירה|Save|บันทึก
+עריכה|Edit|แก้ไข
+הדיווח נמחק|Report deleted|ลบการลงเวลาแล้ว
+אין דיווחים בחודש הזה|No reports this month|ไม่มีการลงเวลาในเดือนนี้
+להסרת דיווח השתמשו במחיקה|to remove a report, use Delete|หากต้องการลบ ให้ใช้ปุ่มลบ
+שעות לא תקינות|Invalid hours|เวลาไม่ถูกต้อง
+נשמר|Saved|บันทึกแล้ว
+עד|to|ถึง
+לכל עובד קוד אישי משלו. הקוד מוצג פעם אחת בלבד, כשיוצרים אותו|Each worker has a personal code. It is shown only once, when created|พนักงานแต่ละคนมีรหัสของตัวเอง รหัสจะแสดงเพียงครั้งเดียวเมื่อสร้าง
+עובד|Worker|พนักงาน
+עובדים|Workers|พนักงาน
+עובד חדש|New worker|พนักงานใหม่
+ייבוא מאקסל|Import from Excel|นำเข้าจาก Excel
+חיפוש|Search|ค้นหา
+שם או מספר עובד|Name or worker number|ชื่อหรือหมายเลขพนักงาน
+שם או מספר|Name or number|ชื่อหรือหมายเลข
+צוות|Team|ทีม
+כל הצוותים|All teams|ทุกทีม
+ללא צוות|No team|ไม่มีทีม
+סטטוס|Status|สถานะ
+פעיל|Active|ใช้งาน
+פעילים|Active|ใช้งาน
+לא פעיל|Inactive|ไม่ใช้งาน
+לא פעילים|Inactive|ไม่ใช้งาน
+שם|Name|ชื่อ
+שם מלא|Full name|ชื่อเต็ม
+מס' עובד|Worker no.|หมายเลข
+מספר עובד|Worker number|หมายเลขพนักงาน
+מספר עובד:|Worker number:|หมายเลขพนักงาน:
+מספר עובד (כמו בשכר)|Worker number (as in payroll)|หมายเลขพนักงาน (ตามระบบเงินเดือน)
+הסכם עבודה|Work agreement|ข้อตกลงการทำงาน
+הסכם|Agreement|ข้อตกลง
+שפה|Language|ภาษา
+שפה בטלפון|Phone language|ภาษาในโทรศัพท์
+קישור לעובדים:|Link for workers:|ลิงก์สำหรับพนักงาน:
+להשלים פרטים|Complete details|กรอกข้อมูลให้ครบ
+חסר הסכם|No agreement|ไม่มีข้อตกลง
+ממתין לקוד|Needs a code|รอรหัส
+מוכן|Ready|พร้อม
+קוד חדש|New code|รหัสใหม่
+יצירת קוד|Create code|สร้างรหัส
+לא נמצאו עובדים|No workers found|ไม่พบพนักงาน
+עריכת עובד|Edit worker|แก้ไขพนักงาน
+טלפון|Phone|โทรศัพท์
+בחירה|Choose|เลือก
+ללא|None|ไม่มี
+שינוי הסכם חל על דיווחים חדשים בלבד.|A new agreement applies to new reports only.|ข้อตกลงใหม่ใช้กับการลงเวลาใหม่เท่านั้น
+העובד נשמר|Worker saved|บันทึกพนักงานแล้ว
+הקוד הקודם יפסיק לעבוד, והעובד יצטרך להיכנס מחדש בטלפון.|The old code will stop working and the worker must sign in again on the phone.|รหัสเดิมจะใช้ไม่ได้ และพนักงานต้องเข้าสู่ระบบใหม่ในโทรศัพท์
+הקוד יוצג פעם אחת בלבד.|The code will be shown only once.|รหัสจะแสดงเพียงครั้งเดียว
+הקוד לא יוצג שוב. מסרו אותו לעובד בלבד.|The code won’t be shown again. Give it only to the worker.|รหัสจะไม่แสดงอีก กรุณาให้เฉพาะพนักงานคนนั้น
+העתקת הודעה לעובד|Copy message for worker|คัดลอกข้อความให้พนักงาน
+סיום|Done|เสร็จสิ้น
+ההודעה הועתקה|Message copied|คัดลอกข้อความแล้ว
+לא ניתן להעתיק בדפדפן הזה|Can’t copy in this browser|เบราว์เซอร์นี้คัดลอกไม่ได้
+ייבוא עובדים מאקסל|Import workers from Excel|นำเข้าพนักงานจาก Excel
+העתיקו מהאקסל 4 עמודות לפי הסדר והדביקו כאן:|Copy 4 columns from Excel in this order and paste here:|คัดลอก 4 คอลัมน์จาก Excel ตามลำดับแล้ววางที่นี่:
+שם, מספר עובד, טלפון, הסכם|name, worker number, phone, agreement|ชื่อ หมายเลขพนักงาน โทรศัพท์ ข้อตกลง
+. שם ההסכם צריך להיות זהה לשם ב-YmaTime.|. The agreement name must match the name in YmaTime.|. ชื่อข้อตกลงต้องตรงกับชื่อใน YmaTime
+שורות|Rows|แถว
+שפה בטלפון לכל השורות|Phone language for all rows|ภาษาในโทรศัพท์สำหรับทุกแถว
+בדיקה|Check|ตรวจสอบ
+חסר שם או מספר עובד תקין|name or valid number missing|ไม่มีชื่อหรือหมายเลขที่ถูกต้อง
+סיכום שעות חודשי|Monthly hours summary|สรุปชั่วโมงรายเดือน
+נוכחות יומית|Daily attendance|การลงเวลารายวัน
+הדפסה / PDF|Print / PDF|พิมพ์ / PDF
+ייצוא לאקסל|Export to Excel|ส่งออก Excel
+דוח|Report|รายงาน
+כל העובדים|All workers|พนักงานทั้งหมด
+כל המקומות|All places|ทุกสถานที่
+ימי עבודה|Work days|วันทำงาน
+מזה בשבת|Of which Saturday|ในจำนวนนี้วันเสาร์
+חסרים|Missing|ขาด
+תאריך|Date|วันที่
+החודש נעול לשינויים.|This month is locked.|เดือนนี้ถูกล็อก
+החודש נעול לשינויים|The month is locked|เดือนนี้ถูกล็อก
+אין נתונים לחודש ולסינון שנבחרו|No data for this month and filter|ไม่มีข้อมูลสำหรับเดือนและตัวกรองนี้
+אין נתונים לייצוא|Nothing to export|ไม่มีข้อมูลให้ส่งออก
+שעות לפי מקום|Hours by place|ชั่วโมงตามสถานที่
+שעות נוספות מחושבות לפי יום. תוספת שבת ושעות נוספות שבועיות אינן מחושבות.|Overtime is calculated per day. Saturday premium and weekly overtime are not calculated.|คำนวณล่วงเวลาเป็นรายวัน ไม่รวมเงินเพิ่มวันเสาร์และล่วงเวลารายสัปดาห์
+הכללים הועתקו מ-TimeWatch|Rules were copied from TimeWatch|กฎคัดลอกมาจาก TimeWatch
+הסכם חדש|New agreement|ข้อตกลงใหม่
+עריכת הסכם|Edit agreement|แก้ไขข้อตกลง
+לא משולם לפני|Not paid before|ไม่จ่ายก่อน
+לא משולם לפני השעה|Not paid before|ไม่จ่ายก่อนเวลา
+הפסקה|Break|พัก
+הפסקה בדקות|Break in minutes|เวลาพัก (นาที)
+הפסקה רק מעל (שעות)|Break only over (hours)|พักเมื่อเกิน (ชั่วโมง)
+125% מעל|125% over|125% เมื่อเกิน
+150% מעל|150% over|150% เมื่อเกิน
+175% מעל|175% over|175% เมื่อเกิน
+125% מעל (שעות)|125% over (hours)|125% เมื่อเกิน (ชั่วโมง)
+150% מעל (שעות)|150% over (hours)|150% เมื่อเกิน (ชั่วโมง)
+175% מעל (רשות)|175% over (optional)|175% เมื่อเกิน (ไม่บังคับ)
+שישי: 125% מעל (רשות)|Friday: 125% over (optional)|วันศุกร์: 125% เมื่อเกิน (ไม่บังคับ)
+שישי: 150% מעל (רשות)|Friday: 150% over (optional)|วันศุกร์: 150% เมื่อเกิน (ไม่บังคับ)
+הערה|Note|หมายเหตุ
+שינוי הכללים מחשב מחדש גם חודשים קודמים. לשינוי מתאריך מסוים, צרו הסכם חדש ושייכו אליו את העובדים.|Changing the rules also recalculates past months. For a change from a certain date, create a new agreement and assign the workers to it.|การเปลี่ยนกฎจะคำนวณเดือนก่อน ๆ ใหม่ด้วย หากต้องการเปลี่ยนตั้งแต่วันที่กำหนด ให้สร้างข้อตกลงใหม่แล้วกำหนดให้พนักงาน
+סדר המדרגות לא תקין|The thresholds are out of order|ลำดับเกณฑ์ไม่ถูกต้อง
+כבר קיים הסכם בשם הזה|An agreement with this name already exists|มีข้อตกลงชื่อนี้แล้ว
+ההסכם נשמר|Agreement saved|บันทึกข้อตกลงแล้ว
+העתקה לעובדים אחרים|Copy to other workers|คัดลอกให้พนักงานคนอื่น
+ביטול העדכון|Undo update|เลิกทำ
+העדכון בוטל|Update undone|เลิกทำแล้ว
+כל ההסכמים|All agreements|ทุกข้อตกลง
+סימון כל המוצגים|Select all shown|เลือกทั้งหมดที่แสดง
+דיווחים חדשים|new reports|รายการใหม่
+ישתנו|will change|จะเปลี่ยน
+ידולגו|will be skipped|จะข้าม
+כבר זהים|already the same|เหมือนเดิมอยู่แล้ว
+אין מה לשנות|Nothing to change|ไม่มีอะไรต้องเปลี่ยน
+אישור ושמירה|Confirm and save|ยืนยันและบันทึก
+מחיקת אותו יום אצל עובדים אחרים|Delete the same day for other workers|ลบวันเดียวกันของพนักงานคนอื่น
+אם לעובד כבר יש דיווח באותו יום|If the worker already has a report that day|หากพนักงานมีการลงเวลาในวันนั้นแล้ว
+אם כבר יש דיווח|If a report exists|หากมีการลงเวลาแล้ว
+לדלג עליו|Skip it|ข้าม
+להחליף אותו|Replace it|แทนที่
+לא נבחרו עובדים|No workers selected|ยังไม่ได้เลือกพนักงาน
+שם, מספר עובד, טלפון וקוד אישי לא מועתקים. הסכם חדש חל על דיווחים חדשים בלבד.|Name, number, phone and personal code are not copied. A new agreement applies to new reports only.|ไม่คัดลอกชื่อ หมายเลข โทรศัพท์ และรหัส ข้อตกลงใหม่ใช้กับการลงเวลาใหม่เท่านั้น
+לא נבחר מה להעתיק|Nothing chosen to copy|ยังไม่ได้เลือกสิ่งที่จะคัดลอก
+עורכים הרבה עובדים בבת אחת. לפני השמירה מוצג מה ישתנה|Edit many workers at once. You see what will change before saving|แก้ไขพนักงานหลายคนพร้อมกัน ก่อนบันทึกจะแสดงสิ่งที่จะเปลี่ยน
+פעולה|Action|การดำเนินการ
+מתאריך|From date|ตั้งแต่วันที่
+עד תאריך|To date|ถึงวันที่
+קביעת שעות|Set hours|กำหนดเวลา
+שינוי מקום|Change place|เปลี่ยนสถานที่
+העתקה מיום אחר|Copy from another day|คัดลอกจากวันอื่น
+בלי שינוי|No change|ไม่เปลี่ยน
+החלה על הנבחרים|Apply to selected|ใช้กับที่เลือก
+סיבה|Reason|เหตุผล
+מקום חדש|New place|สถานที่ใหม่
+סיבה חדשה|New reason|เหตุผลใหม่
+להעתיק מהיום|Copy from day|คัดลอกจากวันที่
+לדלג על שבת|Skip Saturdays|ข้ามวันเสาร์
+לדלג על שישי|Skip Fridays|ข้ามวันศุกร์
+השעות של הנבחרים|Hours of the selected|เวลาของพนักงานที่เลือก
+כמה משמרות, לעריכה בעדכון נוכחות|Several shifts, edit in Edit attendance|หลายกะ แก้ไขที่หน้าแก้ไขการลงเวลา
+אין דיווח|No report|ไม่มีการลงเวลา
+סמנו עובדים ברשימה למעלה|Tick workers in the list above|เลือกพนักงานจากรายการด้านบน
+אפשר לעדכן עד שלושה חודשים בבת אחת|Up to three months can be updated at once|แก้ไขได้ครั้งละไม่เกินสามเดือน
+אין ימים מתאימים בטווח שנבחר|No matching days in this range|ไม่มีวันที่ตรงในช่วงนี้
+לא הוזנו שעות לנבחרים|No hours entered for the selected|ยังไม่ได้กรอกเวลาของที่เลือก
+יש להזין שעת כניסה או יציאה|Enter a clock-in or clock-out time|กรุณากรอกเวลาเข้าหรือออก
+יש לבחור מאיזה יום להעתיק|Choose the day to copy from|กรุณาเลือกวันที่จะคัดลอก
+לנבחרים אין דיווח ביום שממנו מעתיקים|The selected have no report on that day|พนักงานที่เลือกไม่มีการลงเวลาในวันนั้น
+הערכים שמופיעים בתפריטי הבחירה. ערך לא פעיל נשאר בדיווחים ישנים ולא מוצע בחדשים|The values offered in menus. An inactive value stays in old reports and isn’t offered in new ones|ค่าที่แสดงในเมนู ค่าที่ไม่ใช้งานจะยังอยู่ในรายการเก่าแต่ไม่แสดงให้เลือกใหม่
+סיבות היעדרות|Absence reasons|เหตุผลการลา
+מקומות עבודה|Workplaces|สถานที่ทำงาน
+שינוי השם יופיע גם בדיווחים קודמים.|The new name also shows in past reports.|ชื่อใหม่จะแสดงในรายการเก่าด้วย
+השם כבר קיים ברשימה|This name is already in the list|มีชื่อนี้ในรายการแล้ว
+הגדרות|Settings|การตั้งค่า
+אותן הגדרות נפתחות מכל יישום|The same settings open from every app|การตั้งค่าเดียวกันเปิดได้จากทุกแอป
+רק ל-YmaTime|YmaTime only|เฉพาะ YmaTime
+הפרטים שלי|My details|ข้อมูลของฉัน
+שם, טלפון וסיסמה|Name, phone and password|ชื่อ โทรศัพท์ และรหัสผ่าน
+ניהול משתמשים|Users|ผู้ใช้
+הזמנת משתמשים ותפקידים|Invite users and set roles|เชิญผู้ใช้และกำหนดบทบาท
+עריכת עיצוב|Design|การออกแบบ
+צבעים, לוגו וגופן|Colours, logo and font|สี โลโก้ และแบบอักษร
+הגדרות התראות|Notification settings|การตั้งค่าการแจ้งเตือน
+מתי, למי ועל מה|When, to whom and about what|เมื่อไร ถึงใคร และเรื่องอะไร
+התקנת אפליקציה|Install app|ติดตั้งแอป
+הוספה למסך הבית בטלפון|Add to the phone’s home screen|เพิ่มในหน้าจอหลักของโทรศัพท์
+שפת הממשק במכשיר הזה|Interface language on this device|ภาษาในอุปกรณ์นี้
+הפסקות ושעות נוספות|Breaks and overtime|เวลาพักและล่วงเวลา
+סיבות היעדרות ומקומות עבודה|Absence reasons and workplaces|เหตุผลการลาและสถานที่ทำงาน
+התראות נוכחות|Attendance alerts|การแจ้งเตือนการลงเวลา
+הודעה בבוקר על דיווחים חסרים מאתמול|A morning alert on yesterday’s missing reports|แจ้งเตือนตอนเช้าเรื่องการลงเวลาที่ขาดของเมื่อวาน
+בכל בוקר נבדקים הדיווחים של אתמול. אם חסרה כניסה או יציאה, נשלחת התראה למנהלים שיש להם גישה לעדכון נוכחות.|Yesterday’s reports are checked every morning. If a clock-in or clock-out is missing, managers who can see Edit attendance get an alert.|ทุกเช้าระบบจะตรวจการลงเวลาของเมื่อวาน หากขาดเวลาเข้าหรือออก จะแจ้งผู้จัดการที่เข้าหน้าแก้ไขการลงเวลาได้
+שליחת התראה|Send alert|ส่งการแจ้งเตือน
+פועלת|On|เปิด
+כבויה|Off|ปิด
+שעה|Time|เวลา
+רק מנהל ראשי יכול לשנות התראות|Only a main admin can change alerts|เฉพาะผู้ดูแลหลักเท่านั้นที่เปลี่ยนการแจ้งเตือนได้
+יש לבחור שעה עד 20:00|Choose a time up to 20:00|กรุณาเลือกเวลาไม่เกิน 20:00
+נעילת חודש|Lock month|ล็อกเดือน
+אחרי העברה לשכר אי אפשר לשנות דיווחים|After payroll, reports can’t be changed|หลังส่งเงินเดือนแล้วจะแก้ไขไม่ได้
+בחודש נעול אי אפשר להוסיף, לשנות או למחוק דיווחים. רק מנהל ראשי יכול לפתוח אותו שוב.|In a locked month, reports can’t be added, changed or deleted. Only a main admin can unlock it.|เดือนที่ล็อกจะเพิ่ม แก้ไข หรือลบไม่ได้ เฉพาะผู้ดูแลหลักเท่านั้นที่ปลดล็อกได้
+דיווחים|Reports|การลงเวลา
+נעילה|Lock|ล็อก
+פתיחה|Unlock|ปลดล็อก
+לנעול? לחצו שוב|Lock? Press again|ล็อก? กดอีกครั้ง
+לפתוח? לחצו שוב|Unlock? Press again|ปลดล็อก? กดอีกครั้ง
+החודש ננעל|Month locked|ล็อกเดือนแล้ว
+החודש נפתח|Month unlocked|ปลดล็อกเดือนแล้ว
+אין עדיין חודשים שהסתיימו עם דיווחים|No finished months with reports yet|ยังไม่มีเดือนที่จบแล้วที่มีการลงเวลา
+אפשר לנעול רק חודש שהסתיים|Only a finished month can be locked|ล็อกได้เฉพาะเดือนที่จบแล้ว
+רק מנהל ראשי יכול לנעול או לפתוח חודש|Only a main admin can lock or unlock a month|เฉพาะผู้ดูแลหลักเท่านั้นที่ล็อกหรือปลดล็อกได้
+ההסכם משמש חודש נעול. צרו הסכם חדש ושייכו אליו את העובדים|This agreement is used in a locked month. Create a new one and assign the workers to it|ข้อตกลงนี้ใช้ในเดือนที่ล็อก กรุณาสร้างข้อตกลงใหม่
+יש כבר דיווח חופף לעובד בשעות האלה|The worker already has a report overlapping these hours|พนักงานมีการลงเวลาที่ทับซ้อนกันอยู่แล้ว
+מספר העובד כבר קיים|This worker number already exists|มีหมายเลขพนักงานนี้แล้ว
+יש להזין שם מלא|Enter a full name|กรุณากรอกชื่อเต็ม
+הנתונים השתנו מאז העדכון, ולכן אי אפשר לבטל אותו|The data changed since the update, so it can’t be undone|ข้อมูลเปลี่ยนไปหลังการแก้ไข จึงเลิกทำไม่ได้
+אי אפשר לבטל את העדכון הזה|This update can’t be undone|เลิกทำการแก้ไขนี้ไม่ได้
+העדכון גדול מדי. בחרו פחות עובדים או ימים|The update is too large. Choose fewer workers or days|การแก้ไขใหญ่เกินไป กรุณาเลือกพนักงานหรือวันให้น้อยลง
+העובד לא מוגדר ב-YmaTime|The worker is not set up in YmaTime|พนักงานยังไม่ได้ตั้งค่าใน YmaTime
+ניסיון נוסף|Try again|ลองใหม่
+טוען…|Loading…|กำลังโหลด…
+צריך להיכנס ל-YMARAZ|Sign in to YMARAZ|กรุณาเข้าสู่ระบบ YMARAZ
+הכניסה ל-YmaTime היא דרך המערכת הראשית.|YmaTime uses the main system’s sign-in.|YmaTime ใช้การเข้าสู่ระบบของระบบหลัก
+לכניסה|Sign in|เข้าสู่ระบบ
+עובד? לדיווח נוכחות|Worker? Clock in here|พนักงาน? ลงเวลาที่นี่
+אין לך גישה ל-YmaTime. מנהל ראשי יכול לפתוח אותה בניהול הרשאות.|You don’t have access to YmaTime. A main admin can open it in Permissions.|คุณไม่มีสิทธิ์เข้า YmaTime ผู้ดูแลหลักเปิดได้ในการจัดการสิทธิ์
+לא ניתן לפתוח את YmaTime|YmaTime can’t be opened|เปิด YmaTime ไม่ได้
+חזרה ל-YMARAZ|Back to YMARAZ|กลับไป YMARAZ
+בית אריזה|Packing house|โรงคัดบรรจุ
+חופש|Vacation|ลาพักร้อน
+מחלה|Sick leave|ลาป่วย
+חג|Holiday|วันหยุด
+לימודים|Studies|ลาเรียน
+היעדרות אחרת|Other absence|ลาอื่น ๆ
+העובד|The worker|พนักงาน`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
+window.YMA_PAT=[
+[/נכון ל-(\d\d:\d\d)/g,['as of $1','ณ เวลา $1']],[/נבחרו (\d+)/g,['Selected: $1','เลือกแล้ว $1']],
+[/בנוסף, (\d+) החלקות מגיעות מ-YmaWatermelon ונערכות שם\./g,['The $1 fields come from YmaWatermelon and are edited there.','แปลง $1 แปลงมาจาก YmaWatermelon และแก้ไขที่นั่น']],
+[/ל-(\d+) עובדים אין הסכם עבודה\. השעות שלהם מחושבות בלי הפסקה, ו-125% מעל 9 שעות\./g,['$1 workers have no agreement. Their hours are calculated without a break, with 125% over 9 hours.','พนักงาน $1 คนไม่มีข้อตกลง คำนวณโดยไม่หักเวลาพัก และ 125% เมื่อเกิน 9 ชั่วโมง']],
+[/(\d+) דק' מעל ([\d:]+)/g,['$1 min over $2','$1 นาทีเมื่อเกิน $2']],[/העדכון האחרון שלך, ב-([\d:]+):/g,['Your last update, at $1:','การแก้ไขล่าสุดของคุณ เวลา $1:']],
+[/ייבוא (\d+) עובדים/g,['Import $1 workers','นำเข้าพนักงาน $1 คน']],[/(\d+) עובדים מוכנים לייבוא/g,['$1 workers ready to import','พนักงาน $1 คนพร้อมนำเข้า']],[/(\d+) עובדים נוספו/g,['$1 workers added','เพิ่มพนักงาน $1 คนแล้ว']],[/(\d+) עובדים עודכנו/g,['$1 workers updated','แก้ไขพนักงาน $1 คนแล้ว']],
+[/ההעתקה נשמרה: (\d+) ימים עודכנו/g,['Copy saved: $1 days updated','บันทึกการคัดลอกแล้ว: $1 วัน']],[/נשמר: (\d+) ימים עודכנו/g,['Saved: $1 days updated','บันทึกแล้ว: $1 วัน']],
+[/(\d+) ימים נשמרו\. לא נשמר:/g,['$1 days saved. Not saved:','บันทึกแล้ว $1 วัน ไม่ได้บันทึก:']],[/(\d+) ימים נשמרו אצל /g,['$1 days saved for ','บันทึก $1 วันของ ']],[/יום אחד נשמר אצל /g,['One day saved for ','บันทึกหนึ่งวันของ ']],
+[/הדיווח של ([\d.]+) נמחק אצל /g,['The report of $1 was deleted for ','ลบการลงเวลาวันที่ $1 ของ ']],[/למחוק את הדיווח של ([\d.]+)\?/g,['Delete the report of $1?','ลบการลงเวลาวันที่ $1 หรือไม่?']],
+[/הפרטים של (.+?) עודכנו:/g,['Details of $1 updated:','แก้ไขข้อมูลของ $1 แล้ว:']],[/^קוד חדש ל(.+)$/g,['New code for $1','รหัสใหม่สำหรับ $1']],[/העתקת הגדרות מ(.+)/g,['Copy settings from $1','คัดลอกการตั้งค่าจาก $1']],[/הגדרות מ(.+)/g,['settings from $1','การตั้งค่าจาก $1']],[/העתקה מ(?!יום אחר)(.+)/g,['copy from $1','คัดลอกจาก $1']],
+[/^מתוך (.+?):/g,['From $1:','จาก $1:']],[/(\d+) ימים, ([\d.]+) עד ([\d.]+)/g,['$1 days, $2 to $3','$1 วัน $2 ถึง $3']],[/העתקת ([\d.]+) לעובדים אחרים/g,['Copy $1 to other workers','คัดลอก $1 ให้พนักงานคนอื่น']],
+[/שורה (\d+):/g,['Row $1:','แถว $1:']],[/מספר (\d+) כבר קיים/g,['number $1 already exists','มีหมายเลข $1 แล้ว']],[/הסכם לא מוכר "(.*?)"/g,['unknown agreement "$1"','ไม่รู้จักข้อตกลง "$1"']]];

@@ -3,6 +3,10 @@
 const TXT={he:'נוכחות, שעות, דוחות לשכר',en:'Attendance, hours, payroll reports',th:'ลงเวลา ชั่วโมงงาน รายงานเงินเดือน'};
 const me=()=>{try{return profile}catch(e){return null}},ready=()=>window.ymaPerms&&me();
 const s=document.createElement('script');s.src='/yma-perms.js';s.onload=()=>portal();document.head.appendChild(s);
+const s2=document.createElement('script');s2.src='/yma-core.js';s2.onload=()=>{const iv=setInterval(()=>{if(!me())return;clearInterval(iv);live()},300)};document.head.appendChild(s2);
+// Changes made in another app reach this one without a reload
+function live(){const C=window.ymaCore;C.sync(db,async t=>{const u=me();if(!u)return;if(t.has('notif'))loadNotifications();if(t.has('people')||t.has('fields'))C.whenIdle('data',()=>me()&&refresh());
+ if(t.has('perms')){const {data:n}=await db.from('profiles').select('role,full_name,packing_only,perms').eq('id',u.id).maybeSingle();if(!n||!me())return;if(n.role!==u.role||n.packing_only!==u.packing_only)return C.whenIdle('role',()=>location.reload());if(JSON.stringify(n.perms||{})!==JSON.stringify(u.perms||{})){u.perms=n.perms;const a=document.getElementById('ptTime');if(a&&!ymaPerms.access(u,'ymatime')){const d=document.createElement('div');d.className='pt-soon';a.replaceWith(d)}portal();const v=document.querySelector('#app>.tab:not(.hidden)');if(v)C.whenIdle('tab',()=>tab(v.id))}}})}
 function portal(){if(!ready())return;const P=document.getElementById('portal');if(!P)return;const m=P.querySelector('#ptMelon');if(m)m.hidden=!ymaPerms.access(me(),'ymawatermelon'),m.style.display=m.hidden?'none':'';
  const slot=P.querySelector('.pt-soon');if(!slot||P.querySelector('#ptTime')||!ymaPerms.access(me(),'ymatime'))return;
  const a=document.createElement('a');a.className='pt-app';a.id='ptTime';a.href='/ymatime.html';a.style.cssText='background:#eef4ff!important;border-color:#a9c4fb!important;color:#1e3a8a!important;text-decoration:none;box-sizing:border-box';

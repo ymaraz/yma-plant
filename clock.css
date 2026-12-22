@@ -1,3 +1,4 @@
+:root{--blue:#1d4ed8;--acc:#1d4ed8;--soft:#e0ecff}
 .clock{max-width:430px;min-height:100dvh;margin:auto;padding:22px;font-size:17px;display:flex;flex-direction:column;gap:20px}
 #langs{display:flex;gap:8px}#langs button{flex:1;padding:8px;background:#fff;color:var(--ink);border:1px solid var(--line2);font-weight:500}#langs button[aria-pressed=true]{background:var(--blue);color:#fff}
 .clock main{gap:18px}.clock label{flex:none;font-size:16px;color:var(--ink);font-weight:500}.clock input,.clock select{min-height:54px;font-size:18px}.clock form{display:flex;flex-direction:column;gap:18px}.clock form button{min-height:56px;font-size:19px}
