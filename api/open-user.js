@@ -32,6 +32,9 @@ export default async function handler(req, res) {
       if (!u) return res.status(404).json({ error: 'המשתמש לא נמצא' });
       const r = await admin(`/${u.user}`, 'PUT', { password });
       if (!r.ok) return res.status(502).json({ error: 'שמירת הסיסמה נכשלה' });
+      // The new first password must be replaced at the next sign-in too
+      const m = await fetch(`${url}/rest/v1/profiles?id=eq.${u.user}`, { method: 'PATCH', headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ first_setup: 'pending' }) });
+      if (!m.ok) return res.status(502).json({ error: 'שמירת הסיסמה נכשלה' });
       return res.status(200).json({ login: u.login, password, name: u.name, phone: u.phone, lang: u.lang });
     }
     const w = list.waiting.find(x => x.id === worker);
