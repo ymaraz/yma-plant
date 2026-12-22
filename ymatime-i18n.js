@@ -288,8 +288,130 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaTime|YmaTime navigation|�
 חג|Holiday|วันหยุด
 לימודים|Studies|ลาเรียน
 היעדרות אחרת|Other absence|ลาอื่น ๆ
-העובד|The worker|พนักงาน`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
-window.YMA_PAT=[
+העובד|The worker|พนักงาน
+מפת היום|Today’s map|แผนที่วันนี้
+סיכום חודשי|Monthly check|สรุปรายเดือน
+תקן מול ביצוע|Standard vs. actual|มาตรฐานเทียบกับจริง
+הודעות לעובדים|Messages to workers|ข้อความถึงพนักงาน
+חגים ושבת|Holidays and Saturday|วันหยุดและวันเสาร์
+סיכום נוכחות חודשי|Monthly attendance summary|สรุปการลงเวลารายเดือน
+לא מילאו|Did not report|ไม่ได้ลงเวลา
+חרגו מהשעות|Over their hours|ทำงานเกินชั่วโมง
+עובדים לא מילאו|workers did not report|คนไม่ได้ลงเวลา
+עובדים חרגו מהשעות|workers went over their hours|คนทำงานเกินชั่วโมง
+הודעה מהמנהל|Message from your manager|ข้อความจากผู้จัดการ
+שעות לא תקינות. כתבו למשל 8:30|Invalid hours. Write for example 8:30|ชั่วโมงไม่ถูกต้อง เขียนเช่น 8:30
+יש לבחור מאיזה תאריך האחוזים חלים|Choose the date the percentages start from|เลือกวันที่เริ่มใช้เปอร์เซ็นต์
+אחוז צריך להיות בין 100 ל-400|The percentage must be between 100 and 400|เปอร์เซ็นต์ต้องอยู่ระหว่าง 100 ถึง 400
+שבת, באחוזים|Saturday, percent|วันเสาร์ เปอร์เซ็นต์
+חג, באחוזים|Holiday, percent|วันหยุด เปอร์เซ็นต์
+החל מתאריך|From date|ตั้งแต่วันที่
+ערב חג: שעות תקן|Holiday eve: standard hours|วันก่อนหยุด: ชั่วโมงมาตรฐาน
+שדה ריק: משלמים כמו ביום רגיל. שעות נוספות בשבת ובחג מקבלות תוספת של 25% ואחר כך 50% מעל האחוז שנקבע. משמרת נחשבת לפי היום שבו התחילה.|Empty: paid like an ordinary day. Overtime on Saturdays and holidays adds 25% and then 50% on top of the percentage set. A shift counts by the day it started.|ว่างไว้: จ่ายเหมือนวันธรรมดา โอทีวันเสาร์และวันหยุดเพิ่ม 25% แล้ว 50% จากเปอร์เซ็นต์ที่ตั้งไว้ กะงานนับตามวันที่เริ่ม
+החגים כבר מסומנים עד סוף 2036|Holidays are already marked until the end of 2036|วันหยุดถูกกำหนดไว้แล้วถึงสิ้นปี 2036
+לחיצה על יום פותחת אותו לשינוי|Click a day to change it|กดที่วันเพื่อแก้ไข
+תצוגת שנה|Year view|ดูทั้งปี
+תצוגת חודש|Month view|ดูรายเดือน
+החודש הקודם|Previous month|เดือนก่อน
+החודש הבא|Next month|เดือนถัดไป
+השנה הקודמת|Previous year|ปีก่อน
+השנה הבאה|Next year|ปีถัดไป
+הקודם|Previous|ก่อนหน้า
+שבת|Saturday|วันเสาร์
+שישי|Friday|วันศุกร์
+ערב חג|Holiday eve|วันก่อนหยุด
+חול המועד|Intermediate days|วันระหว่างเทศกาล
+כמה משלמים בשבת ובחג|Pay on Saturdays and holidays|ค่าจ้างวันเสาร์และวันหยุด
+בחג אין שעות תקן, ומשלמים לפי האחוז של חג. חול המועד מחושב כמו יום רגיל.|A holiday has no standard hours and is paid by the holiday percentage. Intermediate days count as ordinary days.|วันหยุดไม่มีชั่วโมงมาตรฐาน และจ่ายตามเปอร์เซ็นต์วันหยุด วันระหว่างเทศกาลนับเหมือนวันธรรมดา
+הסרה מהלוח|Remove from the calendar|ลบออกจากปฏิทิน
+היום הוסר מהלוח|The day was removed|ลบวันออกแล้ว
+ראשון עד חמישי|Sunday to Thursday|อาทิตย์ถึงพฤหัส
+השעות לימים ראשון עד שישי הועתקו מ-TimeWatch. ההשוואה היא לשעות אחרי ניכוי הפסקה. חג, חופשה ומחלה יורדים מהתקן.|Sunday to Friday hours were copied from TimeWatch. The comparison is to hours after the break. Holidays, vacation and sick days reduce the standard.|ชั่วโมงวันอาทิตย์ถึงศุกร์คัดลอกจาก TimeWatch เทียบกับชั่วโมงหลังหักพัก วันหยุด ลาพักร้อน และลาป่วยไม่นับในมาตรฐาน
+לא הוגדר תקן|No standard set|ไม่ได้ตั้งมาตรฐาน
+בדיוק בתקן|Exactly on standard|ตรงมาตรฐาน
+כמה עבד כל עובד לעומת מה שנקבע לו, עד אתמול|Hours worked against the hours set, up to yesterday|ชั่วโมงทำงานเทียบกับที่กำหนด ถึงเมื่อวาน
+כולם|Everyone|ทุกคน
+רק מי שחסר לו|Only those short of hours|เฉพาะคนที่ชั่วโมงขาด
+רק מי שמעל התקן|Only those over the standard|เฉพาะคนที่เกินมาตรฐาน
+תקן|Standard|มาตรฐาน
+בפועל|Actual|จริง
+הפרש|Difference|ส่วนต่าง
+שעות תקן ליום|Standard hours per day|ชั่วโมงมาตรฐานต่อวัน
+לא דיווח|Not reported|ไม่ได้ลงเวลา
+באילו ימים|Which days|วันไหนบ้าง
+ימים|Days|วัน
+אין|None|ไม่มี
+עד אתמול|up to yesterday|ถึงเมื่อวาน
+ב-1 בכל חודש נשלחת התראה עם הסיכום של החודש שהסתיים|On the 1st of each month a notification is sent with the summary of the month that ended|ทุกวันที่ 1 จะมีการแจ้งเตือนสรุปเดือนที่ผ่านมา
+חריגה נספרת|Count as over|นับว่าเกิน
+מכל דקה|From any minute|ตั้งแต่นาทีแรก
+מעל 15 דקות|Over 15 minutes|เกิน 15 นาที
+מעל חצי שעה|Over half an hour|เกินครึ่งชั่วโมง
+מעל שעה|Over an hour|เกินหนึ่งชั่วโมง
+סה"כ חריגה|Total over|รวมที่เกิน
+חריגה|Over|เกิน
+חריגה היא יותר משעות התקן של אותו יום. בשבת ובחג אין תקן, ולכן כל השעות נספרות.|Over means more than that day’s standard hours. Saturdays and holidays have no standard, so all their hours count.|เกินหมายถึงมากกว่าชั่วโมงมาตรฐานของวันนั้น วันเสาร์และวันหยุดไม่มีมาตรฐาน จึงนับทุกชั่วโมง
+איפה כל עובד דיווח כניסה ויציאה|Where each worker clocked in and out|พนักงานแต่ละคนลงเวลาที่ไหน
+המפה לא נטענה. בדקו את האינטרנט ונסו שוב.|The map did not load. Check the internet and try again.|โหลดแผนที่ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่
+כניסות|Clock-ins|เข้างาน
+יציאות|Clock-outs|ออกงาน
+הצגה|Show|แสดง
+מפה|Map|แผนที่
+המספר הוא כמה עובדים דיווחו באותו מקום. לחיצה עליו מציגה מי הם.|The number is how many workers reported at that spot. Click it to see who.|ตัวเลขคือจำนวนพนักงานที่ลงเวลาที่จุดนั้น กดเพื่อดูรายชื่อ
+אין דיווחים עם מיקום ביום הזה|No reports with a location on this day|ไม่มีการลงเวลาที่มีตำแหน่งในวันนี้
+דיווחים בלי מיקום|Reports without a location|ลงเวลาโดยไม่มีตำแหน่ง
+דיווחו רחוק מהמקום שבחרו|Reported far from the place they chose|ลงเวลาไกลจากสถานที่ที่เลือก
+דיווחו רחוק|Reported far away|ลงเวลาไกล
+כל הדיווחים|All reports|ทั้งหมด
+פתיחה במפות|Open in Maps|เปิดในแผนที่
+ק"מ|km|กม.
+מופיעה במסך הנוכחות של העובד, בשפה שלו. מי שהתחבר עם משתמש ואישר התראות יקבל גם התראה בטלפון|Shown on the worker’s attendance screen, in his language. Workers who signed in with a user and allowed notifications also get one on the phone|แสดงในหน้าลงเวลาของพนักงานตามภาษา ผู้ที่เข้าสู่ระบบและอนุญาตการแจ้งเตือนจะได้รับบนโทรศัพท์ด้วย
+הודעה חדשה|New message|ข้อความใหม่
+עברית|Hebrew|ฮีบรู
+תאית|Thai|ไทย
+אנגלית|English|อังกฤษ
+עכשיו|Now|ตอนนี้
+בתאריך ושעה|At a date and time|ตามวันและเวลา
+תאריך ושעה|Date and time|วันและเวลา
+נשלחו|Sent|ส่งแล้ว
+מתוזמנת|Scheduled|ตั้งเวลาไว้
+מי לא קרא|Who has not read it|ใครยังไม่อ่าน
+עוד לא קראו|Not read yet|ยังไม่อ่าน
+עוד לא נשלחו הודעות|No messages sent yet|ยังไม่มีข้อความ
+למחוק את ההודעה?|Delete the message?|ลบข้อความนี้หรือไม่?
+היא תימחק גם מהמסך של העובדים שעוד לא קראו אותה.|It is also removed from the screens of workers who have not read it.|จะถูกลบจากหน้าจอของพนักงานที่ยังไม่ได้อ่านด้วย
+ההודעה נמחקה|Message deleted|ลบข้อความแล้ว
+ההודעה נשלחה|Message sent|ส่งข้อความแล้ว
+ההודעה תוזמנה|Message scheduled|ตั้งเวลาข้อความแล้ว
+יש לכתוב הודעה|Write a message|กรุณาเขียนข้อความ
+יש לבחור תאריך ושעה|Choose a date and time|เลือกวันและเวลา
+ההודעה ארוכה מדי|The message is too long|ข้อความยาวเกินไป
+השעה שנבחרה כבר עברה|The chosen time has passed|เวลาที่เลือกผ่านไปแล้ว
+אפשר לתזמן עד 90 ימים קדימה|You can schedule up to 90 days ahead|ตั้งเวลาล่วงหน้าได้ไม่เกิน 90 วัน
+שליחה|Send|ส่ง
+לראות הודעות שנשלחו|See sent messages|ดูข้อความที่ส่ง
+לשלוח ולמחוק הודעות|Send and delete messages|ส่งและลบข้อความ
+הסכמי עבודה, חגים ושבת|Work agreements, holidays and Saturday|ข้อตกลง วันหยุด และวันเสาร์
+לוח החגים ואחוזי התשלום|Holiday calendar and pay percentages|ปฏิทินวันหยุดและเปอร์เซ็นต์ค่าจ้าง
+לראות ולייצא דוחות, תקן וסיכום חודשי|See and export reports, standard hours and the monthly check|ดูและส่งออกรายงาน มาตรฐาน และสรุปรายเดือน
+לראות מי בעבודה היום ואיפה|See who is working today and where|ดูว่าวันนี้ใครทำงานและที่ไหน
+השינוי חל על חודש נעול. בחרו תאריך מאוחר יותר, או צרו הסכם חדש|The change affects a locked month. Choose a later date or create a new agreement|การเปลี่ยนแปลงมีผลกับเดือนที่ล็อก เลือกวันหลังจากนั้นหรือสร้างข้อตกลงใหม่
+שבת וחג|Saturday and holiday|วันเสาร์และวันหยุด
+שעות נוספות מחושבות לפי יום. שבת וחג מקבלים תוספת רק בהסכם שנקבע לו אחוז. שעות נוספות שבועיות אינן מחושבות.|Overtime is calculated per day. Saturdays and holidays get extra pay only in agreements with a percentage. Weekly overtime is not calculated.|โอทีคำนวณรายวัน วันเสาร์และวันหยุดได้เพิ่มเฉพาะข้อตกลงที่ตั้งเปอร์เซ็นต์ ไม่คำนวณโอทีรายสัปดาห์
+ערב פסח|Passover eve|วันก่อนเทศกาลปัสคา
+פסח|Passover|เทศกาลปัสคา
+שביעי של פסח|Seventh day of Passover|วันที่เจ็ดของปัสคา
+יום הזיכרון|Memorial Day|วันรำลึก
+יום העצמאות|Independence Day|วันประกาศอิสรภาพ
+שבועות|Shavuot|เทศกาลชาวูโอต
+ראש השנה א'|Rosh Hashanah 1|ปีใหม่ยิววันที่ 1
+ראש השנה ב'|Rosh Hashanah 2|ปีใหม่ยิววันที่ 2
+ראש השנה|Rosh Hashanah|ปีใหม่ยิว
+יום כיפור|Yom Kippur|วันยมคิปปูร์
+סוכות|Sukkot|เทศกาลสุคต
+שמחת תורה|Simchat Torah|ซิมหัตโทราห์
+ערב|Eve of|ก่อน`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
+window.YMA_PAT=[[/מעל ב-([\d:]+)/g,['Over by $1','เกิน $1']],[/חסר ([\d:]+)/g,['Short $1','ขาด $1']],[/קראו (\d+) מתוך (\d+)/g,['Read by $1 of $2','อ่านแล้ว $1 จาก $2']],[/שליחה ל-(\d+) עובדים/g,['Send to $1 workers','ส่งถึงพนักงาน $1 คน']],[/לשלוח ל-(\d+) עובדים\?/g,['Send to $1 workers?','ส่งถึงพนักงาน $1 คนหรือไม่?']],[/אין נוסח ב(עברית|תאית|אנגלית): (\d+) עובדים יראו שפה אחרת/g,['No text in $1: $2 workers will see another language','ไม่มีข้อความภาษา$1: พนักงาน $2 คนจะเห็นภาษาอื่น']],
 [/נכון ל-(\d\d:\d\d)/g,['as of $1','ณ เวลา $1']],[/נבחרו (\d+)/g,['Selected: $1','เลือกแล้ว $1']],
 [/בנוסף, (\d+) החלקות מגיעות מ-YmaWatermelon ונערכות שם\./g,['The $1 fields come from YmaWatermelon and are edited there.','แปลง $1 แปลงมาจาก YmaWatermelon และแก้ไขที่นั่น']],
 [/ל-(\d+) עובדים אין הסכם עבודה\. השעות שלהם מחושבות בלי הפסקה, ו-125% מעל 9 שעות\./g,['$1 workers have no agreement. Their hours are calculated without a break, with 125% over 9 hours.','พนักงาน $1 คนไม่มีข้อตกลง คำนวณโดยไม่หักเวลาพัก และ 125% เมื่อเกิน 9 ชั่วโมง']],

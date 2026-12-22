@@ -16,3 +16,5 @@
 .sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sum div{background:var(--sur);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:14px;color:var(--mut)}.sum b{display:block;font-size:22px;color:var(--ink)}.sum .w b,.w{color:#b45309;font-weight:700}.g{font-weight:500}
 .rt{background:var(--sur);border:1px solid var(--line);border-radius:14px;border-collapse:separate;border-spacing:0;overflow:clip;table-layout:fixed}.rt th,.rt td{text-align:center;padding:9px 3px;font-size:14px;white-space:normal;overflow-wrap:anywhere}.rt th:first-child{width:23%}.rt th:nth-child(4){width:24%}
 .clock .fx{min-height:34px;padding:4px 8px;font-size:14px;background:#fef3c7;color:#7c4a03}
+
+.msg{border:2px solid var(--blue)}.msg p{margin:0;font-size:18px;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
