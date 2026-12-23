@@ -64,7 +64,9 @@ main.onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
 
 const pack=window.ygPack({$,$$,esc,run,db,can,head,chip,toast,busy,form,main,dlg,route:()=>route(),SEASON,plots:()=>plots,tasks:()=>tasks,me:()=>me});Object.assign(V,pack.V);
 const NEED={home:['yg_home','v'],plots:['yg_tasks','v'],board:['yg_tasks','v'],report:['yg_tasks','e'],sprays:['yg_spray','v'],crews:['yg_crew','v'],...pack.NEED};
-const ok=v=>!!NEED[v]&&can(...NEED[v]);
+// The field report is a phone screen: shown on a phone or in the installed app, not in a browser on a computer
+const phone=['(display-mode: standalone)','(hover: none) and (pointer: coarse)'].some(q=>matchMedia(q).matches)||navigator.standalone===true;
+const ok=v=>!!NEED[v]&&(v!=='report'||phone)&&can(...NEED[v]);
 function route(){const [v,a]=location.hash.slice(1).split('/'),k=ok(v)?v:(me.role==='worker'?['report','home']:['home','report']).concat(Object.keys(NEED)).find(ok);$$('nav a,#top a').forEach(x=>{const [n,s]=x.hash.slice(1).split('/');x.hidden=!ok(n);n===k&&(!s||s===a)?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});$$('nav .gp').forEach(g=>g.hidden=!$('a:not([hidden])',g));$$('#top .dd').forEach(d=>{d.hidden=!$('a:not([hidden])',d);d.classList.toggle('cur',!!$('[aria-current]',d))});
  if(!k){main.innerHTML='<div class="card empty">אין מסכים פתוחים עבורך ב-YmaGrape. פנה למנהל.</div>';return}if(['home','plots','board','report'].includes(k)&&!plots.length){main.innerHTML='<div class="card empty">אין עדיין חלקות</div>';return}V[k](a)}
 // The stock and tables menus open and close the same way
