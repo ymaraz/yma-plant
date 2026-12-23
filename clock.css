@@ -20,3 +20,4 @@
 .bx{border-radius:20px}.hrs{text-align:center;gap:4px}.hrs>b{font-size:60px;line-height:1.15;min-height:69px}.hrs .tk{border-top:1px solid var(--line);margin-top:8px;padding-top:10px}.mon{flex-direction:row;justify-content:space-between;align-items:center}.mon b{font-size:22px}
 .nv{border-color:var(--line)}.nv svg{color:inherit}.nv button[aria-current]{color:var(--ink)}
 @media(min-width:821px){nav.nv{inset-block-start:auto;border-inline-end:0;width:100%;padding:8px 12px 12px;flex-direction:row}.clock #view{padding:0}}
+.gp{background:var(--peach);border-color:#f3d9b5}.gp button{min-height:52px;font-size:18px}

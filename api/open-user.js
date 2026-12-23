@@ -4,7 +4,8 @@
 import { randomInt } from 'node:crypto';
 
 const ABC = 'abcdefghjkmnpqrstuvwxyz23456789';
-const newPassword = () => [0, 0, 0].map(() => Array.from({ length: 4 }, () => ABC[randomInt(ABC.length)]).join('')).join('-');
+// 8 characters, always with letters and at least one digit
+const newPassword = () => { for (;;) { const p = Array.from({ length: 8 }, () => ABC[randomInt(ABC.length)]).join(''); if (/\d/.test(p) && /[a-z]/.test(p)) return p; } };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export default async function handler(req, res) {
