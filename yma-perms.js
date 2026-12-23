@@ -40,17 +40,28 @@ const APPS=[
  ['yt_agr','הסכמי עבודה, חגים ושבת','ניהול נוכחות',{v:'לראות הסכמים',a:'להוסיף הסכם',e:'לערוך הסכם',d:'למחוק הסכם'}],
  ['yt_lists','רשימות','ניהול נוכחות',{v:'לראות סיבות ומשימות',a:'להוסיף לרשימה',e:'לערוך ברשימה'}]],
  base(u,k){return k==='yt_self'?u.role==='worker':u.role==='manager'}},
-{key:'ymagrape',name:'YmaGrape',color:'#8a1f4d',defaultOpen:true,may:u=>!u.packing_only,
+{key:'ymagrape',name:'YmaGrape',color:'#8a1f4d',defaultOpen:true,packClosed:true,may:()=>true,
+ settings:[['defaults','ברירת מחדל','ערכות למשטח חדש, שם העסק ומספר תעודה ראשון','/ymagrape.html#set/defaults','yg_set'],['packers','משתמשי בית אריזה','מי נכנס לבית האריזה של הענבים','/ymagrape.html#set/packers']],
  tile:{href:'/ymagrape.html',bg:'#fdf0f5',line:'#e3a9c1',ink:'#8a1f4d',ring:'#f6d5e2',icon:'<svg width="56" height="56" viewBox="14 12 56 56" aria-hidden="true"><path d="M42 30c0-6 2-10 6-13" stroke="#6b4a2b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M44 25c5-7 13-7 18-4-3 7-11 9-18 4z" fill="#3b8a45"/><g fill="#8a1f4d"><circle cx="29" cy="36" r="7"/><circle cx="42" cy="36" r="7"/><circle cx="55" cy="36" r="7"/><circle cx="35.5" cy="47" r="7"/><circle cx="48.5" cy="47" r="7"/><circle cx="42" cy="58" r="7"/></g></svg>',
   text:{he:'חלקות, עבודות עונה, ריסוסים',en:'Plots, season work, sprays',th:'แปลง งานประจำฤดูกาล การพ่นยา'}},
  screens:[
  ['yg_home','מסך הבית','ענבים',{v:'לראות את מצב החלקות'}],
  ['yg_tasks','עבודות העונה','ענבים',{v:'לראות את העבודות בכל חלקה',e:'לסמן שבוצע ולדווח מהשטח'}],
  ['yg_spray','ריסוסים והורמונים','ענבים',{v:'לראות ריסוסים',a:'להוסיף ריסוס',e:'לערוך ריסוס',d:'למחוק ריסוס'}],
- ['yg_crew','צוותים','ענבים',{v:'לראות עבודות של צוותים',a:'להוסיף עבודה',e:'לערוך עבודה',d:'למחוק עבודה'}]],
- base(u,k){return u.role==='manager'||(u.role==='worker'&&k==='yg_tasks')}}];
+ ['yg_crew','צוותים','ענבים',{v:'לראות עבודות של צוותים',a:'להוסיף עבודה',e:'לערוך עבודה',d:'למחוק עבודה'}],
+ ['yg_irr','השקיות','ענבים',{v:'לראות השקיות ותוכנית השקיה',a:'לדווח השקיה',e:'לתקן דיווח ותוכנית',d:'למחוק דיווח'}],
+ ['yg_pal','תעודת משטח ומעקב אריזות','בית אריזה ענבים',{v:'לראות משטחים',a:'להקים משטח',e:'לערוך משטח',d:'למחוק משטח'}],
+ ['yg_note','תעודות משלוח ומשלוחים','בית אריזה ענבים',{v:'לראות תעודות ומשלוחים',a:'להפיק תעודה',e:'לערוך ולסגור תעודה',d:'לבטל תעודה'}],
+ ['yg_work','מעקב עבודה','בית אריזה ענבים',{v:'לראות את מעקב העבודה',a:'להוסיף יום',e:'לערוך יום',d:'למחוק יום'}],
+ ['yg_stock','מלאי ותנועות אריזה','בית אריזה ענבים',{v:'לראות מלאי',a:'להוסיף תנועה',e:'לערוך תנועה',d:'למחוק תנועה'}],
+ ['yg_tables','טבלאות, כולל הלקוחות המשותפים','ניהול ענבים',{v:'לראות את הטבלאות',a:'להוסיף שורה',e:'לערוך שורה',d:'למחוק שורה'}],
+ ['yg_data','דוחות ונתונים','ניהול ענבים',{v:'לראות ולייצא נתונים'}],
+ ['yg_set','הגדרות וברירת מחדל','ניהול ענבים',{v:'לראות את ההגדרות',e:'לשנות את ההגדרות'}]],
+ base(u,k){return u.role==='manager'?!u.packing_only||['yg_pal','yg_note','yg_work'].includes(k):u.role==='worker'&&k==='yg_tasks'}}];
+// A packing-house user enters an app marked packClosed only when it was opened for him
+const shut=(u,a)=>a.defaultOpen===false||!!(a.packClosed&&u.packing_only);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function access(u,key){const a=APPS.find(x=>x.key===key);if(!u||!a)return false;if(u.role==='admin')return true;if(!a.may(u))return false;const v=u.perms?.[key]?.v;return a.defaultOpen===false?v===true:v!==false}
+function access(u,key){const a=APPS.find(x=>x.key===key);if(!u||!a)return false;if(u.role==='admin')return true;if(!a.may(u))return false;const v=u.perms?.[key]?.v;return shut(u,a)?v===true:v!==false}
 // Beyond the role: only for a plain worker, and only what was ticked for him
 const grantable=(u,screen)=>u.role==='worker'&&!u.packing_only&&screen!=='yt_self';
 const grants=(u,a)=>a.screens.flatMap(([k,,,x])=>Object.keys(x).filter(t=>!a.base(u,k,t)&&grantable(u,k)&&u.perms?.[k]?.[t]===true).map(t=>[k,t]));
@@ -65,7 +76,7 @@ const roleName=u=>u.packing_only?'בית אריזה':u.role==='manager'?'מנה�
 const acts=(u,a)=>a.screens.flatMap(([k,,,x])=>Object.keys(x).filter(t=>a.base(u,k,t)).map(t=>[k,t]));
 // none, view (every change is refused, also by the database), edit, or custom: set screen by screen
 function level(u,key){const a=APPS.find(x=>x.key===key);if(!a.may(u))return null;if(!access(u,key))return 'none';if(u.perms?.[key]?.ro===true)return 'view';return acts(u,a).every(([k,t])=>u.perms?.[k]?.[t]!==false)&&!grants(u,a).length?'edit':'custom'}
-function permsOf(key,lv){const a=APPS.find(x=>x.key===key);return lv==='none'?{[key]:{v:false}}:lv==='view'?{[key]:{v:true,ro:true}}:a.defaultOpen===false?{[key]:{v:true}}:{}}
+function permsOf(key,lv){const a=APPS.find(x=>x.key===key);return lv==='none'?{[key]:{v:false}}:lv==='view'?{[key]:{v:true,ro:true}}:a.defaultOpen===false||a.packClosed?{[key]:{v:true}}:{}}
 const keysOf=key=>[key,...APPS.find(x=>x.key===key).screens.map(x=>x[0])];
 async function save(list,key,perms){const keys=keysOf(key),{error}=await db_.rpc('yma_set_access',{p_users:list.filter(u=>!u.waiting).map(u=>u.id),p_workers:list.filter(u=>u.waiting).map(u=>u.id),p_keys:keys,p_perms:perms});if(error)throw error;for(const u of list){const p={...(u.perms||{})};keys.forEach(k=>delete p[k]);u.perms={...p,...perms}}}
 const setAccess=(client,list,key,lv)=>{db_=client;return save(list,key,permsOf(key,lv))};
