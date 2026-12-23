@@ -436,8 +436,62 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaTime|YmaTime navigation|�
 עוד לא דיווחו היום|Have not reported today|ยังไม่ลงเวลาวันนี้
 לרשימה|Show list|ดูรายชื่อ
 תיקון|Correct|แก้ไข
-הכול מסודר|All in order|เรียบร้อยทั้งหมด`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
-window.YMA_PAT=[[/מעל ב-([\d:]+)/g,['Over by $1','เกิน $1']],[/חסר ([\d:]+)/g,['Short $1','ขาด $1']],[/קראו (\d+) מתוך (\d+)/g,['Read by $1 of $2','อ่านแล้ว $1 จาก $2']],[/שליחה ל-(\d+) עובדים/g,['Send to $1 workers','ส่งถึงพนักงาน $1 คน']],[/לשלוח ל-(\d+) עובדים\?/g,['Send to $1 workers?','ส่งถึงพนักงาน $1 คนหรือไม่?']],[/אין נוסח ב(עברית|תאית|אנגלית): (\d+) עובדים יראו שפה אחרת/g,['No text in $1: $2 workers will see another language','ไม่มีข้อความภาษา$1: พนักงาน $2 คนจะเห็นภาษาอื่น']],
+הכול מסודר|All in order|เรียบร้อยทั้งหมด
+התקן וההפרש מחושבים עד אתמול.|The standard and the difference are calculated up to yesterday.|มาตรฐานและส่วนต่างคำนวณถึงเมื่อวาน
+כרטיס עובד|Worker card|บัตรพนักงาน
+כרטיס אחד|1 card|1 ใบ
+בוחרים מה להציג, והדוח נפתח בחלון חדש|Choose what to show, and the report opens in a new window|เลือกสิ่งที่จะแสดง แล้วรายงานจะเปิดในหน้าต่างใหม่
+על מי ועל מתי|Who and when|ใครและเมื่อไร
+תקופה|Period|ช่วงเวลา
+חודש אחד|One month|หนึ่งเดือน
+מתאריך עד תאריך|From date to date|จากวันที่ถึงวันที่
+כמה חודשים|Several months|หลายเดือน
+מחודש|From month|จากเดือน
+עד חודש|To month|ถึงเดือน
+שנה|Year|ปี
+מיון|Sort|เรียงตาม
+לפי שם|By name|ตามชื่อ
+לפי מספר עובד|By worker number|ตามหมายเลขพนักงาน
+לפי צוות|By team|ตามทีม
+רק מי שיש לו דיווחים|Only workers with reports|เฉพาะผู้ที่มีการลงเวลา
+בחירת עובדים|Choose workers|เลือกพนักงาน
+מה להציג בדוח|What to show in the report|สิ่งที่จะแสดงในรายงาน
+סימון הכול|Select all|เลือกทั้งหมด
+כניסה ויציאה|Clock in and out|เข้าและออกงาน
+פירוט 100%, 125%, 150%|Split into 100%, 125%, 150%|แยก 100%, 125%, 150%
+תקן והפרש|Standard and difference|มาตรฐานและส่วนต่าง
+הערות והיעדרויות|Notes and absences|หมายเหตุและการลา
+סיכום שבועי|Weekly summary|สรุปรายสัปดาห์
+סיכום שבוע|Week total|รวมสัปดาห์
+סיכום בעשרוני|Decimal total|ยอดรวมแบบทศนิยม
+סה"כ בעשרוני|Decimal total|รวมแบบทศนิยม
+בעשרוני|decimal|ทศนิยม
+סיכום ימים|Summary of days|สรุปจำนวนวัน
+סיכום שעות לתשלום|Summary of paid hours|สรุปชั่วโมงที่จ่าย
+שעות לתשלום|Paid hours|ชั่วโมงที่จ่าย
+מקום לחתימות|Room for signatures|ช่องลงชื่อ
+כל עובד בדף נפרד|Each worker on a separate page|พนักงานละหนึ่งหน้า
+כל העובדים ברצף|All workers one after the other|พนักงานทุกคนต่อเนื่องกัน
+אקסל|Excel|Excel
+הצגת הדוח|Show the report|แสดงรายงาน
+הבחירות נשמרות לפעם הבאה. החודש מתחיל תמיד מהחודש הנוכחי.|Your choices are kept for next time. The month always starts at the current month.|ระบบจะจำตัวเลือกไว้สำหรับครั้งหน้า เดือนจะเริ่มที่เดือนปัจจุบันเสมอ
+הדפדפן חסם את החלון החדש. יש לאשר חלונות קופצים לאתר.|The browser blocked the new window. Allow pop-ups for this site.|เบราว์เซอร์บล็อกหน้าต่างใหม่ กรุณาอนุญาตป๊อปอัปสำหรับเว็บไซต์นี้
+אין עובדים שמתאימים לבחירה|No workers match your choice|ไม่มีพนักงานที่ตรงกับตัวเลือก
+לא נבחר מה להציג בדוח|Nothing was chosen to show in the report|ยังไม่ได้เลือกสิ่งที่จะแสดงในรายงาน
+תאריך ההתחלה מאוחר מתאריך הסיום|The start date is after the end date|วันที่เริ่มอยู่หลังวันที่สิ้นสุด
+חודש ההתחלה מאוחר מחודש הסיום|The first month is after the last month|เดือนเริ่มอยู่หลังเดือนสิ้นสุด
+אפשר להציג עד שנה אחת בכל פעם|Up to one year can be shown at a time|แสดงได้ครั้งละไม่เกินหนึ่งปี
+ימים בלי דיווח|Days without a report|วันที่ไม่ได้ลงเวลา
+ימים עם דיווח חסר|Days with a missing report|วันที่ลงเวลาไม่ครบ
+אין שעות|No hours|ไม่มีชั่วโมง
+חתימת העובד|Worker's signature|ลายเซ็นพนักงาน
+חתימת המנהל|Manager's signature|ลายเซ็นผู้จัดการ
+הופק|Created|จัดทำเมื่อ
+הדוח נפתח ממסך|The report opens from|เปิดรายงานได้จาก
+מכין את הדוח…|Preparing the report…|กำลังเตรียมรายงาน…
+מעבר לעובד|Go to worker|ไปที่พนักงาน
+סיכום|Summary|สรุป`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
+window.YMA_PAT=[[/(\d+) כרטיסים/g,['$1 cards','$1 ใบ']],[/([\d.]+) עד ([\d.]+)/g,['$1 to $2','$1 ถึง $2']],[/מעל ב-([\d:]+)/g,['Over by $1','เกิน $1']],[/חסר ([\d:]+)/g,['Short $1','ขาด $1']],[/קראו (\d+) מתוך (\d+)/g,['Read by $1 of $2','อ่านแล้ว $1 จาก $2']],[/שליחה ל-(\d+) עובדים/g,['Send to $1 workers','ส่งถึงพนักงาน $1 คน']],[/לשלוח ל-(\d+) עובדים\?/g,['Send to $1 workers?','ส่งถึงพนักงาน $1 คนหรือไม่?']],[/אין נוסח ב(עברית|תאית|אנגלית): (\d+) עובדים יראו שפה אחרת/g,['No text in $1: $2 workers will see another language','ไม่มีข้อความภาษา$1: พนักงาน $2 คนจะเห็นภาษาอื่น']],
 [/נכון ל-(\d\d:\d\d)/g,['as of $1','ณ เวลา $1']],[/נבחרו (\d+)/g,['Selected: $1','เลือกแล้ว $1']],
 [/בנוסף, (\d+) החלקות מגיעות מ-YmaWatermelon ונערכות שם\./g,['The $1 fields come from YmaWatermelon and are edited there.','แปลง $1 แปลงมาจาก YmaWatermelon และแก้ไขที่นั่น']],
 [/ל-(\d+) עובדים אין הסכם עבודה\. השעות שלהם מחושבות בלי הפסקה, ו-125% מעל 9 שעות\./g,['$1 workers have no agreement. Their hours are calculated without a break, with 125% over 9 hours.','พนักงาน $1 คนไม่มีข้อตกลง คำนวณโดยไม่หักเวลาพัก และ 125% เมื่อเกิน 9 ชั่วโมง']],
