@@ -35,4 +35,18 @@
 אין מסכים פתוחים עבורך בבית האריזה. פנה למנהל.|No packing house screens are open for you. Ask a manager.|ไม่มีหน้าจอโรงบรรจุที่เปิดให้คุณ ติดต่อผู้จัดการ
 הכניסה לבית האריזה היא דרך המערכת הראשית.|The packing house opens through the main system.|เข้าโรงบรรจุผ่านระบบหลัก
 אין לך גישה לבית האריזה. מנהל ראשי יכול לפתוח אותה בניהול הרשאות.|You have no access to the packing house. An admin can open it in Permissions.|คุณไม่มีสิทธิ์เข้าโรงบรรจุ ผู้ดูแลระบบเปิดให้ได้ในการจัดการสิทธิ์
-לא ניתן לפתוח את בית האריזה|The packing house can’t be opened|เปิดโรงบรรจุไม่ได้`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]})})();
+לא ניתן לפתוח את בית האריזה|The packing house can’t be opened|เปิดโรงบรรจุไม่ได้
+הדפסת מדבקה אחרי השמירה|Print a label after saving|พิมพ์ฉลากหลังบันทึก
+נבדק ביופי של ירקות|Checked at Yofi Shel Yerakot|ตรวจที่ Yofi Shel Yerakot แล้ว
+בדיקת מחירים|Price check|ตรวจราคา
+לא בוצע|Not done|ยังไม่ทำ
+כל המגדלים והלקוחות במקום אחד. מתעדכן לבד.|All growers and customers in one place. Updates by itself.|ผู้ปลูกและลูกค้าทั้งหมดในที่เดียว อัปเดตเอง
+לפי חלקה|By plot|ตามแปลง
+ללא חלקה|No plot|ไม่มีแปลง
+מי רואה ועובד רק בבית האריזה|Who sees and works only in the packing house|ใครเห็นและทำงานเฉพาะในโรงบรรจุ
+בית אריזה בלבד|Packing house only|เฉพาะโรงบรรจุ
+משתמש שמסומן "בית אריזה בלבד" רואה רק את היישום הזה, עם האבטיח והענבים. הסימון הופך אותו למנהל משק לבית האריזה בלבד.|A user marked “Packing house only” sees just this app, with the watermelon and the grapes. Marking makes him a farm manager for the packing house only.|ผู้ใช้ที่เลือก "เฉพาะโรงบรรจุ" จะเห็นเฉพาะแอปนี้ ทั้งแตงโมและองุ่น และเป็นผู้จัดการเฉพาะโรงบรรจุ
+לסמן כמשתמש בית אריזה בלבד? הוא יראה רק את בית האריזה.|Mark as packing house only? He will see only the packing house.|ตั้งเป็นผู้ใช้เฉพาะโรงบรรจุ? จะเห็นเฉพาะโรงบรรจุ
+לבטל את הסימון? המשתמש יישאר מנהל משק.|Remove the mark? The user stays a farm manager.|ยกเลิกหรือไม่? ผู้ใช้จะยังเป็นผู้จัดการฟาร์ม
+לבטל את הסימון? המשתמש יחזור להרשאת עובד.|Remove the mark? The user goes back to worker.|ยกเลิกหรือไม่? ผู้ใช้จะกลับเป็นคนงาน
+אין משתמשים להצגה|No users to show|ไม่มีผู้ใช้`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]})})();

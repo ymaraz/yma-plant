@@ -60,7 +60,7 @@ const APPS=[
 // The packing work of both crops. It has no screens of its own: what a person may do comes from the packing house screens of each crop.
 // A plain worker enters only if he was given one of those screens.
 {key:'ymapack',name:'בית אריזה',color:'#0d5f56',defaultOpen:true,may:u=>u.role!=='worker'||[['ymawatermelon',PACK],['ymagrape',['yg_pal','yg_note','yg_work','yg_stock']]].some(([a,l])=>access(u,a)&&l.some(k=>u.perms?.[k]?.v===true)),
- settings:[['defaults','ברירת מחדל','ערכות למשטח חדש, שם העסק ומספר תעודה ראשון','/ymapack.html#set/defaults','pk_set'],['packers','משתמשי בית אריזה','מי נכנס לבית האריזה','/ymapack.html#set/packers']],
+ settings:[['defaults','ברירת מחדל','ערכות למשטח חדש, שם העסק ומספר תעודה ראשון','/ymapack.html#set/defaults','pk_set'],['packers','משתמשי בית אריזה','מי רואה ועובד רק בבית האריזה','/ymapack.html#set/packers']],
  tile:{href:'/ymapack.html',bg:'#e9f6f3',line:'#8fc7ba',ink:'#0b4a43',ring:'#c8e8e0',icon:'<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#0d5f56" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.500v9L12 21l-9-4.500z"/><path d="M3 7.500 12 12l9-4.500M12 12v9M7.500 5.250l9 4.500"/></svg>',
   text:{he:'משטחים, תעודות, משלוחים, מלאי',en:'Pallets, notes, shipments, stock',th:'พาเลท ใบส่งของ การจัดส่ง สต็อก'}},
  screens:[],base(u){return u.role==='manager'&&!u.packing_only}}];
