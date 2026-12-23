@@ -427,7 +427,21 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaTime|YmaTime navigation|�
 משימות|Tasks|งาน
 משימה חדשה|New task|งานใหม่
 אלה מקומות העבודה שבוחרים בדיווח נוכחות.|These are the workplaces chosen when reporting attendance.|นี่คือสถานที่ทำงานที่เลือกเมื่อลงเวลา
-סיבות היעדרות ומשימות|Absence reasons and tasks|เหตุผลการลาและงาน`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
+סיבות היעדרות ומשימות|Absence reasons and tasks|เหตุผลการลาและงาน
+בוקר טוב|Good morning|อรุณสวัสดิ์
+צהריים טובים|Good afternoon|สวัสดีตอนบ่าย
+ערב טוב|Good evening|สวัสดีตอนเย็น
+היום|Today|วันนี้
+אתמול|Yesterday|เมื่อวาน
+דוחות|Reports|รายงาน
+כללים|Rules|กฎ
+רשימת עובדים|Worker list|รายชื่อพนักงาน
+צריך טיפול|Needs attention|ต้องดำเนินการ
+עוד לא דיווחו|Not reported yet|ยังไม่ลงเวลา
+עוד לא דיווחו היום|Have not reported today|ยังไม่ลงเวลาวันนี้
+לרשימה|Show list|ดูรายชื่อ
+תיקון|Correct|แก้ไข
+הכול מסודר|All in order|เรียบร้อยทั้งหมด`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
 window.YMA_PAT=[[/מעל ב-([\d:]+)/g,['Over by $1','เกิน $1']],[/חסר ([\d:]+)/g,['Short $1','ขาด $1']],[/קראו (\d+) מתוך (\d+)/g,['Read by $1 of $2','อ่านแล้ว $1 จาก $2']],[/שליחה ל-(\d+) עובדים/g,['Send to $1 workers','ส่งถึงพนักงาน $1 คน']],[/לשלוח ל-(\d+) עובדים\?/g,['Send to $1 workers?','ส่งถึงพนักงาน $1 คนหรือไม่?']],[/אין נוסח ב(עברית|תאית|אנגלית): (\d+) עובדים יראו שפה אחרת/g,['No text in $1: $2 workers will see another language','ไม่มีข้อความภาษา$1: พนักงาน $2 คนจะเห็นภาษาอื่น']],
 [/נכון ל-(\d\d:\d\d)/g,['as of $1','ณ เวลา $1']],[/נבחרו (\d+)/g,['Selected: $1','เลือกแล้ว $1']],
 [/בנוסף, (\d+) החלקות מגיעות מ-YmaWatermelon ונערכות שם\./g,['The $1 fields come from YmaWatermelon and are edited there.','แปลง $1 แปลงมาจาก YmaWatermelon และแก้ไขที่นั่น']],
