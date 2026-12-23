@@ -319,6 +319,11 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaGrape|YmaGrape navigation|
 עד הבציר|Until harvest|จนถึงเก็บเกี่ยว
 אחרי הבציר|After harvest|หลังเก็บเกี่ยว
 ק״ג|kg|กก.
+בחירת עובד|Choose a worker|เลือกคนงาน
+עובדים בצוות|Workers in the crew|คนงานในทีม
+לא נמצא עובד בשם הזה|No worker with this name|ไม่พบคนงานชื่อนี้
+עובד אחד|1 worker|1 คน
+הסרה|Remove|ลบ
 לוח בקרה|Dashboard|แดชบอร์ด
 לוח שנה|Calendar|ปฏิทิน
 לילה טוב|Good night|ราตรีสวัสดิ์
