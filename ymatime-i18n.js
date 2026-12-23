@@ -85,7 +85,8 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaTime|YmaTime navigation|�
 שעות לא תקינות|Invalid hours|เวลาไม่ถูกต้อง
 נשמר|Saved|บันทึกแล้ว
 עד|to|ถึง
-לכל עובד קוד אישי משלו. הקוד מוצג פעם אחת בלבד, כשיוצרים אותו|Each worker has a personal code. It is shown only once, when created|พนักงานแต่ละคนมีรหัสของตัวเอง รหัสจะแสดงเพียงครั้งเดียวเมื่อสร้าง
+העובדים נכנסים עם המשתמש והסיסמה של YMARAZ. משתמש פותחים בהגדרות, במסך המשתמשים|Workers sign in with their YMARAZ username and password. Open a user in Settings, on the users screen|พนักงานเข้าสู่ระบบด้วยชื่อผู้ใช้และรหัสผ่านของ YMARAZ เปิดผู้ใช้ได้ในการตั้งค่า หน้าผู้ใช้
+אין משתמש|No user|ไม่มีผู้ใช้
 עובד|Worker|พนักงาน
 עובדים|Workers|พนักงาน
 עובד חדש|New worker|พนักงานใหม่
@@ -114,10 +115,7 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaTime|YmaTime navigation|�
 קישור לעובדים:|Link for workers:|ลิงก์สำหรับพนักงาน:
 להשלים פרטים|Complete details|กรอกข้อมูลให้ครบ
 חסר הסכם|No agreement|ไม่มีข้อตกลง
-ממתין לקוד|Needs a code|รอรหัส
 מוכן|Ready|พร้อม
-קוד חדש|New code|รหัสใหม่
-יצירת קוד|Create code|สร้างรหัส
 לא נמצאו עובדים|No workers found|ไม่พบพนักงาน
 עריכת עובד|Edit worker|แก้ไขพนักงาน
 טלפון|Phone|โทรศัพท์
@@ -125,9 +123,6 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaTime|YmaTime navigation|�
 ללא|None|ไม่มี
 שינוי הסכם חל על דיווחים חדשים בלבד.|A new agreement applies to new reports only.|ข้อตกลงใหม่ใช้กับการลงเวลาใหม่เท่านั้น
 העובד נשמר|Worker saved|บันทึกพนักงานแล้ว
-הקוד הקודם יפסיק לעבוד, והעובד יצטרך להיכנס מחדש בטלפון.|The old code will stop working and the worker must sign in again on the phone.|รหัสเดิมจะใช้ไม่ได้ และพนักงานต้องเข้าสู่ระบบใหม่ในโทรศัพท์
-הקוד יוצג פעם אחת בלבד.|The code will be shown only once.|รหัสจะแสดงเพียงครั้งเดียว
-הקוד לא יוצג שוב. מסרו אותו לעובד בלבד.|The code won’t be shown again. Give it only to the worker.|รหัสจะไม่แสดงอีก กรุณาให้เฉพาะพนักงานคนนั้น
 העתקת הודעה לעובד|Copy message for worker|คัดลอกข้อความให้พนักงาน
 סיום|Done|เสร็จสิ้น
 ההודעה הועתקה|Message copied|คัดลอกข้อความแล้ว
@@ -195,7 +190,7 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaTime|YmaTime navigation|�
 לדלג עליו|Skip it|ข้าม
 להחליף אותו|Replace it|แทนที่
 לא נבחרו עובדים|No workers selected|ยังไม่ได้เลือกพนักงาน
-שם, מספר עובד, טלפון וקוד אישי לא מועתקים. הסכם חדש חל על דיווחים חדשים בלבד.|Name, number, phone and personal code are not copied. A new agreement applies to new reports only.|ไม่คัดลอกชื่อ หมายเลข โทรศัพท์ และรหัส ข้อตกลงใหม่ใช้กับการลงเวลาใหม่เท่านั้น
+שם, מספר עובד וטלפון לא מועתקים. הסכם חדש חל על דיווחים חדשים בלבד.|Name, number and phone are not copied. A new agreement applies to new reports only.|ไม่คัดลอกชื่อ หมายเลข และโทรศัพท์ ข้อตกลงใหม่ใช้กับการลงเวลาใหม่เท่านั้น
 לא נבחר מה להעתיק|Nothing chosen to copy|ยังไม่ได้เลือกสิ่งที่จะคัดลอก
 עורכים הרבה עובדים בבת אחת. לפני השמירה מוצג מה ישתנה|Edit many workers at once. You see what will change before saving|แก้ไขพนักงานหลายคนพร้อมกัน ก่อนบันทึกจะแสดงสิ่งที่จะเปลี่ยน
 פעולה|Action|การดำเนินการ
@@ -451,6 +446,6 @@ window.YMA_PAT=[[/מעל ב-([\d:]+)/g,['Over by $1','เกิน $1']],[/חס�
 [/ההעתקה נשמרה: (\d+) ימים עודכנו/g,['Copy saved: $1 days updated','บันทึกการคัดลอกแล้ว: $1 วัน']],[/נשמר: (\d+) ימים עודכנו/g,['Saved: $1 days updated','บันทึกแล้ว: $1 วัน']],
 [/(\d+) ימים נשמרו\. לא נשמר:/g,['$1 days saved. Not saved:','บันทึกแล้ว $1 วัน ไม่ได้บันทึก:']],[/(\d+) ימים נשמרו אצל /g,['$1 days saved for ','บันทึก $1 วันของ ']],[/יום אחד נשמר אצל /g,['One day saved for ','บันทึกหนึ่งวันของ ']],
 [/הדיווח של ([\d.]+) נמחק אצל /g,['The report of $1 was deleted for ','ลบการลงเวลาวันที่ $1 ของ ']],[/למחוק את הדיווח של ([\d.]+)\?/g,['Delete the report of $1?','ลบการลงเวลาวันที่ $1 หรือไม่?']],
-[/הפרטים של (.+?) עודכנו:/g,['Details of $1 updated:','แก้ไขข้อมูลของ $1 แล้ว:']],[/^קוד חדש ל(.+)$/g,['New code for $1','รหัสใหม่สำหรับ $1']],[/העתקת הגדרות מ(.+)/g,['Copy settings from $1','คัดลอกการตั้งค่าจาก $1']],[/הגדרות מ(.+)/g,['settings from $1','การตั้งค่าจาก $1']],[/העתקה מ(?!יום אחר)(.+)/g,['copy from $1','คัดลอกจาก $1']],
+[/הפרטים של (.+?) עודכנו:/g,['Details of $1 updated:','แก้ไขข้อมูลของ $1 แล้ว:']],[/העתקת הגדרות מ(.+)/g,['Copy settings from $1','คัดลอกการตั้งค่าจาก $1']],[/הגדרות מ(.+)/g,['settings from $1','การตั้งค่าจาก $1']],[/העתקה מ(?!יום אחר)(.+)/g,['copy from $1','คัดลอกจาก $1']],
 [/^מתוך (.+?):/g,['From $1:','จาก $1:']],[/(\d+) ימים, ([\d.]+) עד ([\d.]+)/g,['$1 days, $2 to $3','$1 วัน $2 ถึง $3']],[/העתקת ([\d.]+) לעובדים אחרים/g,['Copy $1 to other workers','คัดลอก $1 ให้พนักงานคนอื่น']],
 [/שורה (\d+):/g,['Row $1:','แถว $1:']],[/מספר (\d+) כבר קיים/g,['number $1 already exists','มีหมายเลข $1 แล้ว']],[/הסכם לא מוכר "(.*?)"/g,['unknown agreement "$1"','ไม่รู้จักข้อตกลง "$1"']]];
