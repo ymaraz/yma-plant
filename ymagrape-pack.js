@@ -54,4 +54,4 @@ function FIELD(){const L=X.plots().filter(p=>!F.p||p.id===F.p).map(p=>{const t=X
 V.set=()=>{const adm=X.me().role==='admin',tile=(a,t,s)=>`<button type="button" class="tile" data-a="${a}"><b>${t}</b><span>${s}</span></button>`;
  screen('set',head('הגדרות','רק ההגדרות של YmaGrape')+`<div class="tiles">${adm?tile('perms','ניהול הרשאות','מה כל עובד רואה ועורך'):''}${tile('allset','מעבר לכל ההגדרות','ההגדרות של כל היישומים')}</div>`)};
 A.perms=()=>window.ymaPerms.open(db);A.allset=()=>{try{sessionStorage.setItem('ymaOpen','all')}catch{}location.href='/'};
-return {V,load,NEED:{irr:['yg_irr','v'],data:['yg_data','v'],set:['yg_set','v']},D}};
+return {V,load,NEED:{irr:['yg_irr','v'],data:['yg_data','v'],set:['yg_home','v']},D}};

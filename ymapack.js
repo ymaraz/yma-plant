@@ -10,10 +10,9 @@ const remember=()=>{try{return localStorage.getItem('ymaplan_remember')!=='0'}ca
 const storage={getItem(k){try{return localStorage.getItem(k)??sessionStorage.getItem(k)}catch{return null}},setItem(k,v){try{(remember()?localStorage:sessionStorage).setItem(k,v);(remember()?sessionStorage:localStorage).removeItem(k)}catch{}},removeItem(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch{}}};
 const db=window.supabase.createClient(URL_,KEY,{auth:{storage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 const main=$('#main'),dlg=$('#dlg'),NAME={m:'אבטיח',g:'ענבים'};let me=null;
-// ---- Who may do what: the permissions of each crop's packing house. A packing house user sees both crops.
-const KEYS={pal:['pallets','yg_pal'],note:['dnotes','yg_note'],work:['packwork','yg_work'],stock:['invmoves','yg_stock'],data:['reports','yg_data'],customers:['customers','yg_tables'],growers:['growers','yg_tables'],variety:['producevar','yg_tables'],size:['sizes','yg_tables'],quality:['qualities','yg_tables'],pack:['packaging','yg_tables'],ptype:['palletsmaster','yg_tables'],transit:['transit','yg_tables'],set:['defaults','yg_set']};
-const seen=()=>me.packing_only?{...me,perms:{...me.perms,ymagrape:{...me.perms?.ymagrape,v:true},ymawatermelon:{...me.perms?.ymawatermelon,v:true}}}:me;
-const can=(k,a,c)=>!(a!=='v'&&me.role!=='admin'&&me.perms?.[APP]?.ro===true)&&window.ymaPerms.can(seen(),c==='m'?'ymawatermelon':'ymagrape',KEYS[k][c==='m'?0:1],a);
+// ---- Who may do what: the screens of this app in yma-perms.js, one set for each crop
+const KEYS={pal:['pallets','yg_pal'],note:['dnotes','yg_note'],work:['packwork','yg_work'],stock:['invmoves','yg_stock'],data:['pk_data','pk_data'],customers:['customers','yg_tables'],growers:['growers','yg_tables'],variety:['producevar','yg_tables'],size:['sizes','yg_tables'],quality:['qualities','yg_tables'],pack:['packaging','yg_tables'],ptype:['palletsmaster','yg_tables'],transit:['transit','yg_tables'],set:['defaults','yg_set']};
+const can=(k,a,c)=>window.ymaPerms.can(me,APP,KEYS[k][c==='m'?0:1],a);
 const crops=(k,a='v')=>['m','g'].filter(c=>can(k,a,c)),any=(k,a='v')=>crops(k,a).length>0;
 let toastT;function toast(m,err){const t=$('#toast');t.textContent=m;t.className='on'+(err?' err':'');clearTimeout(toastT);toastT=setTimeout(()=>t.className='',err?7000:2500)}
 const MSG=[[/Failed to fetch/,'אין חיבור לאינטרנט. נסו שוב.'],[/permission denied|row-level security|Access denied|not allowed/i,'אין לך הרשאה לפעולה הזאת'],[/is closed/,'התעודה סגורה ואי אפשר לשנות אותה'],[/another delivery note/,'חלק מהמשטחים כבר בתעודה אחרת. רעננו ונסו שוב'],[/already exists/,'מספר התעודה כבר קיים']];
@@ -214,5 +213,5 @@ function live(id){const C=window.ymaCore,b=C.bell(db,id,$('#bell'));C.theme(db).
   if(t.has('perms')){const n=await getMe(id).catch(()=>null);if(n&&JSON.stringify(n)!==JSON.stringify(me))return location.reload()}
   if(['pack','grape','customers','fields'].some(x=>t.has(x)))C.whenIdle('screen',async()=>{await load();if(!dlg.open)route()})})}
 (async()=>{const g=$('#gate');try{const {data:{session}}=await db.auth.getSession();if(!session){g.innerHTML='<h2>צריך להיכנס ל-YMARAZ</h2><p>הכניסה לבית האריזה היא דרך המערכת הראשית.</p><a class="btn" href="/">לכניסה</a>';return}
- me=await getMe(session.user.id);if(!window.ymaPerms.access(me,APP))throw new Error('אין לך גישה לבית האריזה. מנהל ראשי יכול לפתוח אותה בניהול הרשאות.');await load();$('#who').textContent=me.full_name||'';live(session.user.id);g.hidden=true;$('#shell').hidden=false;route()}catch(e){g.innerHTML=`<h2>לא ניתן לפתוח את בית האריזה</h2><p>${esc(e.message)}</p><a class="btn" href="/">חזרה ל-YMARAZ</a>`}})();
+ me=await getMe(session.user.id);if(!window.ymaPerms.visible(me,APP))throw new Error('אין לך גישה לבית האריזה. מנהל ראשי יכול לפתוח אותה בניהול הרשאות.');await load();$('#who').textContent=me.full_name||'';live(session.user.id);g.hidden=true;$('#shell').hidden=false;route()}catch(e){g.innerHTML=`<h2>לא ניתן לפתוח את בית האריזה</h2><p>${esc(e.message)}</p><a class="btn" href="/">חזרה ל-YMARAZ</a>`}})();
 })();
