@@ -490,7 +490,23 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaTime|YmaTime navigation|�
 הדוח נפתח ממסך|The report opens from|เปิดรายงานได้จาก
 מכין את הדוח…|Preparing the report…|กำลังเตรียมรายงาน…
 מעבר לעובד|Go to worker|ไปที่พนักงาน
-סיכום|Summary|สรุป`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
+סיכום|Summary|สรุป
+מחיקת הסכם|Delete agreement|ลบข้อตกลง
+מחיקת ההסכם|Delete the agreement|ลบข้อตกลงนี้
+עובדים בהסכם הזה:|Workers on this agreement:|พนักงานในข้อตกลงนี้:
+, מהם לא פעילים:|, of them inactive:|, ไม่ใช้งาน:
+הם יעברו להסכם שתבחרו, והוא יחול על הדיווחים הבאים שלהם.|They move to the agreement you choose, and it applies to their next reports.|พนักงานจะย้ายไปข้อตกลงที่คุณเลือก และใช้กับการลงเวลาครั้งต่อไป
+העברת העובדים להסכם|Move the workers to|ย้ายพนักงานไปที่ข้อตกลง
+בחירת הסכם|Choose an agreement|เลือกข้อตกลง
+אין עובדים בהסכם הזה.|No workers are on this agreement.|ไม่มีพนักงานในข้อตกลงนี้
+שעות שכבר דווחו לפי ההסכם הזה יישארו כמו שהן.|Hours already reported under this agreement stay as they are.|ชั่วโมงที่ลงเวลาไว้ตามข้อตกลงนี้จะคงเดิม
+אי אפשר לשחזר הסכם שנמחק.|A deleted agreement cannot be restored.|ข้อตกลงที่ลบแล้วกู้คืนไม่ได้
+ההסכם נמחק|Agreement deleted|ลบข้อตกลงแล้ว
+ההסכם כבר נמחק|The agreement was already deleted|ข้อตกลงนี้ถูกลบแล้ว
+זה ההסכם הפעיל היחיד. צרו הסכם אחר לפני המחיקה|This is the only active agreement. Create another one before deleting it|นี่คือข้อตกลงที่ใช้งานเพียงรายการเดียว สร้างรายการใหม่ก่อนลบ
+יש לבחור הסכם אחר לעובדים|Choose another agreement for the workers|กรุณาเลือกข้อตกลงอื่นให้พนักงาน
+ההסכם שנבחר לעובדים לא קיים או לא פעיל|The agreement chosen for the workers does not exist or is not active|ข้อตกลงที่เลือกไม่มีอยู่หรือไม่ใช้งาน
+הסכם העבודה הזה נמחק. בחרו הסכם אחר|This work agreement was deleted. Choose another one|ข้อตกลงการทำงานนี้ถูกลบแล้ว กรุณาเลือกรายการอื่น`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
 window.YMA_PAT=[[/(\d+) כרטיסים/g,['$1 cards','$1 ใบ']],[/([\d.]+) עד ([\d.]+)/g,['$1 to $2','$1 ถึง $2']],[/מעל ב-([\d:]+)/g,['Over by $1','เกิน $1']],[/חסר ([\d:]+)/g,['Short $1','ขาด $1']],[/קראו (\d+) מתוך (\d+)/g,['Read by $1 of $2','อ่านแล้ว $1 จาก $2']],[/שליחה ל-(\d+) עובדים/g,['Send to $1 workers','ส่งถึงพนักงาน $1 คน']],[/לשלוח ל-(\d+) עובדים\?/g,['Send to $1 workers?','ส่งถึงพนักงาน $1 คนหรือไม่?']],[/אין נוסח ב(עברית|תאית|אנגלית): (\d+) עובדים יראו שפה אחרת/g,['No text in $1: $2 workers will see another language','ไม่มีข้อความภาษา$1: พนักงาน $2 คนจะเห็นภาษาอื่น']],
 [/נכון ל-(\d\d:\d\d)/g,['as of $1','ณ เวลา $1']],[/נבחרו (\d+)/g,['Selected: $1','เลือกแล้ว $1']],
 [/בנוסף, (\d+) החלקות מגיעות מ-YmaWatermelon ונערכות שם\./g,['The $1 fields come from YmaWatermelon and are edited there.','แปลง $1 แปลงมาจาก YmaWatermelon และแก้ไขที่นั่น']],
