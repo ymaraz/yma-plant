@@ -1,0 +1,74 @@
+// YmaGrape: the season's work in the vineyard, plot by plot. Dates are never filled in by the app, only by a person.
+(function(){'use strict';
+const URL_='https://gpwrehoxxpachupxjlba.supabase.co',KEY='sb_publishable_iqwwoVIyRKXMpodxjN01ng_-eAJ4I86',APP='ymagrape',SEASON=2026;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Same session storage rule as the main app, so one sign-in serves all apps
+const remember=()=>{try{return localStorage.getItem('ymaplan_remember')!=='0'}catch{return true}};
+const storage={getItem(k){try{return localStorage.getItem(k)??sessionStorage.getItem(k)}catch{return null}},setItem(k,v){try{(remember()?localStorage:sessionStorage).setItem(k,v);(remember()?sessionStorage:localStorage).removeItem(k)}catch{}},removeItem(k){try{localStorage.removeItem(k);sessionStorage.removeItem(k)}catch{}}};
+const db=window.supabase.createClient(URL_,KEY,{auth:{storage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+const main=$('#main'),dlg=$('#dlg');
+let me=null,plots=[],jobs=[],tasks=[],sprays=[],works=[],rep={p:0,j:null,c:0,msg:''};
+const can=(s,a='v')=>window.ymaPerms.can(me,APP,s,a);
+let toastT;function toast(m,err){const t=$('#toast');t.textContent=m;t.className='on'+(err?' err':'');clearTimeout(toastT);toastT=setTimeout(()=>t.className='',err?7000:2500)}
+async function run(q){const {data,error}=await q;if(error)throw new Error(/Failed to fetch/.test(error.message)?'אין חיבור לאינטרנט. נסו שוב.':/permission denied|row-level security/.test(error.message)?'אין לך הרשאה לפעולה הזאת':error.message);return data}
+async function load(){const T=can('yg_home')||can('yg_tasks'),n=Promise.resolve([]);[plots,jobs,tasks,sprays,works]=await Promise.all([T?run(db.from('yg_plots').select('*').eq('active',true).order('sort')):n,T?run(db.from('yg_jobs').select('*').eq('active',true).order('sort')):n,T?run(db.from('yg_tasks').select('*').eq('season',SEASON)):n,can('yg_spray')?run(db.from('yg_sprays').select('*').eq('season',SEASON).order('created_at').order('id')):n,can('yg_crew')?run(db.from('yg_works').select('*').eq('season',SEASON).order('created_at').order('id')):n])}
+const task=(p,j)=>tasks.find(t=>t.plot_id===p.id&&t.job_id===j.id);
+const rows=p=>jobs.map(j=>({j,t:task(p,j)})).filter(x=>x.t).map(x=>({...x,name:x.t.title||x.j.name}));
+const next=p=>{const r=rows(p);let l=-1;r.forEach((x,i)=>{if(x.t.done)l=i});return l<0?null:r.slice(l+1).find(x=>!x.t.done)||false};
+const dm=s=>s?Number(s.slice(8))+'.'+Number(s.slice(5,7)):'';
+const chip=(t,c)=>`<span class="chip ${c}">${t}</span>`;
+const head=(t,s='',b='')=>`<div class="head"><div><h1>${t}</h1>${s?`<div class="mut">${s}</div>`:''}</div><div class="row">${b}</div></div>`;
+const extra=t=>[t.duration&&esc(t.duration),t.workers!=null&&t.workers+' עובדים',t.note&&esc(t.note)].filter(Boolean).join(' · ');
+function busy(b,fn){return async e=>{e?.preventDefault?.();if(b.disabled)return;b.disabled=true;try{await fn(e)}catch(x){toast(x.message,true)}finally{b.disabled=false}}}
+async function save(t,v){const r=await run(db.from('yg_tasks').update(v).eq('id',t.id).select());if(!r.length)throw new Error('אין לך הרשאה לפעולה הזאת');Object.assign(t,r[0])}
+// Marking keeps the date empty. Clearing the mark clears a date that was typed in.
+const toggle=id=>{const t=tasks.find(x=>x.id===id);return save(t,t.done?{done:false,done_on:null}:{done:true})};
+
+const V={
+home(){const all=tasks.length,done=tasks.filter(t=>t.done).length,quiet=plots.filter(p=>!rows(p).some(x=>x.t.done)),w=works.filter(x=>x.status==='work'),s=sprays.filter(x=>!x.done);
+ const li=(a,b)=>`<div><b>${a}</b> <span class="mut">${b}</span></div>`;
+ main.innerHTML=head('מה קורה בענבים')+`<section class="stats"><div class="card"><b>${plots.length}</b>חלקות</div><div class="card"><b>${done}</b>עבודות שבוצעו</div><div class="card"><b>${all-done}</b>עבודות פתוחות</div><div class="card"><b>${all?Math.round(done/all*100):0}%</b>התקדמות העונה</div></section>
+ <section class="card"><h2>איפה עומדת כל חלקה</h2>${plots.map((p,i)=>{const r=rows(p),n=next(p);return `<button class="pl" data-plot="${i}"${can('yg_tasks')?'':' disabled'}><span class="n"><i class="dot" style="background:${esc(p.color)}"></i>${esc(p.name)}</span><span class="steps" aria-hidden="true">${r.map(x=>`<i class="${x.t.done?'on':''}"></i>`).join('')}</span><span class="c">${r.filter(x=>x.t.done).length} מתוך ${r.length}</span><span class="x">${n===null?'אין דיווחים':n===false?'העונה הושלמה':'הבא: '+esc(n.name)}</span></button>`}).join('')}</section>
+ ${quiet.length||w.length||s.length?`<section class="card"><h2>כדאי לבדוק</h2>${quiet.map(p=>li(esc(p.name),'אין עדיין שום דיווח')).join('')}${w.map(x=>li(esc(x.job),`עדיין בעבודה · ${esc(x.crew)}`)).join('')}${s.map(x=>li(esc(x.material),'ריסוס שטרם בוצע')).join('')}</section>`:''}`},
+plots(a){const i=plots[a]?+a:0,p=plots[i],r=rows(p),E=can('yg_tasks','e');
+ main.innerHTML=head('חלקות')+`<div class="row tabs">${plots.map((x,k)=>`<button data-plot="${k}" aria-pressed="${k===i}">${esc(x.name)}</button>`).join('')}</div><section class="card" style="border-top:6px solid ${esc(p.color)}"><div class="sp"><h2>${esc(p.name)}</h2><span class="mut">${r.filter(x=>x.t.done).length} מתוך ${r.length}</span></div>${r.map(x=>`<div class="job"><button class="tick" data-t="${x.t.id}" aria-pressed="${x.t.done}" aria-label="${esc(x.name)}"${E?'':' disabled'}><i>${x.t.done?'✓':''}</i></button><span class="t">${esc(x.name)}</span><span class="e">${extra(x.t)}</span>${x.t.done?chip('בוצע'+(x.t.done_on?' '+dm(x.t.done_on):''),'g'):'<span class="mut">פתוח</span>'}${E?`<button class="sec sm" data-edit="${x.t.id}">פרטים</button>`:''}</div>`).join('')}</section>`},
+board(){const E=can('yg_tasks','e');main.innerHTML=head('לוח עבודות העונה',E?'לחיצה על משבצת מסמנת שבוצע, ולחיצה נוספת מבטלת.':'')+`<section class="card scroll"><table id="bd"><thead><tr><th scope="row">עבודה</th>${plots.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${jobs.map(j=>`<tr><th scope="row">${esc(j.name)}</th>${plots.map(p=>{const t=task(p,j);return t?`<td><button data-t="${t.id}" aria-pressed="${t.done}" aria-label="${esc(p.name)}, ${esc(t.title||j.name)}"${E?'':' disabled'}>${t.done?'✓ '+dm(t.done_on):'–'}</button></td>`:'<td class="mut">עם הרשת</td>'}).join('')}</tr>`).join('')}</tbody></table></section>`},
+report(){const p=plots[rep.p]||plots[0],r=rows(p).filter(x=>!x.t.done),n=next(p),l=n?[n,...r.filter(x=>x!==n&&x.t.id!==n.t.id)]:r;if(!l.some(x=>x.t.id===rep.j))rep.j=l[0]?.t.id||null;
+ main.innerHTML=`<div id="rp"><h1>דיווח עבודה</h1><div><h2>באיזו חלקה?</h2><div class="six">${plots.map((x,i)=>`<button class="o" data-rp="${i}" aria-pressed="${i===rep.p}" aria-label="${esc(x.name)}">${esc(x.name.replace(/^חלקה /,''))}</button>`).join('')}</div></div><div><h2>מה עשיתם?</h2><div class="js">${l.map(x=>`<button class="o" data-rj="${x.t.id}" aria-pressed="${x.t.id===rep.j}">${esc(x.name)}</button>`).join('')||'<p class="mut">העונה הושלמה</p>'}</div></div><div class="sp" style="align-items:center"><h2 style="margin:0">כמה עובדים?</h2><div class="cnt"><button class="o" data-c="-1" aria-label="פחות עובדים">−</button><b>${rep.c||'–'}</b><button class="o" data-c="1" aria-label="עוד עובדים">+</button></div></div><button id="rs2"${rep.j?'':' disabled'}>העבודה בוצעה</button><div role="status" class="g" style="min-height:24px;text-align:center">${esc(rep.msg)}</div></div>`;
+ $('#rs2').onclick=busy($('#rs2'),async()=>{const t=tasks.find(x=>x.id===rep.j),x=rows(p).find(y=>y.t===t);await save(t,rep.c?{done:true,workers:rep.c}:{done:true});rep={...rep,j:null,c:0,msg:`נרשם: ${x.name}, ${p.name}`};V.report()})},
+sprays(){list('yg_spray','ריסוסים והורמונים',sprays,['חומר','חלקות','תאריך','מינון שנרשם','עובדים','מצב'],s=>`<th scope="row">${esc(s.material)}</th><td dir="auto">${esc(s.plots||'לא נרשם')}</td><td>${dm(s.spray_on)}</td><td><bdi>${esc(s.dose)}</bdi></td><td>${s.workers??''}</td><td>${s.done?chip('בוצע','g'):chip('טרם בוצע','y')}</td>`,'ריסוס חדש')},
+crews(){const S={done:['בוצע','g'],work:['בעבודה','y'],open:['מתוכנן','b']};list('yg_crew','צוותים בענבים',works,['ראש צוות','עבודה','תאריכים','עובדים','מצב'],w=>`<th scope="row"><bdi data-keep>${esc(w.crew)}</bdi></th><td><bdi>${esc(w.job)}</bdi></td><td>${[dm(w.date_from),dm(w.date_to)].filter(Boolean).join(' עד ')}</td><td>${w.workers??''}</td><td>${chip(...S[w.status])}</td>`,'עבודה חדשה')}};
+function list(k,t,data,cols,row,add){const E=can(k,'e');main.innerHTML=head(t,'',can(k,'a')?`<button data-new="${k}">+ ${add}</button>`:'')+`<section class="card scroll">${data.length?`<table class="wr" style="min-width:640px"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}${E?'<th></th>':''}</tr></thead><tbody>${data.map(x=>`<tr>${row(x)}${E?`<td><button class="sec sm" data-row="${x.id}" data-k="${k}">עריכה</button></td>`:''}</tr>`).join('')}</tbody></table>`:'<div class="empty">אין עדיין רשומות</div>'}</section>`}
+
+// ---- Forms: [name, label, type, required, options]
+const FT=[['done','מצב','select',0,[['false','פתוח'],['true','בוצע']]],['done_on','תאריך (לא חובה)','date'],['workers','מספר עובדים','number'],['duration','זמן ביצוע','text'],['note','הערה','text']];
+const FORM={yg_spray:{table:'yg_sprays',name:'ריסוס',f:[['material','חומר','text',1],['plots','חלקות','text'],['dose','מינון','text'],['spray_on','תאריך (לא חובה)','date'],['workers','מספר עובדים','number'],['done','מצב','select',0,[['false','טרם בוצע'],['true','בוצע']]],['note','הערה','text']]},
+ yg_crew:{table:'yg_works',name:'עבודה',f:[['crew','ראש צוות','text',1],['job','עבודה','text',1],['date_from','מתאריך (לא חובה)','date'],['date_to','עד תאריך (לא חובה)','date'],['workers','מספר עובדים','number'],['status','מצב','select',0,[['open','מתוכנן'],['work','בעבודה'],['done','בוצע']]],['note','הערה','text']]}};
+function form(title,f,v,onSave,onDel){dlg.innerHTML=`<h2>${title}</h2><form>${f.map(([n,l,t,q,o])=>`<label>${l}${t==='select'?`<select name="${n}">${o.map(([k,x])=>`<option value="${k}"${String(v[n]??o[0][0])===k?' selected':''}>${x}</option>`).join('')}</select>`:`<input name="${n}" type="${t}"${q?' required':''}${t==='number'?' min="0" max="999"':t==='text'?` maxlength="${n==='note'?500:n==='duration'?60:n==='crew'?80:120}"`:''} value="${esc(v[n]??'')}">`}</label>`).join('')}<div class="row"><button>שמירה</button><button type="button" class="sec" data-x>ביטול</button>${onDel?'<button type="button" class="sec" data-del>מחיקה</button>':''}</div></form>`;
+ const F=$('form',dlg),b=$('button:not([type])',F);$('[data-x]',dlg).onclick=()=>dlg.close();
+ F.onsubmit=busy(b,async()=>{const o={};f.forEach(([n,,t])=>{const x=F.elements[n].value.trim();o[n]=n==='done'?x==='true':t==='number'?(x===''?null:Number(x)):x||null});if(o.date_from&&o.date_to&&o.date_to<o.date_from)throw new Error('תאריך הסיום לפני תאריך ההתחלה');await onSave(o);dlg.close();toast('נשמר');route()});
+ const d=$('[data-del]',dlg);if(d)d.onclick=busy(d,async()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent='למחוק? לחצו שוב';return}await onDel();dlg.close();toast('נמחק');route()});dlg.showModal()}
+function edit(k,id){const c=FORM[k],data=k==='yg_spray'?sprays:works,v=data.find(x=>x.id===id)||{};
+ form((id?'עריכת ':'הוספת ')+c.name,c.f,v,async o=>{const q=id?db.from(c.table).update(o).eq('id',id):db.from(c.table).insert({...o,season:SEASON}),r=await run(q.select());if(!r.length)throw new Error('אין לך הרשאה לפעולה הזאת');if(id)Object.assign(v,r[0]);else data.push(r[0])},id&&can(k,'d')?async()=>{await run(db.from(c.table).delete().eq('id',id));data.splice(data.indexOf(v),1)}:null)}
+main.onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.plot!==undefined)location.hash='#plots/'+d.plot;
+ else if(d.t){await busy(b,()=>toggle(d.t))();const y=scrollY;route();scrollTo(0,y);$(`[data-t="${d.t}"]`)?.focus({preventScroll:true})}
+ else if(d.edit){const t=tasks.find(x=>x.id===d.edit);form(esc(t.title||jobs.find(j=>j.id===t.job_id).name),FT,t,o=>save(t,o))}
+ else if(d.new)edit(d.new);else if(d.row)edit(d.k,d.row);
+ else if(d.rp){rep={...rep,p:+d.rp,j:null,msg:''};V.report()}else if(d.rj){rep={...rep,j:d.rj,msg:''};V.report()}else if(d.c){rep.c=Math.max(0,Math.min(999,rep.c+ +d.c));V.report()}};
+
+const NEED={home:['yg_home','v'],plots:['yg_tasks','v'],board:['yg_tasks','v'],report:['yg_tasks','e'],sprays:['yg_spray','v'],crews:['yg_crew','v']};
+const ok=v=>!!NEED[v]&&can(...NEED[v]);
+function route(){const [v,a]=location.hash.slice(1).split('/'),k=ok(v)?v:(me.role==='worker'?['report','home']:['home','report']).concat(Object.keys(NEED)).find(ok);$$('nav a').forEach(x=>{const n=x.hash.slice(1);x.hidden=!ok(n);n===k?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});
+ if(!k){main.innerHTML='<div class="card empty">אין מסכים פתוחים עבורך ב-YmaGrape. פנה למנהל.</div>';return}if(['home','plots','board','report'].includes(k)&&!plots.length){main.innerHTML='<div class="card empty">אין עדיין חלקות</div>';return}V[k](a)}
+addEventListener('hashchange',()=>{rep.msg='';route();scrollTo(0,0)});
+const getMe=id=>run(db.from('profiles').select('full_name,role,packing_only,perms').eq('id',id).maybeSingle());
+// Changes made in any app, or by another user, reach this screen without a reload
+function live(id){const C=window.ymaCore,b=C.bell(db,id,$('#bell'));C.theme(db).catch(()=>{});
+ C.sync(db,async t=>{if(t.has('notif'))b.load();if(t.has('design'))C.theme(db).catch(()=>{});
+  if(t.has('perms')){const n=await getMe(id).catch(()=>null);if(n&&JSON.stringify(n)!==JSON.stringify(me))return location.reload()}
+  if(t.has('grape'))C.whenIdle('screen',async()=>{await load();if(!dlg.open)route()})})}
+(async()=>{const g=$('#gate');try{const {data:{session}}=await db.auth.getSession();if(!session){g.innerHTML='<h2>צריך להיכנס ל-YMARAZ</h2><p>הכניסה ל-YmaGrape היא דרך המערכת הראשית.</p><a class="btn" href="/">לכניסה</a>';return}
+ me=await getMe(session.user.id);if(!window.ymaPerms.access(me,APP))throw new Error('אין לך גישה ל-YmaGrape. מנהל ראשי יכול לפתוח אותה בניהול הרשאות.');await load();$('#who').textContent=me.full_name||'';live(session.user.id);g.hidden=true;$('#shell').hidden=false;route()}catch(e){g.innerHTML=`<h2>לא ניתן לפתוח את YmaGrape</h2><p>${esc(e.message)}</p><a class="btn" href="/">חזרה ל-YMARAZ</a>`}})();
+})();
