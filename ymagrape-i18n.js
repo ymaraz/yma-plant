@@ -318,5 +318,72 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaGrape|YmaGrape navigation|
 דילול והורמונים|Thinning and hormones|ซอยผลและฮอร์โมน
 עד הבציר|Until harvest|จนถึงเก็บเกี่ยว
 אחרי הבציר|After harvest|หลังเก็บเกี่ยว
-ק״ג|kg|กก.`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});return D})();
-window.YMA_PAT=[[/נבחרו (\d+) משטחים, ([\d,.]+) ארגזים, ([\d,.]+) ק״ג/g,['$1 pallets, $2 boxes, $3 kg selected','เลือก $1 พาเลท $2 กล่อง $3 กก.']],[/להדפיס (\d+) מדבקות\? לחצו שוב/g,['Print $1 labels? Press again','พิมพ์ฉลาก $1 ใบหรือไม่? กดอีกครั้ง']]];
+ק״ג|kg|กก.
+לוח בקרה|Dashboard|แดชบอร์ด
+לוח שנה|Calendar|ปฏิทิน
+לילה טוב|Good night|ราตรีสวัสดิ์
+בוקר טוב|Good morning|สวัสดีตอนเช้า
+צהריים טובים|Good afternoon|สวัสดีตอนบ่าย
+ערב טוב|Good evening|สวัสดีตอนเย็น
+באיחור יום אחד|1 day late|ช้า 1 วัน
+היום|Today|วันนี้
+מחר|Tomorrow|พรุ่งนี้
+ריסוסים שטרם בוצעו|Sprays not done yet|การพ่นที่ยังไม่ได้ทำ
+צוותים בעבודה|Crews at work|ทีมที่กำลังทำงาน
+מים מדווחים (מ״ק)|Water reported (m³)|น้ำที่รายงาน (ลบ.ม.)
+משטחים במלאי|Pallets in stock|พาเลทในสต็อก
+עבודה אחת באיחור|1 job late|งานล่าช้า 1 งาน
+אין עבודות באיחור|No late jobs|ไม่มีงานล่าช้า
+עבודות באיחור|Late jobs|งานล่าช้า
+צריך לטפל|Needs attention|ต้องจัดการ
+באיחור ובשבוע הקרוב|Late and in the coming week|ล่าช้าและในสัปดาห์หน้า
+אין עבודות באיחור או בשבוע הקרוב|No late jobs and none in the coming week|ไม่มีงานล่าช้าหรืองานในสัปดาห์หน้า
+עוד לא נקבעו תאריכים לעבודות, ולכן אין מה להציג כאן.|No dates have been set for the jobs yet, so there is nothing to show here.|ยังไม่ได้กำหนดวันที่ให้งาน จึงยังไม่มีข้อมูลแสดง
+קביעת תאריכים בלוח השנה|Set dates on the calendar|กำหนดวันที่ในปฏิทิน
+לכל העבודות בלוח השנה|All jobs on the calendar|งานทั้งหมดในปฏิทิน
+השבוע הקרוב|The coming week|สัปดาห์หน้า
+עבודות מתוכננות לפי חודשים|Planned jobs by month|งานที่วางแผนตามเดือน
+יופיע אחרי שתקבעו תאריכים.|Shown after you set dates.|จะแสดงหลังกำหนดวันที่
+צריכת מים לפי חודש (מ״ק)|Water use by month (m³)|การใช้น้ำรายเดือน (ลบ.ม.)
+אין עדיין דיווחי השקיה עם תאריך|No irrigation reports with a date yet|ยังไม่มีรายงานการให้น้ำที่มีวันที่
+חודש קודם|Previous month|เดือนก่อน
+החודש הנוכחי|This month|เดือนนี้
+חודש הבא|Next month|เดือนถัดไป
+הדפסת לוח שנה|Print calendar|พิมพ์ปฏิทิน
+עבודות בלי תאריך|Jobs without a date|งานที่ยังไม่มีวันที่
+לכל העבודות הפתוחות בחלקה הזאת יש תאריך|Every open job in this plot has a date|งานที่เปิดอยู่ทั้งหมดในแปลงนี้มีวันที่แล้ว
+עכשיו לחצו על היום המתאים|Now click the right day|ตอนนี้กดวันที่ที่ต้องการ
+בוחרים עבודה ואז לוחצים על יום, או גוררים אותה ליום.|Choose a job and then click a day, or drag it to a day.|เลือกงานแล้วกดวันที่ หรือลากไปยังวันที่
+תאריך מתוכנן|Planned date|วันที่วางแผน
+שמירת התאריך|Save date|บันทึกวันที่
+סימון שבוצע|Mark done|ทำเครื่องหมายว่าเสร็จ
+ביטול הסימון|Undo mark|ยกเลิกเครื่องหมาย
+הסרת התאריך|Remove date|ลบวันที่
+סגירה|Close|ปิด
+עבודה אחת בחודש|1 job this month|1 งานในเดือนนี้
+העבודה כבר לא קיימת. רעננו את המסך.|This job no longer exists. Refresh the screen.|งานนี้ไม่มีแล้ว รีเฟรชหน้าจอ
+התאריך נשמר|Date saved|บันทึกวันที่แล้ว
+התאריך הוסר|Date removed|ลบวันที่แล้ว
+סומן שבוצע|Marked done|ทำเครื่องหมายว่าเสร็จแล้ว
+הסימון בוטל|Mark undone|ยกเลิกเครื่องหมายแล้ว
+צריך לבחור תאריך|Choose a date|กรุณาเลือกวันที่
+א׳|Sun|อา.
+ב׳|Mon|จ.
+ג׳|Tue|อ.
+ד׳|Wed|พ.
+ה׳|Thu|พฤ.
+ו׳|Fri|ศ.
+ש׳|Sat|ส.
+ינואר|January|มกราคม
+פברואר|February|กุมภาพันธ์
+מרץ|March|มีนาคม
+אפריל|April|เมษายน
+מאי|May|พฤษภาคม
+יוני|June|มิถุนายน
+יולי|July|กรกฎาคม
+אוגוסט|August|สิงหาคม
+ספטמבר|September|กันยายน
+אוקטובר|October|ตุลาคม
+נובמבר|November|พฤศจิกายน
+דצמבר|December|ธันวาคม`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});return D})();
+window.YMA_PAT=[[/^באיחור (\d+) ימים$/g,['$1 days late','ช้า $1 วัน']],[/^בעוד (\d+) ימים$/g,['In $1 days','อีก $1 วัน']],[/(\d+) עבודות באיחור/g,['$1 jobs late','งานล่าช้า $1 งาน']],[/(\d+) עבודות בחודש/g,['$1 jobs this month','$1 งานในเดือนนี้']],[/(\d+) עבודות$/g,['$1 jobs','$1 งาน']],[/נבחרו (\d+) משטחים, ([\d,.]+) ארגזים, ([\d,.]+) ק״ג/g,['$1 pallets, $2 boxes, $3 kg selected','เลือก $1 พาเลท $2 กล่อง $3 กก.']],[/להדפיס (\d+) מדבקות\? לחצו שוב/g,['Print $1 labels? Press again','พิมพ์ฉลาก $1 ใบหรือไม่? กดอีกครั้ง']]];
