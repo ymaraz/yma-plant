@@ -41,7 +41,6 @@ const APPS=[
  ['yt_lists','רשימות','ניהול נוכחות',{v:'לראות סיבות ומשימות',a:'להוסיף לרשימה',e:'לערוך ברשימה'}]],
  base(u,k){return k==='yt_self'?u.role==='worker':u.role==='manager'}},
 {key:'ymagrape',name:'YmaGrape',color:'#8a1f4d',defaultOpen:true,packClosed:true,may:()=>true,
- settings:[['defaults','ברירת מחדל','ערכות למשטח חדש, שם העסק ומספר תעודה ראשון','/ymagrape.html#set/defaults','yg_set'],['packers','משתמשי בית אריזה','מי נכנס לבית האריזה של הענבים','/ymagrape.html#set/packers']],
  tile:{href:'/ymagrape.html',bg:'#fdf0f5',line:'#e3a9c1',ink:'#8a1f4d',ring:'#f6d5e2',icon:'<svg width="56" height="56" viewBox="14 12 56 56" aria-hidden="true"><path d="M42 30c0-6 2-10 6-13" stroke="#6b4a2b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M44 25c5-7 13-7 18-4-3 7-11 9-18 4z" fill="#3b8a45"/><g fill="#8a1f4d"><circle cx="29" cy="36" r="7"/><circle cx="42" cy="36" r="7"/><circle cx="55" cy="36" r="7"/><circle cx="35.5" cy="47" r="7"/><circle cx="48.5" cy="47" r="7"/><circle cx="42" cy="58" r="7"/></g></svg>',
   text:{he:'חלקות, עבודות עונה, ריסוסים',en:'Plots, season work, sprays',th:'แปลง งานประจำฤดูกาล การพ่นยา'}},
  screens:[
@@ -57,7 +56,14 @@ const APPS=[
  ['yg_tables','טבלאות, כולל הלקוחות המשותפים','ניהול ענבים',{v:'לראות את הטבלאות',a:'להוסיף שורה',e:'לערוך שורה',d:'למחוק שורה'}],
  ['yg_data','דוחות ונתונים','ניהול ענבים',{v:'לראות ולייצא נתונים'}],
  ['yg_set','הגדרות וברירת מחדל','ניהול ענבים',{v:'לראות את ההגדרות',e:'לשנות את ההגדרות'}]],
- base(u,k){return u.role==='manager'?!u.packing_only||['yg_pal','yg_note','yg_work'].includes(k):u.role==='worker'&&k==='yg_tasks'}}];
+ base(u,k){return u.role==='manager'?!u.packing_only||['yg_pal','yg_note','yg_work'].includes(k):u.role==='worker'&&k==='yg_tasks'}},
+// The packing work of both crops. It has no screens of its own: what a person may do comes from the packing house screens of each crop.
+// A plain worker enters only if he was given one of those screens.
+{key:'ymapack',name:'בית אריזה',color:'#0d5f56',defaultOpen:true,may:u=>u.role!=='worker'||[['ymawatermelon',PACK],['ymagrape',['yg_pal','yg_note','yg_work','yg_stock']]].some(([a,l])=>access(u,a)&&l.some(k=>u.perms?.[k]?.v===true)),
+ settings:[['defaults','ברירת מחדל','ערכות למשטח חדש, שם העסק ומספר תעודה ראשון','/ymapack.html#set/defaults','pk_set'],['packers','משתמשי בית אריזה','מי נכנס לבית האריזה','/ymapack.html#set/packers']],
+ tile:{href:'/ymapack.html',bg:'#e9f6f3',line:'#8fc7ba',ink:'#0b4a43',ring:'#c8e8e0',icon:'<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#0d5f56" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.500v9L12 21l-9-4.500z"/><path d="M3 7.500 12 12l9-4.500M12 12v9M7.500 5.250l9 4.500"/></svg>',
+  text:{he:'משטחים, תעודות, משלוחים, מלאי',en:'Pallets, notes, shipments, stock',th:'พาเลท ใบส่งของ การจัดส่ง สต็อก'}},
+ screens:[],base(u){return u.role==='manager'&&!u.packing_only}}];
 // A packing-house user enters an app marked packClosed only when it was opened for him
 const shut=(u,a)=>a.defaultOpen===false||!!(a.packClosed&&u.packing_only);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -67,6 +73,8 @@ const grantable=(u,screen)=>u.role==='worker'&&!u.packing_only&&screen!=='yt_sel
 const grants=(u,a)=>a.screens.flatMap(([k,,,x])=>Object.keys(x).filter(t=>!a.base(u,k,t)&&grantable(u,k)&&u.perms?.[k]?.[t]===true).map(t=>[k,t]));
 // Was the user given anything in this app beyond his role?
 function extra(u,key){const a=APPS.find(x=>x.key===key);return !!u&&access(u,key)&&grants(u,a).length>0}
+// Is the app shown to the user? A packing house user works only in the packing house app; what he may do there is still set in the two crop apps.
+function visible(u,key){return access(u,key)&&!(u.packing_only&&u.role!=='admin'&&key!=='ymapack')}
 function can(u,key,screen,act){const a=APPS.find(x=>x.key===key);if(!access(u,key))return false;if(u.role==='admin')return true;const p=u.perms?.[screen]||{};return (a.base(u,screen,act)||(p[act]===true&&grantable(u,screen)))&&p.v!==false&&p[act]!==false&&(act==='v'||u.perms?.[key]?.ro!==true)}
 function own(u,key){const a=APPS.find(x=>x.key===key);return access(u,key)?(a.settings||[]).filter(s=>s[4]?can(u,key,s[4],'v'):u.role==='admin'):[]}
 let copy=null;
@@ -98,7 +106,7 @@ function css(){const s=document.createElement('style');s.textContent='#ymaPerms{
 // Second screen: one user in one app, every action on its own
 function draw(){const u=people.find(x=>x.id===cur),a=APPS.find(x=>x.key===app),b=D.querySelector('.b'),ro=u.perms?.[app]?.ro===true,on=access(u,app),areas=[...new Set(a.screens.map(x=>x[2]))];D.classList.remove('wide');
  const open=(k,t)=>a.base(u,k,t)||grantable(u,k),now=(k,t)=>{const p=u.perms?.[k]||{};return (a.base(u,k,t)?p[t]!==false:p[t]===true)&&(t==='v'||!ro)};
- b.innerHTML=`<div class="r"><button type="button" id="ypB">→ חזרה לכל המשתמשים</button></div><h2><bdi data-keep>${esc(u.full_name||u.email)}</bdi> · <span dir="ltr">${a.name}</span></h2><label class="c"><input type="checkbox" id="ypA"${on?' checked':''}>גישה ל-${a.name}</label><div id="ypT"${on?'':' hidden'}>${u.role==='worker'?`<p class="m">${app==='ymatime'?'כל עובד רואה את השעות של עצמו. כאן מוסיפים לו פעולות מעבר לזה.':'סמן כל פעולה שהעובד יוכל לעשות, גם מעבר לתפקיד שלו.'}</p>`:''}${areas.map(ar=>{const l=a.screens.filter(([k,,x,o])=>x===ar&&Object.keys(o).some(t=>open(k,t)));return l.length?`<section class="ar"><div class="arh"><h3>${ar}</h3><button type="button" class="lk" data-all="${esc(ar)}">סימון הכול</button><button type="button" class="lk" data-nil="${esc(ar)}">ניקוי</button></div>${l.map(([k,n,,o])=>`<fieldset><legend>${n}</legend>${Object.entries(o).filter(([t])=>open(k,t)).map(([t,w])=>`<label class="c"><input type="checkbox" data-k="${k}" data-a="${t}" data-ar="${esc(ar)}"${now(k,t)?' checked':''}><span>${w}</span></label>`).join('')}</fieldset>`).join('')}</section>`:''}).join('')}<p class="m">${app==='ymatime'?'נעילת חודש והתראות נוכחות נשארות אצל מנהל ראשי.':app==='ymagrape'?'':'מחיקת עובדים, משימות והשקיות נשארת אצל מנהל ראשי.'}</p></div><div class="r ft"><button type="button" class="p" id="ypS">שמירה</button><button type="button" id="ypSC">שמירה והעתקה לעובדים אחרים</button></div><p id="ypM" role="status" class="m"></p>`;
+ b.innerHTML=`<div class="r"><button type="button" id="ypB">→ חזרה לכל המשתמשים</button></div><h2><bdi data-keep>${esc(u.full_name||u.email)}</bdi> · <span dir="ltr">${a.name}</span></h2><label class="c"><input type="checkbox" id="ypA"${on?' checked':''}>גישה ל-${a.name}</label><div id="ypT"${on?'':' hidden'}>${u.role==='worker'&&app!=='ymapack'?`<p class="m">${app==='ymatime'?'כל עובד רואה את השעות של עצמו. כאן מוסיפים לו פעולות מעבר לזה.':'סמן כל פעולה שהעובד יוכל לעשות, גם מעבר לתפקיד שלו.'}</p>`:''}${areas.map(ar=>{const l=a.screens.filter(([k,,x,o])=>x===ar&&Object.keys(o).some(t=>open(k,t)));return l.length?`<section class="ar"><div class="arh"><h3>${ar}</h3><button type="button" class="lk" data-all="${esc(ar)}">סימון הכול</button><button type="button" class="lk" data-nil="${esc(ar)}">ניקוי</button></div>${l.map(([k,n,,o])=>`<fieldset><legend>${n}</legend>${Object.entries(o).filter(([t])=>open(k,t)).map(([t,w])=>`<label class="c"><input type="checkbox" data-k="${k}" data-a="${t}" data-ar="${esc(ar)}"${now(k,t)?' checked':''}><span>${w}</span></label>`).join('')}</fieldset>`).join('')}</section>`:''}).join('')}<p class="m">${app==='ymatime'?'נעילת חודש והתראות נוכחות נשארות אצל מנהל ראשי.':app==='ymapack'?'מה מותר לעשות בכל גידול קובעים בפירוט המלא של YmaWatermelon ושל YmaGrape, במסכים של בית האריזה.':app==='ymagrape'?'':'מחיקת עובדים, משימות והשקיות נשארת אצל מנהל ראשי.'}</p></div><div class="r ft"><button type="button" class="p" id="ypS">שמירה</button><button type="button" id="ypSC">שמירה והעתקה לעובדים אחרים</button></div><p id="ypM" role="status" class="m"></p>`;
  const all=[...b.querySelectorAll('[data-k]')],one=(k,t)=>all.find(x=>x.dataset.k===k&&x.dataset.a===t);
  const changed=c=>{const k=c.dataset.k;if(c.dataset.a==='v'&&!c.checked)all.forEach(x=>{if(x.dataset.k===k)x.checked=false});if(c.dataset.a!=='v'&&c.checked){const v=one(k,'v');if(v)v.checked=true}};
  b.querySelector('#ypB').onclick=()=>{note='';table()};b.querySelector('#ypA').onchange=e=>{b.querySelector('#ypT').hidden=!e.target.checked};all.forEach(c=>c.onchange=()=>changed(c));
@@ -111,5 +119,5 @@ async function load(client){const [a,w]=await Promise.all([client.from('profiles
  people=(a.data||[]).map(u=>({...u,no:w.data.open.find(x=>x.user===u.id)?.no})).concat(w.data.waiting.map(x=>({id:x.id,full_name:x.name,no:x.no,role:'worker',packing_only:false,perms:x.perms||{},waiting:true})))}
 async function open(client){db_=client;if(!D){css();D=document.createElement('dialog');D.id='ymaPerms';D.innerHTML='<div class="h"><h2>ניהול הרשאות</h2><button type="button">סגירה</button></div><div class="b"></div>';D.querySelector('.h button').onclick=()=>D.close();document.body.appendChild(D)}
  q='';note='';copy=null;picked.clear();D.querySelector('.b').innerHTML='<p class="m">טוען…</p>';D.showModal();try{await load(client);table()}catch(e){D.querySelector('.b').innerHTML=`<p class="er">הטעינה נכשלה: ${esc(e.message)}</p>`}}
-window.ymaPerms={open,access,can,extra,own,level,options,setAccess,APPS};
+window.ymaPerms={open,access,visible,can,extra,own,level,options,setAccess,APPS};
 })();
