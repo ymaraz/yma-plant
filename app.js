@@ -2,7 +2,7 @@ const $=id=>document.getElementById(id);let db,profile,fields=[],plantings=[],ta
 let calDate=new Date();calDate=new Date(calDate.getFullYear(),calDate.getMonth(),1);
 const calKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function plantingSeason(p){return String(p?.planting_date||'').slice(0,4);}
-function seasonMatch(value,selected){return !selected||(selected==='unassigned'?value==null||value=h=='':String(value)===selected);}
+function seasonMatch(value,selected){return !selected||(selected==='unassigned'?value==null||value==='':String(value)===selected);}
 let globalSeason='';
 const seasonPlant=p=>seasonMatch(plantingSeason(p),globalSeason);
 const seasonTask=t=>seasonPlant(plantings.find(p=>p.id===t.planting_id));
