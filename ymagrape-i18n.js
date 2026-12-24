@@ -319,6 +319,10 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaGrape|YmaGrape navigation|
 עד הבציר|Until harvest|จนถึงเก็บเกี่ยว
 אחרי הבציר|After harvest|หลังเก็บเกี่ยว
 ק״ג|kg|กก.
+צוות חדש|New crew|ทีมใหม่
+הוספת צוות|Add crew|เพิ่มทีม
+עריכת צוות|Edit crew|แก้ไขทีม
+כולל ראש הצוות|including the leader|รวมหัวหน้าทีม
 ממתין|Waiting|รอดำเนินการ
 מינונים שנרשמו בלי חלקה|Doses recorded without a plot|ปริมาณยาที่บันทึกโดยไม่ระบุแปลง
 בחירת עובד|Choose a worker|เลือกคนงาน
