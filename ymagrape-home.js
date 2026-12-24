@@ -1,12 +1,12 @@
 // YmaGrape home screen: the dashboard and the month calendar. Planned dates (due_on) are only ever set by a person.
 window.ygHome=function(X){'use strict';
-const {$,$$,esc,can,toast,busy,main,route,save,rows,D}=X;
+const {$,$$,esc,can,toast,busy,main,route,save,rows,shown:day,setDate,D}=X;
 const WD=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'],MN=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date()),utc=d=>new Date(d+'T12:00:00Z');
 const plus=(d,n)=>{const x=utc(d);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)},fmt=s=>Number(s.slice(8))+'.'+Number(s.slice(5,7))+'.'+s.slice(0,4);
 const lang=()=>{try{return {en:'en-GB',th:'th-TH-u-ca-gregory'}[localStorage.getItem('ymaLang')]||'he-IL'}catch{return 'he-IL'}};
 const nf=v=>v.toLocaleString('he-IL',{maximumFractionDigits:1}),month=k=>`<span>${MN[+k.slice(5,7)-1]}</span> ${k.slice(0,4)}`;
-const all=()=>X.plots().flatMap(p=>rows(p).map(x=>({...x,p}))),day=t=>t.due_on||(t.done?t.done_on:null);
+const all=()=>X.plots().flatMap(p=>rows(p).map(x=>({...x,p})));
 const col=p=>`--c:${esc(p.color)}`,dot=p=>`<i class="hd" style="${col(p)}"></i>`,full=x=>`<span>${esc(x.p.name)}</span> · <span>${esc(x.name)}</span>`,label=x=>esc(x.p.name+', '+x.name);
 let ym='',plot='',pick='',open='',drag='';
 const E=()=>can('yg_tasks','e'),tabs=c=>`<div class="htabs noprint"><a href="#home"${c?'':' aria-current="page"'}>לוח בקרה</a><a href="#home/cal"${c?' aria-current="page"':''}>לוח שנה</a></div>`;
@@ -32,14 +32,14 @@ function cal(){const T=all(),t0=today(),e=E();if(!ym)ym=t0.slice(0,7);const P=X.
  main.innerHTML=tabs(1)+`<section class="card hcal"><div class="sp"><h1>${month(ym)}</h1><div class="row noprint"><button class="sec" data-h="mv" data-id="-1">חודש קודם</button><button class="sec" data-h="mv" data-id="0">החודש הנוכחי</button><button class="sec" data-h="mv" data-id="1">חודש הבא</button><button data-h="print">הדפסת לוח שנה</button></div></div>
  <div class="hleg">${P.map(x=>`<span>${dot(x)}${esc(x.name)}</span>`).join('')}<span>✓ <span>בוצע</span></span></div>
  ${e?`<div class="hund noprint"><div class="row"><b>עבודות בלי תאריך</b><b>(${un.length})</b><label>חלקה <select id="hp">${P.map(x=>`<option value="${x.id}"${x===p?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label></div><div class="row">${mine.map(x=>`<button class="hj" draggable="true" data-h="pick" data-id="${x.t.id}" aria-pressed="${x.t.id===pick}" style="${col(x.p)}">${esc(x.name)}</button>`).join('')||'<span class="mut">לכל העבודות הפתוחות בחלקה הזאת יש תאריך</span>'}</div><div role="status">${pk?`<span>עכשיו לחצו על היום המתאים</span>: ${full(pk)}`:'בוחרים עבודה ואז לוחצים על יום, או גוררים אותה ליום.'}</div></div>`:''}
- ${s?`<div class="hsel noprint" id="hsel"><div><b>${full(s)}</b><div class="mut">${s.t.done?'בוצע':'פתוח'}</div></div><label>תאריך מתוכנן<input type="date" id="hd" value="${s.t.due_on||''}"></label><button data-h="date">שמירת התאריך</button><button class="sec" data-h="tog">${s.t.done?'ביטול הסימון':'סימון שבוצע'}</button>${s.t.due_on?'<button class="sec" data-h="clear">הסרת התאריך</button>':''}<button class="sec" data-h="close">סגירה</button></div>`:''}
+ ${s?`<div class="hsel noprint" id="hsel"><div><b>${full(s)}</b><div class="mut">${s.t.done?'בוצע':'ממתין'}</div></div><label>תאריך<input type="date" id="hd" value="${day(s.t)||''}"></label><button data-h="date">שמירת התאריך</button><button class="sec" data-h="tog">${s.t.done?'ביטול הסימון':'סימון שבוצע'}</button>${day(s.t)?'<button class="sec" data-h="clear">הסרת התאריך</button>':''}<button class="sec" data-h="close">סגירה</button></div>`:''}
  <div class="hsc"><div class="hgr">${WD.map(x=>`<div class="hh">${x}</div>`).join('')}${g}</div></div><div class="mut">${c===1?'עבודה אחת בחודש':`${c} עבודות בחודש`}</div></section>`;
  const q=$('#hp');if(q)q.onchange=()=>{plot=q.value;pick='';cal()}}
 
 const get=id=>{const t=X.tasks().find(x=>x.id===id);if(!t)throw new Error('העבודה כבר לא קיימת. רעננו את המסך.');return t};
 // Redraw without losing the place on the page
 const redraw=f=>{const y=scrollY;route();scrollTo(0,y);if(f)$(f)?.focus({preventScroll:true})};
-const put=async(id,d)=>{const t=get(id);if(t.due_on===d)return;await save(t,{due_on:d});pick='';toast(d?'התאריך נשמר':'התאריך הוסר')};
+const put=async(id,d)=>{const t=get(id);if(day(t)===d)return;await setDate(t,d);pick='';toast(d?'התאריך נשמר':'התאריך הוסר')};
 const flip=async id=>{const t=get(id);await save(t,t.done?{done:false,done_on:null}:{done:true});toast(t.done?'סומן שבוצע':'הסימון בוטל')};
 const A={async done(id){await flip(id);redraw()},week(d){ym=d.slice(0,7);pick=open='';location.hash='#home/cal'},
  mv(n){if(n==='0')ym=today().slice(0,7);else{const [y,m]=ym.split('-').map(Number);ym=new Date(Date.UTC(y,m-1+ +n,1)).toISOString().slice(0,7)}open='';redraw(`[data-h=mv][data-id="${n}"]`)},
