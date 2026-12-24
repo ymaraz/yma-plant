@@ -49,4 +49,224 @@
 לסמן כמשתמש בית אריזה בלבד? הוא יראה רק את בית האריזה.|Mark as packing house only? He will see only the packing house.|ตั้งเป็นผู้ใช้เฉพาะโรงบรรจุ? จะเห็นเฉพาะโรงบรรจุ
 לבטל את הסימון? המשתמש יישאר מנהל משק.|Remove the mark? The user stays a farm manager.|ยกเลิกหรือไม่? ผู้ใช้จะยังเป็นผู้จัดการฟาร์ม
 לבטל את הסימון? המשתמש יחזור להרשאת עובד.|Remove the mark? The user goes back to worker.|ยกเลิกหรือไม่? ผู้ใช้จะกลับเป็นคนงาน
-אין משתמשים להצגה|No users to show|ไม่มีผู้ใช้`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]})})();
+אין משתמשים להצגה|No users to show|ไม่มีผู้ใช้
+% מהמשקל|% of the weight|% ของน้ำหนัก
+% פחת|% waste|% ของเสีย
++ עוד חלקה, זן או גודל על אותו משטח|+ Another plot, variety or size on the same pallet|+ เพิ่มแปลง พันธุ์ หรือขนาดบนพาเลทเดียวกัน
++ הוספת מוצר|+ Add product|+ เพิ่มสินค้า
++ מסירה או החזרה|+ Handover or return|+ ส่งมอบหรือรับคืน
++ קבלת תוצרת|+ Incoming produce|+ รับผลผลิต
++ קליטת אריזות|+ Packaging in|+ รับบรรจุภัณฑ์
++ קליטת פריט נלווה|+ Accompanying item in|+ รับวัสดุประกอบ
++ תוצאת מיון|+ Sorting result|+ ผลการคัด
+על מה הדוח|What the report is about|รายงานเกี่ยวกับอะไร
+סינון|Filter|ตัวกรอง
+לסכם לפי|Sum by|สรุปตาม
+מה להציג|What to show|แสดงอะไร
+ס״מ|cm|ซม.
+משטחים זמינים, מהישן לחדש|Available pallets, oldest first|พาเลทที่พร้อม เก่าสุดก่อน
+ארגזים אצל מגדלים|Boxes at growers|ลังที่ผู้ปลูก
+היסטוריית שינויים, משטח|Change history, pallet|ประวัติการแก้ไข พาเลท
+כניסה היא קליטת אריזות או פריטים נלווים. יציאה נרשמת לבד כשמקימים משטח.|In means packaging or items received. Out is recorded by itself when a pallet is set up.|เข้า คือรับบรรจุภัณฑ์หรือวัสดุ ออก บันทึกเองเมื่อสร้างพาเลท
+נכנס למיון|Went into sorting|เข้าคัด
+מדבקה, פינת קרטון, משטח עץ ועוד. בכרטיס האריזה קובעים כמה מהם יורד עם כל ארגז.|Label, cardboard corner, wooden pallet and more. The packaging card sets how much goes down with each box.|ฉลาก มุมกระดาษ พาเลทไม้ ฯลฯ กำหนดในการ์ดบรรจุภัณฑ์ว่าตัดเท่าไรต่อลัง
+נשאר אצל המגדל|Left at the grower|คงเหลือที่ผู้ปลูก
+עוד במלאי|Still in stock|ยังอยู่ในสต็อก
+שם לדוח|Report name|ชื่อรายงาน
+משטח חדש מוריד מהמלאי לבד גם את האריזה וגם את מה שמצורף אליה|A new pallet reduces the packaging and what goes with it from the stock by itself|พาเลทใหม่ตัดสต็อกบรรจุภัณฑ์และวัสดุที่ใช้คู่กันเอง
+לא חובה. אפשר להקים משטח גם בלי לרשום קבלה.|Optional. A pallet can be set up without a receipt.|ไม่บังคับ สร้างพาเลทได้โดยไม่ต้องบันทึกการรับ
+לא מוין|Not sorted|ยังไม่คัด
+מחיר (רשות)|Price (optional)|ราคา (ไม่บังคับ)
+מחיר מודפס רק כשמי שמדפיס רשאי לראות מחירים.|The price is printed only when the person printing may see prices.|พิมพ์ราคาเฉพาะเมื่อผู้พิมพ์มีสิทธิ์ดูราคา
+הדפסה לבד אחרי שמירה|Print by itself after saving|พิมพ์เองหลังบันทึก
+שמירה בדוחות שלי|Save to my reports|บันทึกในรายงานของฉัน
+גודל ואריזה|Size and packaging|ขนาดและบรรจุภัณฑ์
+גודל, עותקים והדפסה לבד|Size, copies and automatic printing|ขนาด จำนวนชุด และพิมพ์เอง
+מלאי אריזות|Packaging stock|สต็อกบรรจุภัณฑ์
+סוג ארגז|Box type|ชนิดลัง
+זן וגודל|Variety and size|พันธุ์และขนาด
+ימי עבודה שנרשמו|Recorded work days|วันทำงานที่บันทึก
+מגדלים עם יתרה|Growers with a balance|ผู้ปลูกที่ยังมียอดค้าง
+ק״ג לארגז|kg per box|กก. ต่อลัง
+ק״ג לאריזה|kg per package|กก. ต่อบรรจุภัณฑ์
+ק״ג למשטח|kg per pallet|กก. ต่อพาเลท
+אחוז פחת|Waste percent|เปอร์เซ็นต์ของเสีย
+אחוז פחת לפי חלקה|Waste percent by plot|เปอร์เซ็นต์ของเสียตามแปลง
+אחרי כמה ימים במלאי משטח נצבע באדום. יום לפני כן הוא נצבע בצהוב.|After how many days in stock a pallet turns red. A day earlier it turns yellow.|พาเลทจะเป็นสีแดงหลังอยู่ในสต็อกกี่วัน ก่อนหน้านั้นหนึ่งวันเป็นสีเหลือง
+אחרי כמה ימים משטח נצבע באדום|After how many days a pallet turns red|พาเลทเป็นสีแดงหลังกี่วัน
+איזו קבלה מוינה|Which receipt was sorted|คัดใบรับใด
+אין כאן משטחים כרגע|No pallets here now|ตอนนี้ไม่มีพาเลทที่นี่
+אפשר כמה יחד. המספר הוא הסדר. בלי בחירה רואים כל שורה בנפרד.|You can choose several. The number is the order. With none, every row is shown.|เลือกได้หลายอย่าง ตัวเลขคือลำดับ ถ้าไม่เลือกจะแสดงทุกแถว
+אריזות למשטח|Packages per pallet|บรรจุภัณฑ์ต่อพาเลท
+את המדפסת עצמה בוחרים בחלון ההדפסה של המחשב. כאן קובעים גודל, כמה עותקים ומה מודפס לבד.|The printer itself is chosen in the computer’s print window. Here you set size, copies and what prints by itself.|เลือกเครื่องพิมพ์ในหน้าต่างพิมพ์ของคอมพิวเตอร์ ที่นี่กำหนดขนาด จำนวนชุด และสิ่งที่พิมพ์เอง
+אתמול|Yesterday|เมื่อวาน
+היום|Today|วันนี้
+יום אחד|1 day|1 วัน
+באיזה מקרר כל משטח שעוד לא יצא. שמות המקררים נקבעים בטבלאות.|Which fridge each pallet still here is in. Fridge names are set in the tables.|พาเลทที่ยังไม่ออกอยู่ห้องเย็นใด ตั้งชื่อห้องเย็นในตาราง
+בוחרים על מה הדוח, מסננים, ומחליטים לפי מה לסכם ומה להציג. הטבלה מתעדכנת מיד.|Choose the subject, filter, and decide what to sum by and show. The table updates at once.|เลือกหัวข้อ กรอง และเลือกว่าจะสรุปและแสดงอะไร ตารางอัปเดตทันที
+בחירת מוצר בהקמת משטח ממלאת זן, גודל, אריזה, כמות ומשקל|Choosing a product for a new pallet fills variety, size, packaging, amount and weight|เลือกสินค้าเมื่อสร้างพาเลทจะเติมพันธุ์ ขนาด บรรจุภัณฑ์ จำนวน และน้ำหนัก
+בלי|None|ไม่มี
+בלי מקרר|No fridge|ไม่มีห้องเย็น
+במינוס|Below zero|ติดลบ
+במלאי|In stock|ในสต็อก
+בקרת דוחות|Report control|ควบคุมรายงาน
+בקרת מדפסות|Printer control|ควบคุมเครื่องพิมพ์
+ברקוד חיצוני|External barcode|บาร์โค้ดภายนอก
+גיל|Age|อายุ
+גיל משטח|Pallet age|อายุพาเลท
+הדוחות שלי|My reports|รายงานของฉัน
+היסטוריה|History|ประวัติ
+המשטחים הישנים שעוד לא יצאו מופיעים ראשונים|The oldest pallets still here come first|พาเลทเก่าที่ยังไม่ออกแสดงก่อน
+המשקל לכל חלקה מגיע מהמשטחים עצמם, לפי יום האריזה|The weight of each plot comes from the pallets, by packing day|น้ำหนักแต่ละแปลงมาจากพาเลทตามวันที่บรรจุ
+הסתיים|Finished|จบแล้ว
+העברה למקרר|Move to fridge|ย้ายไปห้องเย็น
+הפחת מחושב לבד: מה שנכנס פחות מה שיצא|Waste is calculated by itself: what came in less what went out|ของเสียคำนวณเอง: ที่เข้าลบที่ออก
+הפירוט המלא|Full details|รายละเอียดทั้งหมด
+הקמת המשטח|Pallet set up|สร้างพาเลท
+התקבל (ק״ג)|Received (kg)|รับเข้า (กก.)
+חזר|Returned|คืนแล้ว
+הכול חזר|All returned|คืนครบแล้ว
+חזר מהמגדל|Returned by the grower|ผู้ปลูกคืน
+טבלת מקררים|Fridges table|ตารางห้องเย็น
+טבלת פריטים נלווים|Accompanying items table|ตารางวัสดุประกอบ
+טבלת עץ מוצרים|Product tree table|ตารางโครงสร้างสินค้า
+טמפרטורה|Temperature|อุณหภูมิ
+טמפרטורה (מעלות)|Temperature (degrees)|อุณหภูมิ (องศา)
+טמפ׳|Temp.|อุณหภูมิ
+טרה|Tare|น้ำหนักภาชนะ
+טרה (ק״ג)|Tare (kg)|น้ำหนักภาชนะ (กก.)
+יבול לפי חלקה|Yield by plot|ผลผลิตตามแปลง
+יורד יחד עם כל ארגז|Goes down with each box|ตัดพร้อมทุกลัง
+יותר מהכמות למשטח שלם|More than a full pallet|เกินจำนวนเต็มพาเลท
+יירד מהמלאי|Will go down from stock|จะตัดจากสต็อก
+יצוא|Export|ส่งออก
+יצוא (ק״ג)|Export (kg)|ส่งออก (กก.)
+יתרות|Balances|ยอดคงเหลือ
+כמות|Amount|จำนวน
+כמות אריזות למשטח|Packages per pallet|จำนวนบรรจุภัณฑ์ต่อพาเลท
+כמות לכל ארגז. למשל: משטח עץ אחד על 50 ארגזים הוא 0.02.|Amount per box. For example, one wooden pallet for 50 boxes is 0.02.|จำนวนต่อลัง เช่น พาเลทไม้หนึ่งอันต่อ 50 ลัง คือ 0.02
+כמות למשטח שלם|Amount on a full pallet|จำนวนเต็มพาเลท
+כמות מיכלים|Number of bins|จำนวนถัง
+לוגו|Logo|โลโก้
+ליצוא|For export|เพื่อส่งออก
+ליצוא (ק״ג)|For export (kg)|เพื่อส่งออก (กก.)
+למיון|To sorting|ไปคัด
+לפי אריזה|By packaging|ตามบรรจุภัณฑ์
+לפי איכות|By quality|ตามคุณภาพ
+לפי גודל|By size|ตามขนาด
+לשוק מקומי|For the local market|ตลาดในประเทศ
+לשוק מקומי (ק״ג)|For the local market (kg)|ตลาดในประเทศ (กก.)
+מדבקת משטח|Pallet label|ฉลากพาเลท
+מדבקת קבלת תוצרת|Incoming produce label|ฉลากรับผลผลิต
+מה|What|อะไร
+מי|Who|ใคร
+מתי|When|เมื่อใด
+מה נשלח ללקוח|What was sent to the customer|ส่งอะไรให้ลูกค้า
+מה יורד מהמלאי יחד עם כל ארגז|What goes down from the stock with each box|ตัดอะไรจากสต็อกพร้อมทุกลัง
+מה יש על המשטח|What is on the pallet|มีอะไรบนพาเลท
+מה מופיע בתעודה המודפסת|What appears on the printed note|แสดงอะไรในใบส่งของที่พิมพ์
+מה מופיע בתעודת המשלוח המודפסת|What appears on the printed delivery note|แสดงอะไรในใบส่งของที่พิมพ์
+מה נמסר למגדל, מה חזר ומה נשאר אצלו|What was handed to the grower, returned and left with him|ส่งให้ผู้ปลูก คืน และเหลืออยู่เท่าไร
+מה קרה|What happened|เกิดอะไรขึ้น
+מוין|Sorted|คัดแล้ว
+מוצר חדש|New product|สินค้าใหม่
+עריכת מוצר|Edit product|แก้ไขสินค้า
+מוצר מעץ המוצרים (רשות)|Product from the product tree (optional)|สินค้าจากโครงสร้างสินค้า (ไม่บังคับ)
+מחכה (ק״ג)|Waiting (kg)|รออยู่ (กก.)
+מיון ראשוני|First sorting|การคัดขั้นแรก
+מיונים|Sortings|ครั้งที่คัด
+מיכלים|Bins|ถัง
+מינימום|Minimum|ขั้นต่ำ
+מינימום במלאי|Minimum in stock|สต็อกขั้นต่ำ
+מכאן מגיעים שמות המקררים|The fridge names come from here|ชื่อห้องเย็นมาจากที่นี่
+ממוצע לארגז|Average per box|เฉลี่ยต่อลัง
+מסירה או החזרה|Handover or return|ส่งมอบหรือรับคืน
+מסמך|Document|เอกสาร
+מספר רכב|Vehicle number|ทะเบียนรถ
+מקומי (ק״ג)|Local (kg)|ในประเทศ (กก.)
+מקרר|Fridge|ห้องเย็น
+מקררים|Fridges|ห้องเย็น
+משטח|Pallet|พาเลท
+משטח חלקי: חסרים|Partial pallet: missing|พาเลทไม่เต็ม: ขาด
+ארגזים למשטח שלם|boxes for a full pallet|ลังจึงจะเต็มพาเลท
+מתוך|of|จาก
+משקל ברוטו (ק״ג)|Gross weight (kg)|น้ำหนักรวม (กก.)
+ברוטו (ק״ג)|Gross (kg)|รวม (กก.)
+משקל נטו לאריזה (ק״ג)|Net weight per package (kg)|น้ำหนักสุทธิต่อบรรจุภัณฑ์ (กก.)
+משקל ריק (ק״ג)|Empty weight (kg)|น้ำหนักเปล่า (กก.)
+לא הוגדר משקל ריק|Empty weight not set|ยังไม่ได้ตั้งน้ำหนักเปล่า
+משקל ריק, כמות למשטח שלם ומינימום ממלאים ומחשבים לבד במשטח ובמלאי.|Empty weight, full pallet amount and minimum fill in and calculate by themselves in pallets and stock.|น้ำหนักเปล่า จำนวนเต็มพาเลท และขั้นต่ำ ใช้เติมและคำนวณเองในพาเลทและสต็อก
+הפריטים עצמם נרשמים בטבלת פריטים נלווים.|The items are listed in the accompanying items table.|บันทึกวัสดุในตารางวัสดุประกอบ
+נארז (ק״ג)|Packed (kg)|บรรจุแล้ว (กก.)
+נהג|Driver|คนขับ
+נטו|Net|สุทธิ
+נטו (ק״ג)|Net (kg)|สุทธิ (กก.)
+נמסר|Handed over|ส่งมอบแล้ว
+נמסר למגדל|Handed to the grower|ส่งให้ผู้ปลูก
+סיבה|Reason|สาเหตุ
+סיבת פחת|Waste reason|สาเหตุของเสีย
+סיבת פחת עיקרית|Main waste reason|สาเหตุหลักของของเสีย
+סיום|Finish|จบ
+סיום: הפרי של הקבלה נגמר, והיתרה שלה לא נספרת יותר.|Finish: the fruit of the receipt is gone and what is left is no longer counted.|จบ: ผลไม้ของใบรับหมดแล้ว ยอดคงเหลือไม่นับอีก
+סיכום יומי: מה וכמה נארז|Daily summary: what was packed and how much|สรุปประจำวัน: บรรจุอะไรและเท่าไร
+עותקים|Copies|จำนวนชุด
+פחת|Waste|ของเสีย
+פחת (ק״ג)|Waste (kg)|ของเสีย (กก.)
+פחת לפי חלקה|Waste by plot|ของเสียตามแปลง
+פרטי הובלה|Transport details|รายละเอียดการขนส่ง
+פרי שלא מוין|Unsorted fruit|ผลไม้ที่ยังไม่คัด
+פרי שמוין ועוד לא נארז|Sorted fruit not packed yet|ผลไม้ที่คัดแล้วยังไม่บรรจุ
+פריט|Item|รายการ
+פריט נלווה|Accompanying item|วัสดุประกอบ
+צורף לתעודה|Added to note|เพิ่มในใบส่งของ
+הוצא מתעודה|Removed from note|เอาออกจากใบส่งของ
+צריך להזמין|Need to order|ต้องสั่งซื้อ
+קבלה|Receipt|ใบรับ
+מספר קבלה|Receipt number|เลขใบรับ
+קבלות|Receipts|ใบรับ
+קבלת תוצרת|Incoming produce|รับผลผลิต
+קבלת תוצרת מהשטח|Incoming produce from the field|รับผลผลิตจากแปลง
+עריכת קבלת תוצרת|Edit incoming produce|แก้ไขการรับผลผลิต
+קליטה|Receive|รับเข้า
+קליטת פריט נלווה|Accompanying item in|รับวัสดุประกอบ
+רכב|Vehicle|รถ
+שעת יציאה|Departure time|เวลาออก
+תוצאת מיון|Sorting result|ผลการคัด
+עריכת מיון|Edit sorting|แก้ไขการคัด
+תנועות|Movements|การเคลื่อนไหว
+תקין|OK|ปกติ
+לא נרשם|Not recorded|ไม่ได้บันทึก
+הסרת שורה|Remove line|ลบแถว
+מחיקת הדוח|Delete the report|ลบรายงาน
+ימים במלאי|Days in stock|วันในสต็อก
+חלקות|Plots|แปลง
+סדוק|Cracked|แตก
+קטן מדי|Too small|เล็กเกินไป
+לא בשל|Unripe|ยังไม่สุก
+רקוב|Rotten|เน่า
+עדיין לא הוגדרו מקררים|No fridges set yet|ยังไม่ได้ตั้งห้องเย็น
+קודם מוסיפים מקרר ב|First add a fridge in the |เพิ่มห้องเย็นก่อนใน
+אין עדיין קבלות|No receipts yet|ยังไม่มีใบรับ
+אין עדיין תוצאות מיון|No sorting results yet|ยังไม่มีผลการคัด
+אין עדיין מסירות|No handovers yet|ยังไม่มีการส่งมอบ
+אין עדיין מוצרים|No products yet|ยังไม่มีสินค้า
+אין תנועות בתאריכים האלה|No movements on these dates|ไม่มีการเคลื่อนไหวในวันที่เหล่านี้
+אין נתונים שמתאימים לסינון|No data matches the filter|ไม่มีข้อมูลตรงกับตัวกรอง
+לא נארז כלום ביום הזה|Nothing was packed on this day|ไม่มีการบรรจุในวันนี้
+אין קבלות שמחכות למיון|No receipts wait for sorting|ไม่มีใบรับที่รอคัด
+קודם רושמים קבלה במסך|First record a receipt in the screen|บันทึกใบรับก่อนในหน้า
+צריך לרשום קודם קבלת תוצרת.|Incoming produce must be recorded first.|ต้องบันทึกการรับผลผลิตก่อน
+אין יתרה כזאת אצל המגדל|The grower has no such balance|ผู้ปลูกไม่มียอดนี้
+חסרה כמות ארגזים באחת השורות|A line is missing its number of boxes|บางแถวยังไม่ได้ใส่จำนวนลัง
+חסרה כמות|Amount is missing|ยังไม่ได้ใส่จำนวน
+משקל הברוטו נמוך מהטרה|The gross weight is lower than the tare|น้ำหนักรวมน้อยกว่าน้ำหนักภาชนะ
+צריך לכתוב שם לדוח|Write a name for the report|กรุณาใส่ชื่อรายงาน
+הדוח נשמר|The report was saved|บันทึกรายงานแล้ว
+המשטח הועבר|The pallet was moved|ย้ายพาเลทแล้ว
+במיון יצא יותר מהמשקל הזה|The sorting took out more than this weight|ผลคัดมากกว่าน้ำหนักนี้
+חסרים פרטים באחת השורות של המשטח|A pallet line is missing details|บางแถวของพาเลทข้อมูลไม่ครบ
+יצא יותר ממה שנכנס|More went out than came in|ออกมากกว่าที่เข้า
+יש משטחים שנארזו מהקבלה הזאת|Pallets were packed from this receipt|มีพาเลทที่บรรจุจากใบรับนี้
+קודם מוחקים את המיון של הקבלה|Delete the receipt’s sorting first|ลบผลคัดของใบรับก่อน
+אי אפשר למחוק, כי כבר השתמשו בזה. אפשר לסמן לא פעיל.|Can’t delete, it is already in use. You can mark it inactive.|ลบไม่ได้เพราะใช้งานแล้ว ทำเครื่องหมายไม่ใช้งานได้`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});
+window.YMA_PAT=(window.YMA_PAT||[]).concat([[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();

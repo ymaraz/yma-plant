@@ -5,7 +5,7 @@
 // settings: the app's own settings, shown under its name in the settings of all apps: [id, title, text, link, screen it needs (none: main admin only)].
 (function(){'use strict';
 // What a packing house user may do in the packing house app
-const PACK=['shipments','packwork','packsupplies','pallets','customers','dnotes','yg_pal','yg_note','yg_work'];
+const PACK=['shipments','packwork','packsupplies','pallets','customers','dnotes','yg_pal','yg_note','yg_work','pk_intake','pk_sort','pk_crates'];
 // screens: [key, name, area, {action: what it allows, in words}]. v sees, a adds, e edits, d deletes, m manages.
 const APPS=[
 {key:'ymawatermelon',name:'YmaWatermelon',color:'#e8893a',defaultOpen:true,may:u=>!u.packing_only,
@@ -58,7 +58,7 @@ const APPS=[
 // The packing work of both crops. grantOnly: a plain worker sees the app only after he was given something in it.
 // The database asks the same question by this app's key (yg_can, perm_ok, perm_grant).
 {key:'ymapack',name:'בית אריזה',color:'#0d5f56',defaultOpen:true,grantOnly:true,may:()=>true,
- settings:[['defaults','ברירת מחדל','ערכות למשטח חדש, שם העסק ומספר תעודה ראשון','/ymapack.html#set/defaults','pk_set'],['packers','משתמשי בית אריזה','מי רואה ועובד רק בבית האריזה','/ymapack.html#set/packers']],
+ settings:[['defaults','ברירת מחדל','ערכות למשטח חדש, שם העסק ומספר תעודה ראשון','/ymapack.html#set/defaults','pk_set'],['age','גיל משטח','אחרי כמה ימים משטח נצבע באדום','/ymapack.html#set/age','pk_print'],['print','בקרת מדפסות','גודל, עותקים והדפסה לבד','/ymapack.html#set/print','pk_print'],['cols','בקרת דוחות','מה מופיע בתעודה המודפסת','/ymapack.html#set/cols','pk_print'],['packers','משתמשי בית אריזה','מי רואה ועובד רק בבית האריזה','/ymapack.html#set/packers']],
  tile:{href:'/ymapack.html',bg:'#e9f6f3',line:'#8fc7ba',ink:'#0b4a43',ring:'#c8e8e0',icon:'<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#0d5f56" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.500v9L12 21l-9-4.500z"/><path d="M3 7.500 12 12l9-4.500M12 12v9M7.500 5.250l9 4.500"/></svg>',
   text:{he:'משטחים, תעודות, משלוחים, מלאי',en:'Pallets, notes, shipments, stock',th:'พาเลท ใบส่งของ การจัดส่ง สต็อก'}},
  screens:[
@@ -77,13 +77,21 @@ const APPS=[
  ['yg_tables','טבלאות, כולל הלקוחות המשותפים','ענבים',{v:'לראות את הטבלאות',a:'להוסיף שורה',e:'לערוך שורה',d:'למחוק שורה'}],
  ['yg_set','הגדרות וברירת מחדל','ענבים',{v:'לראות את ההגדרות',e:'לשנות את ההגדרות'}],
  ['customers','טבלת לקוחות','משותף לשני הגידולים',{v:'לראות את הטבלה',a:'להוסיף שורה',e:'לערוך שורה',d:'למחוק שורה'}],
- ['pk_data','נתונים','משותף לשני הגידולים',{v:'לראות ולייצא נתונים'}]],
- base(u,k){return u.role==='manager'&&(!u.packing_only||PACK.includes(k))}}];
+ ['pk_data','נתונים','משותף לשני הגידולים',{v:'לראות ולייצא נתונים'}],
+ ['pk_intake','קבלת תוצרת','משותף לשני הגידולים',{v:'לראות קבלות',a:'לרשום קבלה',e:'לערוך ולסיים קבלה',d:'למחוק קבלה'}],
+ ['pk_sort','מיון ראשוני','משותף לשני הגידולים',{v:'לראות מיון ופחת',a:'לרשום תוצאת מיון',e:'לערוך מיון',d:'למחוק מיון'}],
+ ['pk_crates','ארגזים אצל מגדלים','משותף לשני הגידולים',{v:'לראות מה אצל כל מגדל',a:'לרשום מסירה או החזרה',e:'לערוך רישום',d:'למחוק רישום'}],
+ ['product_tree','טבלת עץ מוצרים','משותף לשני הגידולים',{v:'לראות את הטבלה',a:'להוסיף שורה',e:'לערוך שורה',d:'למחוק שורה'}],
+ ['pk_lists','טבלאות מקררים ופריטים נלווים','משותף לשני הגידולים',{v:'לראות את הטבלה',a:'להוסיף שורה',e:'לערוך שורה',d:'למחוק שורה'}],
+ ['pk_print','גיל משטח, בקרת מדפסות ובקרת דוחות','משותף לשני הגידולים',{v:'לראות את ההגדרות',e:'לשנות את ההגדרות'}],
+ // Only the main admin sees prices, until someone is given them here
+ ['pk_price','מחירים','משותף לשני הגידולים',{v:'לראות מחירים',e:'לרשום ולשנות מחירים'}]],
+ base(u,k){return u.role==='manager'&&k!=='pk_price'&&(!u.packing_only||PACK.includes(k))}}];
 const shut=(u,a)=>a.defaultOpen===false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function access(u,key){const a=APPS.find(x=>x.key===key);if(!u||!a)return false;if(u.role==='admin')return true;if(!a.may(u))return false;const v=u.perms?.[key]?.v;return shut(u,a)?v===true:v!==false}
 // Beyond the role: only for a plain worker, and only what was ticked for him
-const grantable=(u,screen)=>u.role==='worker'&&!u.packing_only&&!['yt_self','transit','invmoves','defaults'].includes(screen);
+const grantable=(u,screen)=>screen==='pk_price'&&u.role==='manager'||u.role==='worker'&&!u.packing_only&&!['yt_self','transit','invmoves','defaults'].includes(screen);
 const grants=(u,a)=>a.screens.flatMap(([k,,,x])=>Object.keys(x).filter(t=>!a.base(u,k,t)&&grantable(u,k)&&u.perms?.[k]?.[t]===true).map(t=>[k,t]));
 // Was the user given anything in this app beyond his role?
 function extra(u,key){const a=APPS.find(x=>x.key===key);return !!u&&access(u,key)&&grants(u,a).length>0}
