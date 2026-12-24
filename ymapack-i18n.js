@@ -6,6 +6,34 @@
 גידול|Crop|พืช
 אבטיח + ענבים|Watermelon + grapes|แตงโม + องุ่น
 תמר|Dates|อินทผลัม
+טבלת קישור|Linking table|ตารางเชื่อมโยง
+כל שורה נרשמת פעם אחת. לוחצים על הגידולים שהיא שייכת אליהם, ואפשר לסמן כמה יחד.|Each row is written once. Press the crops it belongs to; you can choose several.|บันทึกแต่ละแถวครั้งเดียว กดพืชที่เกี่ยวข้อง เลือกได้หลายชนิด
+אילו גידולים פעילים|Active crops|พืชที่ใช้งานอยู่
+גידול לא פעיל נעלם מכל המסכים של בית האריזה, ואי אפשר לדווח עליו. מה שכבר נרשם נשמר, וחוזר כשמפעילים אותו שוב.|An inactive crop disappears from all packing house screens and can’t be reported on. What was recorded is kept and returns when it is turned on again.|พืชที่ปิดจะหายจากทุกหน้าจอโรงบรรจุและรายงานไม่ได้ ข้อมูลเดิมยังอยู่และกลับมาเมื่อเปิดอีกครั้ง
+רק מנהל ראשי יכול להפעיל או לכבות גידול|Only a main admin can turn a crop on or off|เฉพาะผู้ดูแลหลักเปิดหรือปิดพืชได้
+הוספת שורה|Add a row|เพิ่มแถว
+מה מוסיפים|What to add|เพิ่มอะไร
+תוצרת / זן|Produce / variety|ผลผลิต / พันธุ์
+תוצרת / זנים|Produce / varieties|ผลผลิต / พันธุ์
+גדלים|Sizes|ขนาด
+איכויות|Qualities|คุณภาพ
+אריזות|Packaging|บรรจุภัณฑ์
+מגדלים|Growers|ผู้ปลูก
+✓ מקושר|✓ Linked|✓ เชื่อมแล้ว
+לא מקושר|Not linked|ไม่ได้เชื่อม
+חסר שם|Name is missing|ยังไม่ได้ใส่ชื่อ
+צריך לבחור לפחות גידול אחד|Choose at least one crop|เลือกพืชอย่างน้อยหนึ่งชนิด
+השורה הזאת כבר קיימת ומקושרת|This row already exists and is linked|แถวนี้มีอยู่และเชื่อมแล้ว
+הגידול כובה|The crop was turned off|ปิดพืชแล้ว
+הגידול הופעל|The crop was turned on|เปิดพืชแล้ว
+לכבות את הגידול אבטיח?|Turn off watermelon?|ปิดแตงโม?
+לכבות את הגידול ענבים?|Turn off grapes?|ปิดองุ่น?
+לכבות את הגידול תמר?|Turn off dates?|ปิดอินทผลัม?
+משטחים שעוד לא יצאו:|Pallets that have not left yet:|พาเลทที่ยังไม่ออก:
+הם יוסתרו עד שמפעילים את הגידול שוב.|They stay hidden until the crop is turned on again.|จะถูกซ่อนจนกว่าจะเปิดพืชอีกครั้ง
+לכבות בכל זאת|Turn off anyway|ปิดต่อไป
+אין גידול פעיל|No crop is active|ไม่มีพืชที่ใช้งาน
+הגידול הזה לא פעיל, ואי אפשר לדווח עליו|This crop is not active and can’t be reported on|พืชนี้ปิดอยู่ รายงานไม่ได้
 אבטיח + תמר|Watermelon + dates|แตงโม + อินทผลัม
 ענבים + תמר|Grapes + dates|องุ่น + อินทผลัม
 אבטיח + ענבים + תמר|Watermelon + grapes + dates|แตงโม + องุ่น + อินทผลัม
@@ -23,7 +51,7 @@
 לפני המשטח הראשון של הענבים צריך למלא פעם אחת בטבלאות|Before the first grape pallet, fill in these tables once|ก่อนพาเลทองุ่นแรก กรุณากรอกตารางเหล่านี้หนึ่งครั้ง
 חסר משקל|Weight is missing|ยังไม่ได้ใส่น้ำหนัก
 מספר המשטח כבר קיים|This pallet number already exists|หมายเลขพาเลทนี้มีอยู่แล้ว
-תעודה אחת יכולה לכלול אבטיח, ענבים ותמר יחד, עם מספור אחד לכל בית האריזה|One note can hold watermelon, grapes and dates, with one numbering for the whole packing house|ใบส่งของหนึ่งใบมีทั้งแตงโม องุ่น และอินทผลัมได้ ใช้เลขชุดเดียวทั้งโรงบรรจุ
+תעודה אחת יכולה לכלול כמה גידולים יחד, עם מספור אחד לכל בית האריזה|One note can hold several crops, with one numbering for the whole packing house|ใบส่งของหนึ่งใบมีหลายพืชได้ ใช้เลขชุดเดียวทั้งโรงบรรจุ
 התעודה סגורה ואי אפשר לשנות אותה|The note is closed and can’t be changed|ใบส่งของปิดแล้ว แก้ไขไม่ได้
 היום הזה כבר רשום לגידול הזה|This day is already recorded for this crop|วันนี้ถูกบันทึกสำหรับพืชนี้แล้ว
 מאיזו חלקה|From which plot|จากแปลงใด
