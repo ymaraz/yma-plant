@@ -1,12 +1,12 @@
 // YmaDate: irrigation, field data and settings.
 window.ydPack=function(X){'use strict';
-const {$,$$,esc,run,db,can,head,chip,toast,busy,form,main,route,SEASON}=X;
+const {$,$$,esc,run,db,can,head,chip,toast,busy,form,main,route,season}=X;
 const num=v=>Number(v)||0,nf=v=>num(v).toLocaleString('he-IL',{maximumFractionDigits:2}),sum=(a,f)=>a.reduce((n,x)=>n+num(f(x)),0);
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date()),fmt=s=>s?s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4):'';
 const K=v=>`<bdi data-keep>${esc(v??'')}</bdi>`,uniq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y,'he',{numeric:true}));
 const D={irr:[],plan:[]};
 async function all(t,...order){const out=[];for(let i=0;;i+=1000){let q=db.from(t).select('*');for(const o of order)q=q.order(o.replace('-',''),{ascending:o[0]!=='-'});const r=await run(q.order('id').range(i,i+999));out.push(...r);if(r.length<1000)return out}}
-async function load(){[D.irr,D.plan]=await Promise.all([all('yd_irrigations','-created_at'),all('yd_irr_plan','sort')]);D.irr=D.irr.filter(x=>x.season===SEASON);D.plan=D.plan.filter(x=>x.season===SEASON)}
+async function load(){[D.irr,D.plan]=await Promise.all([all('yd_irrigations','-created_at'),all('yd_irr_plan','sort')]);D.irr=D.irr.filter(x=>x.season===season());D.plan=D.plan.filter(x=>x.season===season())}
 const plot=id=>X.plots().find(p=>p.id===id)?.name||'';
 // ---- Pieces of a screen
 const btn=(a,id,t,c='sec sm')=>`<button type="button" class="${c}" data-a="${a}" data-id="${esc(id)}">${t}</button>`;
@@ -37,9 +37,9 @@ V.irr=sub=>{const plan=sub==='plan',tabs=`<div class="row tabs noprint"><a class
  if(plan)return screen('plan',head('השקיות','כמות לכל שלב בעונה',can('yd_irr','a')?btn('stage','','+ שלב חדש',''):'')+tabs+`<section class="card">${D.plan.length?table(['שלב','תדירות','כמות לדונם','דשן',''],D.plan.map(x=>[esc(x.stage),K(x.freq),K(x.amount),K(x.fert),act(E&&btn('stage',x.id,'עריכה'),X_&&btn('stageDel',x.id,'מחיקה'))])):none('אין עדיין רשומות')}</section>`);
  screen('irr',()=>head('השקיות','',can('yd_irr','a')?btn('irr','','+ דיווח השקיה',''):'')+tabs+bar(range()+flt('p','חלקה','select',[['','הכל'],...X.plots().map(p=>[p.id,p.name])]))+'<section class="card" id="out"></section>',()=>{const L=D.irr.filter(r=>inR(r.irr_date)&&(!F.p||r.plot_id===F.p));sheet=['irrigation',['חלקה','תאריך','כמות מים (מ״ק)','הערה'],L.map(r=>[plot(r.plot_id),fmt(r.irr_date),num(r.water_m3),r.note||''])];
   return L.length?table(['חלקה','תאריך','כמות מים (מ״ק)','הערה',''],L.map(r=>[esc(plot(r.plot_id)),fmt(r.irr_date),nf(r.water_m3),K(r.note),act(E&&btn('irr',r.id,'עריכה'),X_&&btn('irrDel',r.id,'מחיקה'))]),['סה״כ','',nf(sum(L,r=>r.water_m3)),'','']):none('אין עדיין דיווחי השקיה')})};
-A.irr=id=>{const v=D.irr.find(x=>x.id===id)||{};form('דיווח השקיה',[['plot_id','חלקה','select',1,X.plots().map(p=>[p.id,p.name])],['irr_date','תאריך (לא חובה)','date'],['water_m3','כמות מים (מ״ק)','dec',1],['note','הערה','text']],v,o=>put('yd_irrigations',id,id?o:{...o,season:SEASON}))};
+A.irr=id=>{const v=D.irr.find(x=>x.id===id)||{};form('דיווח השקיה',[['plot_id','חלקה','select',1,X.plots().map(p=>[p.id,p.name])],['irr_date','תאריך (לא חובה)','date'],['water_m3','כמות מים (מ״ק)','dec',1],['note','הערה','text']],v,o=>put('yd_irrigations',id,id?o:{...o,season:season()}))};
 A.irrDel=(id,b)=>del('yd_irrigations',id,b);
-A.stage=id=>form('שלב בתוכנית ההשקיה',[['stage','שלב','text',1],['freq','תדירות','text'],['amount','כמות לדונם','text'],['fert','דשן','text']],D.plan.find(x=>x.id===id)||{},o=>put('yd_irr_plan',id,id?o:{...o,season:SEASON,sort:Math.max(0,...D.plan.map(x=>x.sort))+1}));
+A.stage=id=>form('שלב בתוכנית ההשקיה',[['stage','שלב','text',1],['freq','תדירות','text'],['amount','כמות לדונם','text'],['fert','דשן','text']],D.plan.find(x=>x.id===id)||{},o=>put('yd_irr_plan',id,id?o:{...o,season:season(),sort:Math.max(0,...D.plan.map(x=>x.sort))+1}));
 A.stageDel=(id,b)=>del('yd_irr_plan',id,b);
 
 // ---- Data: the same look as in YmaWatermelon (yma-data.css)
@@ -50,8 +50,21 @@ function FIELD(){const L=X.plots().filter(p=>!F.p||p.id===F.p).map(p=>{const t=X
   C=['מטע','חלקה','דונם','עבודות שבוצעו','סך הכול עבודות','הפריות','גרם לעץ','דיווחי השקיה','מים (מ״ק)'];sheet=['field',C,L.map(x=>[x.f,x.n,x.a,x.d,x.t,x.h,Math.round(x.g*100)/100,x.i,x.w])];
   return cards([['חלקות',L.length],['דונם',nf(sum(L,x=>x.a))],['עבודות שבוצעו',sum(L,x=>x.d)+'/'+sum(L,x=>x.t)],['הפריות',sum(L,x=>x.h)],['מים (מ״ק)',nf(sum(L,x=>x.w))]])+table(C,L.map(x=>[K(x.f),esc(x.n),nf(x.a),x.d,x.t,x.h,nf(x.g),x.i,nf(x.w)]),['סה״כ','',nf(sum(L,x=>x.a)),sum(L,x=>x.d),sum(L,x=>x.t),sum(L,x=>x.h),'',sum(L,x=>x.i),nf(sum(L,x=>x.w))])}
 
+// ---- Season change, archive and recycle bin (yma-season.js)
+const crewT=d=>'צוות של '+(d.workers||0)+' עובדים'+(d.crew?', '+K(d.crew):''),past=(t,s,...o)=>{let q=db.from(t).select('*').eq('season',s);for(const c of o)q=q.order(c);return run(q.limit(5000))};
+const each=(P,j,t)=>P.flatMap(p=>j.map(o=>[p,o,t.find(x=>x.plot_id===p.id&&x.job_id===o.id)]).filter(x=>x[2]));
+const S=window.ymaSeason({app:'ymadate',name:'YmaDate',file:'YmaDate',ink:'var(--blue)',db,run,toast,back:'#set',el:()=>main,on:s=>location.hash==='#set/'+s,admin:()=>X.me().role==='admin',can:(s,a)=>can('yd_'+s,a),reload:load,after:async()=>location.reload(),
+ plan(){const t=X.tasks(),done=t.filter(x=>x.done).length,later=t.filter(x=>x.later).length,open=t.length-done-later;return {counts:[[X.plots().length,'חלקות'],[done,'עבודות שבוצעו'],[open,'עבודות פתוחות'],[D.irr.length,'דיווחי השקיה']],out:['כל העבודות והתאריכים','ההפריות והגרם לעץ','דיווחי ההשקיה, תוכנית ההשקיה והצוותים'],stay:['המטעים, החלקות והדונמים','רשימת העבודות, ריקה ומוכנה לסימון',...(later?[later+' עבודות שסומנו "שנה הבאה", כעבודות פתוחות']:[])],warn:open?'יש '+open+' עבודות שלא סומנו כבוצעו. הן יעברו לארכיון כפתוחות.':''}},
+ async archive(s){const [P,j,t,i,g,w,fa]=await Promise.all([run(db.from('yd_plots').select('*').order('sort')),run(db.from('yd_jobs').select('*').order('sort')),past('yd_tasks',s),past('yd_irrigations',s,'irr_date'),past('yd_irr_plan',s,'sort'),past('yd_works',s,'created_at'),run(db.from('yd_farms').select('*').order('sort'))]),farm=p=>fa.find(x=>x.id===p.farm_id)?.name||'',pol=x=>!!j.find(o=>o.id===x.job_id)?.pollen;
+  return {group:'מטע',views:[{k:'sum',n:'סיכום',g:1,cols:['חלקה','מטע','דונם','בוצעו','הפריות','גרם לעץ'],rows:P.map(p=>{const l=t.filter(x=>x.plot_id===p.id),h=l.filter(x=>pol(x)&&x.done);return [{k:p.name},{k:farm(p)},num(p.dunam),l.filter(x=>x.done).length+' מתוך '+l.length,h.length,sum(l.filter(pol),x=>x.grams)]})},
+  {k:'jobs',n:'עבודות',g:1,cols:['חלקה','מטע','עבודה','מצב','תאריך','גרם לעץ','מינון','עובדים','הערה'],rows:each(P,j,t).map(([p,o,x])=>[{k:p.name},{k:farm(p)},o.name,x.done?'בוצע':x.later?'שנה הבאה':'ממתין',fmt(x.done?x.done_on||x.due_on:x.due_on),x.grams==null?'':num(x.grams),{k:x.dose},x.workers??'',{k:x.note}])},
+  {k:'irr',n:'דיווחי השקיה',g:0,cols:['חלקה','תאריך','כמות מים (מ״ק)','הערה'],rows:i.map(r=>{const p=P.find(x=>x.id===r.plot_id)||{};return [{k:p.name},fmt(r.irr_date),num(r.water_m3),{k:r.note}]})},
+  {k:'plan',n:'תוכנית השקיה',cols:['שלב','תדירות','כמות לדונם','דשן'],rows:g.map(r=>[{k:r.stage},{k:r.freq},{k:r.amount},{k:r.fert}])},
+  {k:'crews',n:'צוותים',cols:['ראש צוות','עובדים בצוות'],rows:w.map(r=>[{k:r.crew},r.workers||0])}]}},
+ item:(t,d)=>/works$/.test(t)?{kind:'צוות',text:crewT(d)}:/plan$/.test(t)?{kind:'שלב בתוכנית השקיה',text:K(d.stage)}:{kind:'דיווח השקיה',text:K(plot(d.plot_id))+', '+nf(d.water_m3)+' מ״ק'+(d.irr_date?', '+fmt(d.irr_date):'')}});
+
 // ---- Settings
-V.set=()=>{const adm=X.me().role==='admin',tile=(a,t,s)=>`<button type="button" class="tile" data-a="${a}"><b>${t}</b><span>${s}</span></button>`;
- screen('set',head('הגדרות','רק ההגדרות של YmaDate')+`<div class="tiles">${adm?tile('perms','ניהול הרשאות','מה כל עובד רואה ועורך'):''}${tile('allset','מעבר לכל ההגדרות','ההגדרות של כל היישומים')}</div>`)};
-A.perms=()=>window.ymaPerms.open(db);A.allset=()=>{try{sessionStorage.setItem('ymaOpen','all')}catch{}location.href='/'};
+V.set=sub=>{if(S.sub(sub)&&S.can(sub))return S.open(sub);const adm=X.me().role==='admin',tile=(a,t,s,id='')=>`<button type="button" class="tile" data-a="${a}" data-id="${id}"><b>${t}</b><span>${s}</span></button>`;
+ screen('set',head('הגדרות','רק ההגדרות של YmaDate')+`<div class="tiles">${S.tiles(season()).map(([k,t,x])=>tile('go',t,x,k)).join('')}${adm?tile('perms','ניהול הרשאות','מה כל עובד רואה ועורך'):''}${tile('allset','מעבר לכל ההגדרות','ההגדרות של כל היישומים')}</div>`)};
+A.go=id=>{location.hash='#set/'+id};A.perms=()=>window.ymaPerms.open(db);A.allset=()=>{try{sessionStorage.setItem('ymaOpen','all')}catch{}location.href='/'};
 return {V,load,NEED:{irr:['yd_irr','v'],data:['yd_data','v'],set:['yd_home','v']},D}};

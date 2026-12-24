@@ -1,6 +1,7 @@
 // YmaDate: the season's work in the dates orchards, plot by plot.
 (function(){'use strict';
-const URL_='https://gpwrehoxxpachupxjlba.supabase.co',KEY='sb_publishable_iqwwoVIyRKXMpodxjN01ng_-eAJ4I86',APP='ymadate',SEASON=2026;
+const URL_='https://gpwrehoxxpachupxjlba.supabase.co',KEY='sb_publishable_iqwwoVIyRKXMpodxjN01ng_-eAJ4I86',APP='ymadate';
+let SEASON=0; // the season that is open now, kept in the database and changed only in the settings
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Same session storage rule as the main app, so one sign-in serves all apps
@@ -12,7 +13,7 @@ let me=null,farms=[],plots=[],jobs=[],tasks=[],works=[],staff=[],only='',rep={p:
 const can=(s,a='v')=>window.ymaPerms.can(me,APP,s,a);
 let toastT;function toast(m,err){const t=$('#toast');t.textContent=m;t.className='on'+(err?' err':'');clearTimeout(toastT);toastT=setTimeout(()=>t.className='',err?7000:2500)}
 async function run(q){const {data,error}=await q;if(error)throw new Error(/Failed to fetch/.test(error.message)?'אין חיבור לאינטרנט. נסו שוב.':/permission denied|row-level security/.test(error.message)?'אין לך הרשאה לפעולה הזאת':error.code==='23505'?'המספר, השם או התאריך כבר קיים':error.code==='23514'?'אחד הערכים לא תקין':error.message);return data}
-async function load(){await Promise.all([pack.load(),loadField()])}
+async function load(){const s=(await run(db.from('yma_seasons').select('season').eq('app',APP).maybeSingle())).season;if(SEASON&&s!==SEASON)return location.reload();SEASON=s;$('#season').textContent=s;await Promise.all([pack.load(),loadField()])}
 async function loadField(){const T=['yd_home','yd_tasks','yd_data'].some(x=>can(x)),n=Promise.resolve([]),P=T||can('yd_irr');[farms,plots,jobs,tasks,works,staff]=await Promise.all([P?run(db.from('yd_farms').select('*').order('sort')):n,P?run(db.from('yd_plots').select('*').eq('active',true).order('sort')):n,T?run(db.from('yd_jobs').select('*').eq('active',true).order('sort')):n,T?run(db.from('yd_tasks').select('*').eq('season',SEASON)):n,can('yd_crew')?run(db.from('yd_works').select('*').eq('season',SEASON).order('created_at').order('id')):n,can('yd_crew')?run(db.from('workers').select('id,full_name').eq('active',true).order('full_name')):n])}
 const farm=p=>farms.find(f=>f.id===p.farm_id)||{name:'',color:'#8a4b14'},K=s=>`<bdi data-keep>${esc(s)}</bdi>`;
 const fname=f=>K(f.name)+(f.organic?' · <span>אורגני</span>':''),today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date());
@@ -90,12 +91,12 @@ main.addEventListener('change',async e=>{const c=e.target,d=c.dataset,id=d.st||d
  try{if(d.st){if(state(t)!==c.value)await save(t,ST[c.value]);const y=scrollY;route();scrollTo(0,y);$(`[data-st="${id}"]`)?.focus({preventScroll:true})}else if(d.date){if((shown(t)||'')===c.value)return;await setDate(t,c.value||null)}else if(d.gram){const v=gram(c.value.trim());if(v===(t.grams==null?null:+t.grams))return;await save(t,{grams:v})}else{const v=c.value.trim();if(v===(t.dose||''))return;await save(t,{dose:v||null})}toast('נשמר')}
  catch(x){toast(x.message,true);if(d.st)c.value=state(t);else c.value=d.date?shown(t)||'':d.gram?t.grams??'':t.dose||''}});
 
-const pack=window.ydPack({$,$$,esc,run,db,can,head,chip,toast,busy,form,main,dlg,route:()=>route(),SEASON,plots:()=>plots,tasks:()=>tasks,farm,me:()=>me});Object.assign(V,pack.V);
+const pack=window.ydPack({$,$$,esc,run,db,can,head,chip,toast,busy,form,main,dlg,route:()=>route(),season:()=>SEASON,plots:()=>plots,tasks:()=>tasks,farm,me:()=>me});Object.assign(V,pack.V);
 const home=window.ydHome({$,$$,esc,K,can,toast,busy,main,saveAll,setDates,ST,rows,shown,farm,fname,farms:()=>farms,plots:()=>plots,jobs:()=>jobs,tasks:()=>tasks,me:()=>me,route:()=>route()});
 const NEED={home:['yd_home','v'],plots:['yd_tasks','v'],board:['yd_tasks','v'],pol:['yd_tasks','v'],report:['yd_tasks','e'],crews:['yd_crew','v'],...pack.NEED};
 // The field report is shown only in the installed app, never in a browser
 const installed=['standalone','fullscreen','minimal-ui'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true;
-const ok=v=>!!NEED[v]&&(v!=='report'||installed)&&can(...NEED[v]);
+const ok=v=>v==='set'?can('yd_home')||can('yd_arch')||can('yd_trash'):!!NEED[v]&&(v!=='report'||installed)&&can(...NEED[v]);
 function route(){const [v,a]=location.hash.slice(1).split('/'),k=ok(v)?v:(me.role==='worker'?['report','home']:['home','report']).concat(Object.keys(NEED)).find(ok);$$('nav a,#top a').forEach(x=>{const [n,s]=x.hash.slice(1).split('/');x.hidden=!ok(n);n===k&&(!s||s===a)?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});$$('nav .gp').forEach(g=>g.hidden=!$('a:not([hidden])',g));$$('#top .dd').forEach(d=>{d.hidden=!$('a:not([hidden])',d);d.classList.toggle('cur',!!$('[aria-current]',d))});
  if(!k){main.innerHTML='<div class="card empty">אין מסכים פתוחים עבורך ב-YmaDate. פנה למנהל.</div>';return}if(['home','plots','board','pol','report'].includes(k)&&!plots.length){main.innerHTML='<div class="card empty">אין עדיין חלקות</div>';return}V[k](a)}
 // The stock and tables menus open and close the same way

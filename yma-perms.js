@@ -35,7 +35,9 @@ const APPS=[
  ['yt_agr','הסכמי עבודה, חגים ושבת','ניהול נוכחות',{v:'לראות הסכמים',a:'להוסיף הסכם',e:'לערוך הסכם',d:'למחוק הסכם'}],
  ['yt_lists','רשימות','ניהול נוכחות',{v:'לראות סיבות ומשימות',a:'להוסיף לרשימה',e:'לערוך ברשימה'}]],
  base(u,k){return k==='yt_self'?u.role==='worker':u.role==='manager'}},
-{key:'ymagrape',name:'YmaGrape',color:'#8a1f4d',defaultOpen:true,may:u=>!u.packing_only,
+{key:'ymagrape',name:'YmaGrape',color:'#8a1f4d',
+ settings:[['season','חילוף עונה','סגירת העונה ופתיחת עונה חדשה','/ymagrape.html#set/season'],['arc','ארכיון','העונות הקודמות, לצפייה בלבד','/ymagrape.html#set/arc','yg_arch'],['trash','סל מחזור','שחזור של מה שנמחק, עד 30 יום','/ymagrape.html#set/trash','yg_trash']],
+ defaultOpen:true,may:u=>!u.packing_only,
  tile:{href:'/ymagrape.html',bg:'#fdf0f5',line:'#e3a9c1',ink:'#8a1f4d',ring:'#f6d5e2',icon:'<svg width="56" height="56" viewBox="14 12 56 56" aria-hidden="true"><path d="M42 30c0-6 2-10 6-13" stroke="#6b4a2b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M44 25c5-7 13-7 18-4-3 7-11 9-18 4z" fill="#3b8a45"/><g fill="#8a1f4d"><circle cx="29" cy="36" r="7"/><circle cx="42" cy="36" r="7"/><circle cx="55" cy="36" r="7"/><circle cx="35.5" cy="47" r="7"/><circle cx="48.5" cy="47" r="7"/><circle cx="42" cy="58" r="7"/></g></svg>',
   text:{he:'חלקות, עבודות עונה, ריסוסים',en:'Plots, season work, sprays',th:'แปลง งานประจำฤดูกาล การพ่นยา'}},
  screens:[
@@ -43,9 +45,13 @@ const APPS=[
  ['yg_tasks','עבודות העונה','ענבים',{v:'לראות את העבודות בכל חלקה',e:'לסמן שבוצע ולדווח מהשטח'}],
  ['yg_crew','צוותים','ענבים',{v:'לראות את הצוותים',a:'להוסיף צוות',e:'לערוך צוות',d:'למחוק צוות'}],
  ['yg_irr','השקיות','ענבים',{v:'לראות השקיות ותוכנית השקיה',a:'לדווח השקיה',e:'לתקן דיווח ותוכנית',d:'למחוק דיווח'}],
- ['yg_data','דוחות ונתונים','ענבים',{v:'לראות ולייצא נתונים'}],],
+ ['yg_data','דוחות ונתונים','ענבים',{v:'לראות ולייצא נתונים'}],
+ ['yg_arch','ארכיון','ענבים',{v:'לראות עונות קודמות'}],
+ ['yg_trash','סל מחזור','ענבים',{v:'לראות מה נמחק',e:'לשחזר רשומה שנמחקה'}]],
  base(u,k){return u.role==='manager'?!u.packing_only:u.role==='worker'&&k==='yg_tasks'}},
-{key:'ymadate',name:'YmaDate',color:'#8a4b14',defaultOpen:true,may:u=>!u.packing_only,
+{key:'ymadate',name:'YmaDate',color:'#8a4b14',
+ settings:[['season','חילוף עונה','סגירת העונה ופתיחת עונה חדשה','/ymadate.html#set/season'],['arc','ארכיון','העונות הקודמות, לצפייה בלבד','/ymadate.html#set/arc','yd_arch'],['trash','סל מחזור','שחזור של מה שנמחק, עד 30 יום','/ymadate.html#set/trash','yd_trash']],
+ defaultOpen:true,may:u=>!u.packing_only,
  tile:{href:'/ymadate.html',bg:'#f8efe5',line:'#cfa57f',ink:'#6b3a16',ring:'#ecd7c1',icon:'<svg width="54" height="58" viewBox="0 0 48 54" aria-hidden="true"><path d="M24 3v14M24 9c-7 1-11 5-12 11M24 9c7 1 11 5 12 11" fill="none" stroke="#4e7a3a" stroke-width="3" stroke-linecap="round"/><ellipse cx="11" cy="29" rx="7" ry="10" fill="#8a4b14"/><ellipse cx="37" cy="29" rx="7" ry="10" fill="#8a4b14"/><ellipse cx="24" cy="35" rx="8" ry="12" fill="#6b3a16"/></svg>',
   text:{he:'חלקות, הפריות, עבודות עונה',en:'Plots, pollination, season work',th:'แปลง การผสมเกสร งานประจำฤดูกาล'}},
  screens:[
@@ -53,12 +59,14 @@ const APPS=[
  ['yd_tasks','עבודות העונה והפריות','תמרים',{v:'לראות את העבודות בכל חלקה',e:'לסמן שבוצע ולדווח מהשטח'}],
  ['yd_crew','צוותים','תמרים',{v:'לראות את הצוותים',a:'להוסיף צוות',e:'לערוך צוות',d:'למחוק צוות'}],
  ['yd_irr','השקיות','תמרים',{v:'לראות השקיות ותוכנית השקיה',a:'לדווח השקיה',e:'לתקן דיווח ותוכנית',d:'למחוק דיווח'}],
- ['yd_data','דוחות ונתונים','תמרים',{v:'לראות ולייצא נתונים'}],],
+ ['yd_data','דוחות ונתונים','תמרים',{v:'לראות ולייצא נתונים'}],
+ ['yd_arch','ארכיון','תמרים',{v:'לראות עונות קודמות'}],
+ ['yd_trash','סל מחזור','תמרים',{v:'לראות מה נמחק',e:'לשחזר רשומה שנמחקה'}]],
  base(u,k){return u.role==='manager'?!u.packing_only:u.role==='worker'&&k==='yd_tasks'}},
 // The packing work of both crops. grantOnly: a plain worker sees the app only after he was given something in it.
 // The database asks the same question by this app's key (yg_can, perm_ok, perm_grant).
 {key:'ymapack',name:'בית אריזה',color:'#0d5f56',defaultOpen:true,grantOnly:true,may:()=>true,
- settings:[['defaults','ברירת מחדל','ערכות למשטח חדש, שם העסק ומספר תעודה ראשון','/ymapack.html#set/defaults','pk_set'],['age','גיל משטח','אחרי כמה ימים משטח נצבע באדום','/ymapack.html#set/age','pk_print'],['print','בקרת מדפסות','גודל, עותקים והדפסה לבד','/ymapack.html#set/print','pk_print'],['cols','בקרת דוחות','מה מופיע בתעודה המודפסת','/ymapack.html#set/cols','pk_print'],['packers','משתמשי בית אריזה','מי רואה ועובד רק בבית האריזה','/ymapack.html#set/packers']],
+ settings:[['defaults','ברירת מחדל','ערכות למשטח חדש, שם העסק ומספר תעודה ראשון','/ymapack.html#set/defaults','pk_set'],['age','גיל משטח','אחרי כמה ימים משטח נצבע באדום','/ymapack.html#set/age','pk_print'],['print','בקרת מדפסות','גודל, עותקים והדפסה לבד','/ymapack.html#set/print','pk_print'],['cols','בקרת דוחות','מה מופיע בתעודה המודפסת','/ymapack.html#set/cols','pk_print'],['packers','משתמשי בית אריזה','מי רואה ועובד רק בבית האריזה','/ymapack.html#set/packers'],['season','חילוף עונה','סגירת העונה ופתיחת עונה חדשה','/ymapack.html#set/season'],['arc','ארכיון','העונות הקודמות, לצפייה בלבד','/ymapack.html#set/arc','pk_arch'],['trash','סל מחזור','שחזור של מה שנמחק, עד 30 יום','/ymapack.html#set/trash','pk_trash']],
  tile:{href:'/ymapack.html',bg:'#e9f6f3',line:'#8fc7ba',ink:'#0b4a43',ring:'#c8e8e0',icon:'<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#0d5f56" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.500v9L12 21l-9-4.500z"/><path d="M3 7.500 12 12l9-4.500M12 12v9M7.500 5.250l9 4.500"/></svg>',
   text:{he:'משטחים, תעודות, משלוחים, מלאי',en:'Pallets, notes, shipments, stock',th:'พาเลท ใบส่งของ การจัดส่ง สต็อก'}},
  screens:[
@@ -85,7 +93,9 @@ const APPS=[
  ['pk_lists','טבלאות מקררים ופריטים נלווים','משותף לשני הגידולים',{v:'לראות את הטבלה',a:'להוסיף שורה',e:'לערוך שורה',d:'למחוק שורה'}],
  ['pk_print','גיל משטח, בקרת מדפסות ובקרת דוחות','משותף לשני הגידולים',{v:'לראות את ההגדרות',e:'לשנות את ההגדרות'}],
  // Only the main admin sees prices, until someone is given them here
- ['pk_price','מחירים','משותף לשני הגידולים',{v:'לראות מחירים',e:'לרשום ולשנות מחירים'}]],
+ ['pk_price','מחירים','משותף לשני הגידולים',{v:'לראות מחירים',e:'לרשום ולשנות מחירים'}],
+ ['pk_arch','ארכיון','משותף לשני הגידולים',{v:'לראות עונות קודמות'}],
+ ['pk_trash','סל מחזור','משותף לשני הגידולים',{v:'לראות מה נמחק',e:'לשחזר רשומה שנמחקה'}]],
  base(u,k){return u.role==='manager'&&k!=='pk_price'&&(!u.packing_only||PACK.includes(k))}}];
 const shut=(u,a)=>a.defaultOpen===false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
