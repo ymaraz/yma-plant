@@ -94,7 +94,7 @@ export default async function handler(req, res) {
 
     // Claim due notifications that were not pushed yet.
     const claim = await fetch(
-      `${url}/rest/v1/notifications?pushed_at=is.null&notification_date=lte.${today}&select=id,user_id,title,message`,
+      `${url}/rest/v1/notifications?pushed_at=is.null&notification_date=lte.${today}&select=id,user_id,title,message,source_type`,
       {
         method: 'PATCH',
         headers: { ...headers, Prefer: 'return=representation' },
@@ -145,15 +145,18 @@ export default async function handler(req, res) {
         : list.map(n => ({
             title: translate(n.title, lang) || 'YMARAZ',
             body: translate(n.message, lang) || '',
-            url: '/'
+            lang,
+            // workers' messages open the clock, and a reminder is no use hours later
+            url: ['yt_remind', 'yt_messages'].includes(n.source_type) ? '/clock.html' : '/',
+            ttl: n.source_type === 'yt_remind' ? 7200 : 86400
           }));
 
-      for (const payload of payloads) {
+      for (const { ttl = 86400, ...payload } of payloads) {
         try {
           await webpush.sendNotification(
             { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
             JSON.stringify(payload),
-            { TTL: 86400 }
+            { TTL: ttl }
           );
           sent++;
         } catch (error) {
