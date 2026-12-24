@@ -506,7 +506,15 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaTime|YmaTime navigation|�
 זה ההסכם הפעיל היחיד. צרו הסכם אחר לפני המחיקה|This is the only active agreement. Create another one before deleting it|นี่คือข้อตกลงที่ใช้งานเพียงรายการเดียว สร้างรายการใหม่ก่อนลบ
 יש לבחור הסכם אחר לעובדים|Choose another agreement for the workers|กรุณาเลือกข้อตกลงอื่นให้พนักงาน
 ההסכם שנבחר לעובדים לא קיים או לא פעיל|The agreement chosen for the workers does not exist or is not active|ข้อตกลงที่เลือกไม่มีอยู่หรือไม่ใช้งาน
-הסכם העבודה הזה נמחק. בחרו הסכם אחר|This work agreement was deleted. Choose another one|ข้อตกลงการทำงานนี้ถูกลบแล้ว กรุณาเลือกรายการอื่น`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
+הסכם העבודה הזה נמחק. בחרו הסכם אחר|This work agreement was deleted. Choose another one|ข้อตกลงการทำงานนี้ถูกลบแล้ว กรุณาเลือกรายการอื่น
+עיגול שעות בסוף כל יום|Rounding at the end of each day|การปัดเวลาเมื่อสิ้นสุดแต่ละวัน
+ללא עיגול|No rounding|ไม่ปัด
+לחצי השעה הקרובה|To the nearest half hour|เป็นครึ่งชั่วโมงที่ใกล้ที่สุด
+לרבע השעה הקרוב|To the nearest quarter hour|เป็น 15 นาทีที่ใกล้ที่สุด
+עיגול לחצי השעה הקרובה|Rounded to the nearest half hour|ปัดเป็นครึ่งชั่วโมงที่ใกล้ที่สุด
+עיגול לרבע השעה הקרוב|Rounded to the nearest quarter hour|ปัดเป็น 15 นาทีที่ใกล้ที่สุด
+לפני העיגול:|Before rounding:|ก่อนปัด:
+נמחק|Deleted|ลบแล้ว`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
 window.YMA_PAT=[[/(\d+) כרטיסים/g,['$1 cards','$1 ใบ']],[/([\d.]+) עד ([\d.]+)/g,['$1 to $2','$1 ถึง $2']],[/מעל ב-([\d:]+)/g,['Over by $1','เกิน $1']],[/חסר ([\d:]+)/g,['Short $1','ขาด $1']],[/קראו (\d+) מתוך (\d+)/g,['Read by $1 of $2','อ่านแล้ว $1 จาก $2']],[/שליחה ל-(\d+) עובדים/g,['Send to $1 workers','ส่งถึงพนักงาน $1 คน']],[/לשלוח ל-(\d+) עובדים\?/g,['Send to $1 workers?','ส่งถึงพนักงาน $1 คนหรือไม่?']],[/אין נוסח ב(עברית|תאית|אנגלית): (\d+) עובדים יראו שפה אחרת/g,['No text in $1: $2 workers will see another language','ไม่มีข้อความภาษา$1: พนักงาน $2 คนจะเห็นภาษาอื่น']],
 [/נכון ל-(\d\d:\d\d)/g,['as of $1','ณ เวลา $1']],[/נבחרו (\d+)/g,['Selected: $1','เลือกแล้ว $1']],
 [/בנוסף, (\d+) החלקות מגיעות מ-YmaWatermelon ונערכות שם\./g,['The $1 fields come from YmaWatermelon and are edited there.','แปลง $1 แปลงมาจาก YmaWatermelon และแก้ไขที่นั่น']],
