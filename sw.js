@@ -21,11 +21,11 @@ self.addEventListener('push', (event) => {
 
   const options = {
     body: data.body || data.message || 'יש לך התראה חדשה',
-    dir: 'rtl',
-    lang: 'he',
+    dir: 'auto',
+    lang: data.lang || 'he',
     vibrate: [200, 100, 200],
     data: {
-      url: self.location.origin + '/'
+      url: self.location.origin + (data.url === '/clock.html' ? data.url : '/')
     }
   };
 
@@ -38,6 +38,6 @@ self.addEventListener('notificationclick', (event) => {
   event.notification.close();
 
   event.waitUntil(
-    self.clients.openWindow(self.location.origin + '/')
+    self.clients.openWindow(event.notification.data?.url || self.location.origin + '/')
   );
 });
