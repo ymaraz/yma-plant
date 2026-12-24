@@ -1,6 +1,7 @@
 // YmaGrape: the season's work in the vineyard, plot by plot. Dates are never filled in by the app, only by a person.
 (function(){'use strict';
-const URL_='https://gpwrehoxxpachupxjlba.supabase.co',KEY='sb_publishable_iqwwoVIyRKXMpodxjN01ng_-eAJ4I86',APP='ymagrape',SEASON=2026;
+const URL_='https://gpwrehoxxpachupxjlba.supabase.co',KEY='sb_publishable_iqwwoVIyRKXMpodxjN01ng_-eAJ4I86',APP='ymagrape';
+let SEASON=0; // the season that is open now, kept in the database and changed only in the settings
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Same session storage rule as the main app, so one sign-in serves all apps
@@ -12,7 +13,7 @@ let me=null,plots=[],jobs=[],tasks=[],sprays=[],works=[],staff=[],rep={p:0,j:nul
 const can=(s,a='v')=>window.ymaPerms.can(me,APP,s,a);
 let toastT;function toast(m,err){const t=$('#toast');t.textContent=m;t.className='on'+(err?' err':'');clearTimeout(toastT);toastT=setTimeout(()=>t.className='',err?7000:2500)}
 async function run(q){const {data,error}=await q;if(error)throw new Error(/Failed to fetch/.test(error.message)?'אין חיבור לאינטרנט. נסו שוב.':/permission denied|row-level security/.test(error.message)?'אין לך הרשאה לפעולה הזאת':error.code==='23505'?'המספר, השם או התאריך כבר קיים':error.code==='23514'?'אחד הערכים לא תקין':error.message);return data}
-async function load(){await Promise.all([pack.load(),loadField()])}
+async function load(){const s=(await run(db.from('yma_seasons').select('season').eq('app',APP).maybeSingle())).season;if(SEASON&&s!==SEASON)return location.reload();SEASON=s;$('#season').textContent=s;await Promise.all([pack.load(),loadField()])}
 async function loadField(){const T=can('yg_home')||can('yg_tasks'),n=Promise.resolve([]),P=T||['yg_irr','yg_work','yg_data'].some(x=>can(x));[plots,jobs,tasks,sprays,works,staff]=await Promise.all([P?run(db.from('yg_plots').select('*').eq('active',true).order('sort')):n,T?run(db.from('yg_jobs').select('*').eq('active',true).order('sort')):n,T?run(db.from('yg_tasks').select('*').eq('season',SEASON)):n,can('yg_tasks')?run(db.from('yg_sprays').select('*').eq('season',SEASON).order('created_at').order('id')):n,can('yg_crew')?run(db.from('yg_works').select('*').eq('season',SEASON).order('created_at').order('id')):n,can('yg_crew')?run(db.from('workers').select('id,full_name').eq('active',true).order('full_name')):n])}
 const task=(p,j)=>tasks.find(t=>t.plot_id===p.id&&t.job_id===j.id);
 const rows=p=>jobs.map(j=>({j,t:task(p,j)})).filter(x=>x.t).map(x=>({...x,name:x.t.title||x.j.name}));
@@ -72,12 +73,12 @@ main.addEventListener('change',async e=>{const c=e.target,d=c.dataset,id=d.st||d
  try{if(d.st){if(t.done!==(c.value==='1'))await toggle(id);const y=scrollY;route();scrollTo(0,y);$(`[data-st="${id}"]`)?.focus({preventScroll:true})}else if(d.date){if((shown(t)||'')===c.value)return;await setDate(t,c.value||null)}else{const v=c.value.trim();if(v===(t.dose||''))return;await save(t,{dose:v||null})}toast('נשמר')}
  catch(x){toast(x.message,true);if(d.st)c.value=t.done?'1':'0';else c.value=d.date?shown(t)||'':t.dose||''}});
 
-const pack=window.ygPack({$,$$,esc,run,db,can,head,chip,toast,busy,form,main,dlg,route:()=>route(),SEASON,plots:()=>plots,tasks:()=>tasks,me:()=>me});Object.assign(V,pack.V);
+const pack=window.ygPack({$,$$,esc,run,db,can,head,chip,toast,busy,form,main,dlg,route:()=>route(),season:()=>SEASON,plots:()=>plots,tasks:()=>tasks,me:()=>me});Object.assign(V,pack.V);
 const home=window.ygHome({$,$$,esc,can,toast,busy,main,save,rows,shown,setDate,D:pack.D,route:()=>route(),plots:()=>plots,tasks:()=>tasks,works:()=>works,me:()=>me});
 const NEED={home:['yg_home','v'],plots:['yg_tasks','v'],board:['yg_tasks','v'],report:['yg_tasks','e'],crews:['yg_crew','v'],...pack.NEED};
 // The field report is shown only in the installed app, never in a browser
 const installed=['standalone','fullscreen','minimal-ui'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true;
-const ok=v=>!!NEED[v]&&(v!=='report'||installed)&&can(...NEED[v]);
+const ok=v=>v==='set'?can('yg_home')||can('yg_arch')||can('yg_trash'):!!NEED[v]&&(v!=='report'||installed)&&can(...NEED[v]);
 function route(){const [v,a]=location.hash.slice(1).split('/'),k=ok(v)?v:(me.role==='worker'?['report','home']:['home','report']).concat(Object.keys(NEED)).find(ok);$$('nav a,#top a').forEach(x=>{const [n,s]=x.hash.slice(1).split('/');x.hidden=!ok(n);n===k&&(!s||s===a)?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});$$('nav .gp').forEach(g=>g.hidden=!$('a:not([hidden])',g));$$('#top .dd').forEach(d=>{d.hidden=!$('a:not([hidden])',d);d.classList.toggle('cur',!!$('[aria-current]',d))});
  if(!k){main.innerHTML='<div class="card empty">אין מסכים פתוחים עבורך ב-YmaGrape. פנה למנהל.</div>';return}if(['home','plots','board','report'].includes(k)&&!plots.length){main.innerHTML='<div class="card empty">אין עדיין חלקות</div>';return}V[k](a)}
 // The stock and tables menus open and close the same way
