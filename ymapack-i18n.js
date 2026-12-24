@@ -5,6 +5,13 @@
 הכול|All|ทั้งหมด
 גידול|Crop|พืช
 אבטיח + ענבים|Watermelon + grapes|แตงโม + องุ่น
+תמר|Dates|อินทผลัม
+אבטיח + תמר|Watermelon + dates|แตงโม + อินทผลัม
+ענבים + תמר|Grapes + dates|องุ่น + อินทผลัม
+אבטיח + ענבים + תמר|Watermelon + grapes + dates|แตงโม + องุ่น + อินทผลัม
+ענבים ותמר|Grapes and dates|องุ่นและอินทผลัม
+משותף לכל הגידולים|Shared by all crops|ใช้ร่วมกันทุกพืช
+לפני המשטח הראשון של התמר צריך למלא פעם אחת בטבלאות|Before the first date pallet, fill in these tables once|ก่อนพาเลทอินทผลัมแรก กรุณากรอกตารางเหล่านี้หนึ่งครั้ง
 מה אורזים?|What are you packing?|บรรจุอะไร?
 לאיזה גידול?|For which crop?|สำหรับพืชชนิดใด?
 משטחים זמינים למשלוח|Pallets ready to ship|พาเลทพร้อมส่ง
@@ -16,13 +23,13 @@
 לפני המשטח הראשון של הענבים צריך למלא פעם אחת בטבלאות|Before the first grape pallet, fill in these tables once|ก่อนพาเลทองุ่นแรก กรุณากรอกตารางเหล่านี้หนึ่งครั้ง
 חסר משקל|Weight is missing|ยังไม่ได้ใส่น้ำหนัก
 מספר המשטח כבר קיים|This pallet number already exists|หมายเลขพาเลทนี้มีอยู่แล้ว
-תעודה אחת יכולה לכלול אבטיח וענבים יחד, עם מספור אחד לכל בית האריזה|One note can hold both watermelon and grapes, with one numbering for the whole packing house|ใบส่งของหนึ่งใบมีทั้งแตงโมและองุ่นได้ ใช้เลขชุดเดียวทั้งโรงบรรจุ
+תעודה אחת יכולה לכלול אבטיח, ענבים ותמר יחד, עם מספור אחד לכל בית האריזה|One note can hold watermelon, grapes and dates, with one numbering for the whole packing house|ใบส่งของหนึ่งใบมีทั้งแตงโม องุ่น และอินทผลัมได้ ใช้เลขชุดเดียวทั้งโรงบรรจุ
 התעודה סגורה ואי אפשר לשנות אותה|The note is closed and can’t be changed|ใบส่งของปิดแล้ว แก้ไขไม่ได้
 היום הזה כבר רשום לגידול הזה|This day is already recorded for this crop|วันนี้ถูกบันทึกสำหรับพืชนี้แล้ว
 מאיזו חלקה|From which plot|จากแปลงใด
 כל האריזות במקום אחד. משטח חדש מוריד מהמלאי לבד.|All packaging in one place. A new pallet reduces the stock by itself.|บรรจุภัณฑ์ทั้งหมดในที่เดียว พาเลทใหม่จะตัดสต็อกเอง
 רשימה אחת לכל היישומים. שינוי או מחיקה כאן משנים גם ב-YmaWatermelon וב-YmaGrape.|One list for all apps. A change or deletion here also applies in YmaWatermelon and YmaGrape.|รายการเดียวสำหรับทุกแอป การแก้ไขหรือลบที่นี่มีผลใน YmaWatermelon และ YmaGrape ด้วย
-כל שורה שייכת לגידול אחד, ומופיעה גם ביישום שלו.|Each row belongs to one crop and also appears in its app.|แต่ละแถวเป็นของพืชหนึ่งชนิด และแสดงในแอปของพืชนั้นด้วย
+כל שורה שייכת לגידול אחד, ומופיעה בבחירות רק בגידול הזה.|Each row belongs to one crop and is offered only for that crop.|แต่ละแถวเป็นของพืชหนึ่งชนิด และให้เลือกเฉพาะพืชนั้น
 למחוק מכל היישומים? לחצו שוב|Delete from all apps? Press again|ลบจากทุกแอปหรือไม่? กดอีกครั้ง
 מספר התעודה הבא|Next note number|เลขใบส่งของถัดไป
 מי שנכנס רואה את האבטיח ואת הענבים. משתמש חדש פותחים בהגדרות של YmaWatermelon.|Whoever enters sees both the watermelon and the grapes. New users are opened in the YmaWatermelon settings.|ผู้ที่เข้าได้จะเห็นทั้งแตงโมและองุ่น เปิดผู้ใช้ใหม่ในการตั้งค่าของ YmaWatermelon
@@ -45,7 +52,7 @@
 ללא חלקה|No plot|ไม่มีแปลง
 מי רואה ועובד רק בבית האריזה|Who sees and works only in the packing house|ใครเห็นและทำงานเฉพาะในโรงบรรจุ
 בית אריזה בלבד|Packing house only|เฉพาะโรงบรรจุ
-משתמש שמסומן "בית אריזה בלבד" רואה רק את היישום הזה, עם האבטיח והענבים. הסימון הופך אותו למנהל משק לבית האריזה בלבד.|A user marked “Packing house only” sees just this app, with the watermelon and the grapes. Marking makes him a farm manager for the packing house only.|ผู้ใช้ที่เลือก "เฉพาะโรงบรรจุ" จะเห็นเฉพาะแอปนี้ ทั้งแตงโมและองุ่น และเป็นผู้จัดการเฉพาะโรงบรรจุ
+משתמש שמסומן "בית אריזה בלבד" רואה רק את היישום הזה, עם כל הגידולים. הסימון הופך אותו למנהל משק לבית האריזה בלבד.|A user marked “Packing house only” sees just this app, with all crops. Marking makes him a farm manager for the packing house only.|ผู้ใช้ที่เลือก "เฉพาะโรงบรรจุ" จะเห็นเฉพาะแอปนี้ พร้อมพืชทุกชนิด และเป็นผู้จัดการเฉพาะโรงบรรจุ
 לסמן כמשתמש בית אריזה בלבד? הוא יראה רק את בית האריזה.|Mark as packing house only? He will see only the packing house.|ตั้งเป็นผู้ใช้เฉพาะโรงบรรจุ? จะเห็นเฉพาะโรงบรรจุ
 לבטל את הסימון? המשתמש יישאר מנהל משק.|Remove the mark? The user stays a farm manager.|ยกเลิกหรือไม่? ผู้ใช้จะยังเป็นผู้จัดการฟาร์ม
 לבטל את הסימון? המשתמש יחזור להרשאת עובד.|Remove the mark? The user goes back to worker.|ยกเลิกหรือไม่? ผู้ใช้จะกลับเป็นคนงาน

@@ -11,7 +11,7 @@ A.labels=(id,b)=>{const L=shown;if(L.length>1&&!sure(b,`להדפיס ${L.length}
 A.pal=id=>{const old=D.pallets.find(p=>p.id===id),L=old?[old.c]:crops('pal','a');palForm(old,old?.c||first(L),L,old||{entry_date:today(),pallet_no:nextPal()})};
 function palForm(old,c,L,v){const gr=names('growers',c),miss=[['growers','מגדלים',gr],['variety','זנים',names('variety',c)],['size','גדלים',names('size',c)]].filter(x=>!x[2].length&&!old),P=D.presets.filter(p=>p.c===c),TR=D.lists.tree.filter(x=>x.c===c&&x.active&&x.variety&&x.size),m=c==='m',keep=x=>({entry_date:x.entry_date,pallet_no:x.pallet_no,external_no:x.external_no,gross_kg:x.gross_kg,price:x.price});
  const M={c,crops:old?null:L,swap:(k,o)=>palForm(old,k,L,keep(o)),keep:['fridge_id']};
- if(miss.length){M.after=`<p class="note full">לפני המשטח הראשון של הענבים צריך למלא פעם אחת בטבלאות: ${miss.map(x=>`<a href="#t/${x[0]}">${x[1]}</a>`).join(', ')}.</p>`;form('הקמת משטח חדש',[],{},()=>{},M);$('button:not([type])',dlg).hidden=true;$$('a',dlg).forEach(a=>a.onclick=()=>dlg.close());return}
+ if(miss.length){M.after=`<p class="note full">לפני המשטח הראשון של ${c==='d'?'התמר':'הענבים'} צריך למלא פעם אחת בטבלאות: ${miss.map(x=>`<a href="#t/${x[0]}">${x[1]}</a>`).join(', ')}.</p>`;form('הקמת משטח חדש',[],{},()=>{},M);$('button:not([type])',dlg).hidden=true;$$('a',dlg).forEach(a=>a.onclick=()=>dlg.close());return}
  const pick=(id,l,first_,O)=>O.length?`<label>${l}<select id="${id}"><option value="">${first_}</option>${O.map(p=>`<option value="${p.id}" data-keep>${esc(p.name)}</option>`).join('')}</select></label>`:'';
  M.html=(old?`<div class="full">${cr(c)}</div>`:'')+(old?'':pick('prod','מוצר מעץ המוצרים (רשות)','בלי',TR)+pick('pre','ברירת מחדל','בחירת ערכה',P));
  // The lines of the pallet: where the fruit came from, variety, size and boxes
@@ -37,7 +37,7 @@ function palForm(old,c,L,v){const gr=names('growers',c),miss=[['growers','מגד
   if(!(o.gross_kg>0))throw new Error('חסר משקל');if((!old||o.pallet_no!==old.pallet_no)&&D.pallets.some(p=>p.id!==old?.id&&p.pallet_no.trim().toLowerCase()===o.pallet_no.toLowerCase()))throw new Error('מספר המשטח כבר קיים');
   const k=calcNow();if(!(k.net>0))throw new Error('משקל הברוטו נמוך מהטרה');if(S.some(l=>!(l.boxes>0)))throw new Error('חסרה כמות ארגזים באחת השורות');
   const {price,...x}=o,lines=S.map(l=>{const [plot,intake]=l.src.split('|');return {...(plot?{plot}:{}),...(intake?{intake}:{}),variety:l.variety,size:l.size,boxes:l.boxes}});
-  const r=await put(m?'packing_pallets':'yg_pallets',old?.id,{...x,weight_kg:k.net,tare_kg:k.known?k.tare:null,lines,variety:lines[0].variety,size:lines[0].size,box_count:k.b}),n=old&&noteOf(old);if($('#lbl')?.checked)M.id=r.id;
+  const r=await put(m?'packing_pallets':'yg_pallets',old?.id,{...x,weight_kg:k.net,tare_kg:k.known?k.tare:null,lines,variety:lines[0].variety,size:lines[0].size,box_count:k.b,...(m||old?{}:{crop:c})}),n=old&&noteOf(old);if($('#lbl')?.checked)M.id=r.id;
   if('price' in o&&price!==(old?.price??null))await run(price==null?db.from('pk_prices').delete().eq('id',r.id):db.from('pk_prices').upsert({id:r.id,price}));
   // The watermelon note keeps its own copy of the pallet's details, so it is written again
   if(m&&n&&can('note','e','m'))await run(db.rpc('pack_save_note',{p:{old_no:n.no,note_no:n.no,note_date:n.date,customer_name:n.customer_name,marketer:n.marketer,transit:n.transit,escort_doc:n.escort_doc,melon_ids:D.pallets.filter(p=>p.note===n.no&&p.c==='m').map(p=>p.id)}}));return r},M)}
