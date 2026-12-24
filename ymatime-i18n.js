@@ -514,7 +514,10 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaTime|YmaTime navigation|�
 עיגול לחצי השעה הקרובה|Rounded to the nearest half hour|ปัดเป็นครึ่งชั่วโมงที่ใกล้ที่สุด
 עיגול לרבע השעה הקרוב|Rounded to the nearest quarter hour|ปัดเป็น 15 นาทีที่ใกล้ที่สุด
 לפני העיגול:|Before rounding:|ก่อนปัด:
-נמחק|Deleted|ลบแล้ว`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
+נמחק|Deleted|ลบแล้ว
+תזכורות לעובד שלא סימן כניסה או יציאה|Reminders to a worker who did not clock in or out|เตือนพนักงานที่ไม่ได้ลงเวลาเข้าหรือออก
+לא לשלוח|Do not send|ไม่ส่ง
+לשלוח ב-08:00, 12:30, 19:00 ו-20:30|Send at 08:00, 12:30, 19:00 and 20:30|ส่งเวลา 08:00, 12:30, 19:00 และ 20:30`.split('\n').forEach(l=>{const [k,e,t]=l.split('|');D[k]=[e,t]});return D})();
 window.YMA_PAT=[[/(\d+) כרטיסים/g,['$1 cards','$1 ใบ']],[/([\d.]+) עד ([\d.]+)/g,['$1 to $2','$1 ถึง $2']],[/מעל ב-([\d:]+)/g,['Over by $1','เกิน $1']],[/חסר ([\d:]+)/g,['Short $1','ขาด $1']],[/קראו (\d+) מתוך (\d+)/g,['Read by $1 of $2','อ่านแล้ว $1 จาก $2']],[/שליחה ל-(\d+) עובדים/g,['Send to $1 workers','ส่งถึงพนักงาน $1 คน']],[/לשלוח ל-(\d+) עובדים\?/g,['Send to $1 workers?','ส่งถึงพนักงาน $1 คนหรือไม่?']],[/אין נוסח ב(עברית|תאית|אנגלית): (\d+) עובדים יראו שפה אחרת/g,['No text in $1: $2 workers will see another language','ไม่มีข้อความภาษา$1: พนักงาน $2 คนจะเห็นภาษาอื่น']],
 [/נכון ל-(\d\d:\d\d)/g,['as of $1','ณ เวลา $1']],[/נבחרו (\d+)/g,['Selected: $1','เลือกแล้ว $1']],
 [/בנוסף, (\d+) החלקות מגיעות מ-YmaWatermelon ונערכות שם\./g,['The $1 fields come from YmaWatermelon and are edited there.','แปลง $1 แปลงมาจาก YmaWatermelon และแก้ไขที่นั่น']],
