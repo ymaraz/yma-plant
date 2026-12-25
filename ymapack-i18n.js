@@ -1,5 +1,23 @@
 // Packing house texts for the site's translator (i18n.js), added to those of YmaGrape: Hebrew|English|Thai
-(function(){const D=window.YMA_DICT||(window.YMA_DICT={});`חיפוש משטח לפי מספר|Find a pallet by number|ค้นหาพาเลทตามหมายเลข
+(function(){const D=window.YMA_DICT||(window.YMA_DICT={});`המשטח החדש ביותר מופיע ראשון.|The newest pallet is first.|พาเลทใหม่ล่าสุดอยู่ก่อน
+מספר משטח או מגדל|Pallet number or grower|หมายเลขพาเลทหรือผู้ปลูก
+מוצג למטה|Shown below|แสดงด้านล่าง
+הדפסת מדבקה|Print label|พิมพ์ฉลาก
+אין משטחים שמתאימים לסינון|No pallets match the filter|ไม่มีพาเลทตามตัวกรอง
+מקלידים קוד בכל שדה, ו-Enter עובר לשדה הבא. הכמות והמשקל מתמלאים לבד.|Type a code in each field; Enter moves to the next one. The amount and the weight fill in by themselves.|พิมพ์รหัสในแต่ละช่อง กด Enter ไปช่องถัดไป จำนวนและน้ำหนักจะเติมเอง
+משקל (ק״ג)|Weight (kg)|น้ำหนัก (กก.)
+משקל האריזות|Packaging weight|น้ำหนักบรรจุภัณฑ์
+סה״כ אריזות|Total packages|รวมบรรจุภัณฑ์
+ממוצע לאריזה|Average per package|เฉลี่ยต่อบรรจุภัณฑ์
+כלולה בגודל|Included in the size|รวมอยู่ในขนาด
+אין קוד כזה|No such code|ไม่มีรหัสนี้
+אין לתחתית הזאת משקל פרי בטבלת אריזות, ולכן את המשקל מקלידים.|This base has no fruit weight in the packaging table, so type the weight.|ฐานนี้ไม่มีน้ำหนักผลไม้ในตารางบรรจุภัณฑ์ ให้พิมพ์น้ำหนักเอง
+משקל פרי בתחתית (ק״ג)|Fruit weight in the base (kg)|น้ำหนักผลไม้ในฐาน (กก.)
+מחושב לבד מתעודות המשטח, ביחידות|Worked out from the pallet notes, in units|คำนวณจากใบพาเลท เป็นหน่วย
+הברוטו נמוך ממשקל האריזות|The gross is lower than the packaging weight|น้ำหนักรวมน้อยกว่าน้ำหนักบรรจุภัณฑ์
+חסרה כמות|The amount is missing|ขาดจำนวน
+שורות|Lines|แถว
+חיפוש משטח לפי מספר|Find a pallet by number|ค้นหาพาเลทตามหมายเลข
 אישור הבחירה|Confirm the choice|ยืนยันการเลือก
 שינוי הבחירה|Change the choice|เปลี่ยนการเลือก
 נבחר|Chosen|เลือกแล้ว
@@ -459,4 +477,4 @@
 עוד לא מוין|Not sorted yet|ยังไม่ได้คัด
 כמות משטחים|Number of pallets|จำนวนพาเลท
 מאיזו חלקה או קבלה|From which plot or receipt|จากแปลงหรือใบรับไหน`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});
-window.YMA_PAT=(window.YMA_PAT||[]).concat([[/^נבחרו (\d+) מתוך (\d+)$/g,['$1 of $2 chosen','เลือก $1 จาก $2']],[/^אושרו (\d+)$/g,['$1 confirmed','ยืนยัน $1']],[/^משטח (\S+) סומן$/g,['Pallet $1 marked','เลือกพาเลท $1 แล้ว']],[/תעודת מיון (\d+) נשמרה/g,['Sorting note $1 was saved','บันทึกใบคัด $1 แล้ว']],[/תעודת מיון (\d+)/g,['Sorting note $1','ใบคัด $1']],[/תעודת כניסה (\d+) נשמרה/g,['Entry note $1 was saved','บันทึกใบรับเข้า $1 แล้ว']],[/תעודת כניסה (\d+)/g,['Entry note $1','ใบรับเข้า $1']],[/^תעודה (\d+)$/g,['Note $1','ใบ $1']],[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();
+window.YMA_PAT=(window.YMA_PAT||[]).concat([[/^משטח (.+) נשמר$/g,['Pallet $1 was saved','บันทึกพาเลท $1 แล้ว']],[/^שורה (\d+)$/g,['Line $1','แถว $1']],[/^נבחרו (\d+) מתוך (\d+)$/g,['$1 of $2 chosen','เลือก $1 จาก $2']],[/^אושרו (\d+)$/g,['$1 confirmed','ยืนยัน $1']],[/^משטח (\S+) סומן$/g,['Pallet $1 marked','เลือกพาเลท $1 แล้ว']],[/תעודת מיון (\d+) נשמרה/g,['Sorting note $1 was saved','บันทึกใบคัด $1 แล้ว']],[/תעודת מיון (\d+)/g,['Sorting note $1','ใบคัด $1']],[/תעודת כניסה (\d+) נשמרה/g,['Entry note $1 was saved','บันทึกใบรับเข้า $1 แล้ว']],[/תעודת כניסה (\d+)/g,['Entry note $1','ใบรับเข้า $1']],[/^תעודה (\d+)$/g,['Note $1','ใบ $1']],[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();

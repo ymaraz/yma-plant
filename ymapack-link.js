@@ -18,7 +18,7 @@ async function link(k,n,c,to){const R=rowsOf(k,n,c),tbl=k==='growers'?(c==='m'?'
  // A new row takes the details of the same name in another crop
  const s=D.lists[k].find(x=>norm(x.name)===norm(n))||{},o={active:to};
  if(k==='growers'){for(const f of ['code','phone','email','contact_name','address','notes'])o[f]=s[f]??null;o.organic=!!s.organic;o.name=n;if(c!=='m')o.crop=c}
- else{o.code=Math.max(0,...D.lists[k].filter(x=>x.c===c).map(x=>num(x.code)))+1;if(k==='pack'){o.tare_kg=s.tare_kg??null;o.per_pallet=s.per_pallet??null;o.items=s.items||[];o.product_kind=s.product_kind??null}
+ else{o.code=Math.max(0,...D.lists[k].filter(x=>x.c===c).map(x=>num(x.code)))+1;if(k==='pack'){o.tare_kg=s.tare_kg??null;if(c!=='m')o.fill_kg=s.fill_kg??null;o.per_pallet=s.per_pallet??null;o.items=s.items||[];o.product_kind=s.product_kind??null}
   if(c==='m'){o[MT[k][1]]=n;o.description_long=s.info??null;if(k==='variety')o.produce=NAME.m}else{o.name=n;o.info=s.info??null;o.kind=k;o.crop=c}}
  keepRow(k,c,await put(tbl,null,o))}
 const cell=(k,n,c)=>{const a=on(c),l=linked(k,n,c);return `<button type="button" class="lk ${c}" data-lk="${esc(JSON.stringify([k,n,c]))}" aria-pressed="${a&&l}" aria-label="${esc(n+', '+NAME[c])}"${a&&may(k,n,c)?'':' disabled'}>${a?l?'✓ מקושר':'לא מקושר':'לא פעיל'}</button>`};

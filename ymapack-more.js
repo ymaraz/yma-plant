@@ -9,7 +9,7 @@ const plotsOf=c=>D.plots.filter(p=>p.c===c).map(p=>[p.id,p.name]);
 // ---- Home: fruit that waits, and what was packed on the chosen day
 A.hday=n=>{const d=new Date(today()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-Number(n));X.F().d=d.toISOString().slice(0,10);route()};
 V.home=()=>screen('home',()=>head('מסך הבית','',(any('pal','a')?btn('pal','','+ תעודת משטח',''):'')+(any('note','a')?btn('note','','+ תעודת משלוח חדשה',''):''))+(X.iq('v')||X.sq('v')?(()=>{const I=D.intake.filter(x=>inC(x)&&can('pal','v',x.c));return I.length||any('pal')?kpi([[nf(sum(I,x=>rest(x)-X.ready(x)))+' ק״ג','פרי שלא מוין'],[nf(sum(I,X.ready))+' ק״ג','פרי שמוין ועוד לא נארז']]):''})():'')+`<section class="card"><div class="sp hd1"><h2>סיכום יומי: מה וכמה נארז</h2><div class="row noprint hdy">${btn('hday','0','היום')}${btn('hday','1','אתמול')}<label>יום<input type="date" data-f="d" value="${X.F().d||today()}"></label></div></div><div id="out"></div></section>`,()=>{
- const d=X.F().d||today(),P=pals().filter(p=>p.entry_date===d),L=P.flatMap(p=>LN(p).map(l=>({c:p.c,no:p.id,s:l.s,q:p.quality||'ללא',p:p.packaging||'ללא',b:l.b,w:l.w}))),b=nf(sum(L,x=>x.b)),w=nf(sum(L,x=>x.w));
+ const d=X.F().d||today(),P=pals().filter(p=>p.entry_date===d),L=P.flatMap(p=>LN(p).map(l=>({c:p.c,no:p.id,s:l.s,q:l.q||'ללא',p:l.p||'ללא',b:l.b,w:l.w}))),b=nf(sum(L,x=>x.b)),w=nf(sum(L,x=>x.w));
  if(!L.length)return `<p class="mut">${fmt(d)}</p>`+none('לא נארז כלום ביום הזה');
  const T3=(h,n,k)=>`<div><h3>${h}</h3>${table(['גידול',n,'ארגזים','ק״ג'],group(L,x=>x.c+'|'+x[k]).sort((a,b)=>byC(a[0].c,b[0].c)||a[0][k].localeCompare(b[0][k],'he',{numeric:true})).map(a=>[cr(a[0].c),`<b>${K(a[0][k])}</b>`,nf(sum(a,x=>x.b)),nf(sum(a,x=>x.w))]),['סה״כ','',b,w])}</div>`;
  return kpi([[P.length,'משטחים'],[b,'ארגזים'],[w,'ק״ג']])+`<div class="h3c">${T3('לפי גודל','גודל','s')}${T3('לפי איכות','איכות','q')}${T3('לפי אריזה','אריזה','p')}</div><h3>הפירוט המלא</h3>`+table(['גידול','גודל','איכות','אריזה','משטחים','ארגזים','ק״ג'],group(L,x=>[x.c,x.s,x.q,x.p].join('|')).map(a=>[cr(a[0].c),K(a[0].s),K(a[0].q),K(a[0].p),new Set(a.map(x=>x.no)).size,nf(sum(a,x=>x.b)),nf(sum(a,x=>x.w))]))});
@@ -40,7 +40,7 @@ A.treeDel=(id,b)=>del('product_tree',id,b);
 
 // ---- Data: the user chooses the subject, the filters, what to sum by and which numbers to show
 const DN={date:'תאריך',crop:'גידול',grower:'מגדל',plot:'חלקה',v:'זן',s:'גודל',q:'איכות',p:'אריזה',cu:'לקוח',st:'מצב',note:'תעודה',driver:'נהג',reason:'סיבת פחת'},PD=['date','crop','grower','plot','v','s','q','p'];
-const palR=(p,x)=>LN(p).map(l=>({id:p.id,date:p.entry_date,crop:NAME[p.c],grower:p.grower,plot:plotN(l.plot)||dash,v:l.v,s:l.s,q:p.quality||'ללא',p:p.packaging||'ללא',b:l.b,w:l.w,...x}));
+const palR=(p,x)=>LN(p).map(l=>({id:p.id,date:p.entry_date,crop:NAME[p.c],grower:l.g,plot:plotN(l.plot)||dash,v:l.v,s:l.s,q:l.q||'ללא',p:l.p||'ללא',b:l.b,w:l.w,...x}));
 const SRC={
  pal:{n:'משטחים',cnt:'משטחים',dims:[...PD,'cu','st'],ms:['n','b','w','avg','pct'],g:['v','s','p'],rows:()=>pals().flatMap(p=>palR(p,{cu:noteOf(p)?.customer_name||'עוד במלאי',st:p.note!=null?'נשלח':'במלאי'}))},
  note:{n:'תעודות משלוח',cnt:'משטחים',dims:['cu','note',...PD,'driver'],ms:['n','b','w','avg','pct'],g:['cu','p'],rows:()=>pals().filter(noteOf).flatMap(p=>{const n=noteOf(p);return palR(p,{date:n.date,note:String(n.no),cu:n.customer_name,driver:n.driver||dash})})},
@@ -74,8 +74,8 @@ X.sets={print:()=>{const dis=any('prn','e')?'':' disabled';screen('print',()=>ba
  age:()=>{const dis=any('prn','e')?'':' disabled';screen('age',()=>back+head('גיל משטח','אחרי כמה ימים במלאי משטח נצבע באדום. יום לפני כן הוא נצבע בצהוב.')+`<section class="card"><div class="row">${CR.filter(on).map(c=>`<label>${cr(c)}<input type="number" min="1" max="365" data-s="${c}" value="${D.conf.age[c]}"${dis}></label>`).join('')}</div></section>`);keep(e=>({...D.conf.age,[e.dataset.s]:Math.min(365,Math.max(1,Math.round(num(e.value))))}),'age')}};
 
 // ---- What happened to a pallet
-const HF={entry_date:'תאריך',pallet_no:'מספר משטח',external_no:'מספר חיצוני',grower:'מגדל',variety:'זן',size:'גודל',quality:'איכות',packaging:'אריזה',pallet_type:'סוג משטח',box_count:'ארגזים',weight_kg:'נטו (ק״ג)',gross_kg:'ברוטו (ק״ג)',tare_kg:'טרה (ק״ג)',fridge_id:'מקרר',lines:'חלקות'};
-A.hist=async id=>{const p=D.pallets.find(x=>x.id===id),L=await run(db.rpc('pk_pallet_history',{p_id:id})),val=(k,v)=>k==='fridge_id'?D.lists.fridge.find(r=>r.id===v)?.name:k==='lines'?(v||[]).map(l=>(plotN(l.plot)||dash)+' '+l.boxes).join(' + '):k==='entry_date'?fmt(v):v;
+const HF={entry_date:'תאריך',pallet_no:'מספר משטח',external_no:'מספר חיצוני',grower:'מגדל',variety:'זן',size:'גודל',quality:'איכות',packaging:'אריזה',pallet_type:'סוג משטח',box_count:'ארגזים',weight_kg:'נטו (ק״ג)',gross_kg:'ברוטו (ק״ג)',tare_kg:'טרה (ק״ג)',fridge_id:'מקרר',lines:'שורות',entry_time:'שעה',note:'הערות'};
+A.hist=async id=>{const p=D.pallets.find(x=>x.id===id),L=await run(db.rpc('pk_pallet_history',{p_id:id})),val=(k,v)=>k==='fridge_id'?D.lists.fridge.find(r=>r.id===v)?.name:k==='lines'?(v||[]).map(l=>(l.pack?[l.size,l.pack,l.lid].filter(Boolean).join(', '):plotN(l.plot)||dash)+' '+l.boxes).join(' + '):k==='entry_date'?fmt(v):v;
  const what=h=>h.act==='INSERT'?'הקמת המשטח':Object.entries(h.diff).map(([k,[a,b]])=>/note_id$/.test(k)?(b?'צורף לתעודה '+(D.noteNo.get(b)??''):'הוצא מתעודה '+(D.noteNo.get(a)??'')):HF[k]?`${HF[k]}: ${K(val(k,a)??'—')} ← ${K(val(k,b)??'—')}`:'').filter(Boolean).join('<br>');
  say('היסטוריית שינויים, משטח '+K(p.pallet_no),table(['מתי','מי','מה'],L.map(h=>[h,what(h)]).filter(x=>x[1]).reverse().map(([h,w])=>[esc(new Date(h.at).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',dateStyle:'short',timeStyle:'short'})),K(h.who),w])))};
 };

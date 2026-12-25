@@ -17,7 +17,7 @@ const T={
  variety:['טבלת תוצרת / זנים',()=>[...LF('זן'),AF]],
  size:['טבלת גדלים ואיכויות',()=>[...LF('שם').slice(0,2),['sq','סוג','select',1,Object.entries(SQ)],LF('')[2],AF]],
  ptype:['טבלת משטחים',()=>[...LF('תאור'),['tare_kg','משקל ריק (ק״ג)','dec'],AF]],
- pack:['טבלת אריזות',()=>[...LF('תאור').slice(0,2),PK,['tare_kg','משקל ריק (ק״ג)','dec'],['per_pallet','כמות למשטח שלם','int'],MIN,LF('')[2],AF]],
+ pack:['טבלת אריזות',()=>[...LF('תאור').slice(0,2),PK,['fill_kg','משקל פרי בתחתית (ק״ג)','dec'],['tare_kg','משקל ריק (ק״ג)','dec'],['per_pallet','כמות למשטח שלם','int'],MIN,LF('')[2],AF]],
  item:['טבלת פריטים נלווים',()=>[...LF('שם').slice(0,2),PK,LF('')[2],MIN,AF]],
  fridge:['טבלת מקררים',()=>[...LF('שם'),AF]],transit:['טבלת טרנזיט',()=>[...LF('תאור'),AF]]};
 const NOTE={customers:'רשימה אחת לכל היישומים. שינוי או מחיקה כאן משנים גם ב-YmaWatermelon וב-YmaGrape.',item:'מכסים, מדבקות, מאסטרים ועוד. בכרטיס האריזה קובעים כמה מהם יורד עם כל ארגז.',fridge:'מכאן מגיעים שמות המקררים',pack:'משקל ריק, כמות למשטח שלם ומינימום ממלאים ומחשבים לבד במשטח ובמלאי.',size:'בכל שורה בוחרים אם היא גודל, איכות או שניהם יחד. שורה שהיא שניהם מופיעה גם בבחירת הגודל וגם בבחירת האיכות.',variety:'כל שורה שייכת לגידול אחד, ומופיעה בבחירות רק בגידול הזה.'};
@@ -30,7 +30,7 @@ const COL={
  customers:[f_('קוד','code'),f_('שם לקוח','name',x=>B(x.name)),f_('יעד','destination',x=>esc(x.destination||'')),f_('משווק','agent'),f_('לקוח מקושר','linked_customer'),f_('קבוצה','customer_group'),f_('טלפון','phone'),f_('מייל','email'),STC],
  supplier:[f_('מספר כרטיס','code'),f_('שם ספק','name',x=>B(x.name)),f_('ישוב','town'),f_('טלפון','phone'),f_('טלפון נייד','mobile'),f_('מייל','email'),STC],
  size:[CROP,f_('קוד','codes'),f_('שם','name',x=>B(x.name)),['סוג',x=>SQ[sqOf(x)],x=>pick(x,'sq',sqOf(x),Object.entries(SQ),may(x,'e')&&can('size','a',x.c)&&can('quality','a',x.c))],f_('תאור מורחב','info'),STC],
- pack:[['סוג גידול',x=>x.cs.map(c=>NAME[c]).join(', '),cs],f_('קוד','codes'),f_('תאור','name',x=>B(x.name)),KD,f_('משקל ריק (ק״ג)','tare_kg'),f_('כמות למשטח שלם','per_pallet'),['יורד יחד עם כל ארגז',x=>IT(x).map(i=>i.join(' ')).join(', '),x=>IT(x).map(([n,q])=>K(n)+' '+nf3(q)).join(', ')],STC],
+ pack:[['סוג גידול',x=>x.cs.map(c=>NAME[c]).join(', '),cs],f_('קוד','codes'),f_('תאור','name',x=>B(x.name)),KD,f_('משקל פרי בתחתית (ק״ג)','fill_kg'),f_('משקל ריק (ק״ג)','tare_kg'),f_('כמות למשטח שלם','per_pallet'),['יורד יחד עם כל ארגז',x=>IT(x).map(i=>i.join(' ')).join(', '),x=>IT(x).map(([n,q])=>K(n)+' '+nf3(q)).join(', ')],STC],
  item:[f_('קוד','code'),f_('שם','name',x=>B(x.name)),KD,f_('תאור מורחב','info'),f_('מינימום במלאי','min_stock'),STC],
  ptype:[CROP,f_('קוד','code'),f_('תאור','name',x=>B(x.name)),f_('תאור מורחב','info'),f_('משקל ריק (ק״ג)','tare_kg'),STC],fridge:[f_('קוד','code'),f_('שם','name',x=>B(x.name)),f_('תאור מורחב','info'),STC]};
 COL.variety=[CROP,f_('קוד','code'),f_('זן','name',x=>B(x.name)),f_('תאור מורחב','info'),STC];COL.transit=[CROP,f_('קוד','code'),f_('תאור','name',x=>B(x.name)),f_('תאור מורחב','info'),STC];
@@ -39,7 +39,7 @@ const FL={growers:['סוג גידול'],customers:['יעד','משווק','לקו
 
 // ---- The lines of a table
 const lines=t=>{const m=new Map();for(const k of MG[t])for(const x of D.lists[k]){if(!can(k,'v',x.c))continue;const q=(t==='size'?x.c+'|':'')+norm(x.name);if(!m.has(q))m.set(q,[]);m.get(q).push({...x,k})}
- const L=[...m.values()].map(R=>{const live=R.filter(x=>x.active),S=live.length?live:R;return {...S[0],rows:R,active:!!live.length,cs:CR.filter(c=>on(c)&&S.some(y=>y.c===c)),ks:MG[t].filter(k=>S.some(y=>y.k===k)),codes:uniq(S.map(y=>y.code==null?'':String(y.code))).join(' / ')}}).filter(u=>u.cs.length);
+ const L=[...m.values()].map(R=>{const live=R.filter(x=>x.active),S=live.length?live:R;return {...S[0],...(t==='pack'?{fill_kg:S.find(y=>y.fill_kg!=null)?.fill_kg??null}:{}),rows:R,active:!!live.length,cs:CR.filter(c=>on(c)&&S.some(y=>y.c===c)),ks:MG[t].filter(k=>S.some(y=>y.k===k)),codes:uniq(S.map(y=>y.code==null?'':String(y.code))).join(' / ')}}).filter(u=>u.cs.length);
  return t==='growers'?L.sort((a,b)=>(a.code?0:1)-(b.code?0:1)||num(a.code)-num(b.code)||a.name.localeCompare(b.name,'he',{numeric:true})):L};
 const all_=t=>MG[t]?lines(t):SH[t]?D.lists[t]:D.lists[t].filter(x=>on(x.c)&&can(t,'v',x.c)),mine=(t,x)=>SH[t]?true:MG[t]?x.cs.some(c=>inC({c})):inC(x);
 let tk='customers';const may=(x,a)=>SH[tk]?any(tk,a):MG[tk]?x.rows.some(r=>can(r.k,a,r.c)):can(tk,a,x.c);
@@ -60,7 +60,7 @@ V.t=k=>{if(k==='quality')k='size';if(k==='link')return V.link();if(k==='all')ret
 
 // ---- Saving. A line's rows are checked before the first of them is written
 const tbl=(k,c)=>k==='growers'?(c==='m'?'growers':'yg_growers'):c==='m'?MT[k][0]:'yg_lists';
-const body=(k,c,o,add)=>{const {name,info,...r}=o;if(k==='growers')return {...r,name,...(c==='m'||!add?{}:{crop:c})};if(c!=='m')return {...r,name,info,...(add?{kind:k,crop:c}:{})};return {...r,[MT[k][1]]:name,description_long:info,...(k==='variety'&&add?{produce:NAME.m}:{})}};
+const body=(k,c,o,add)=>{const {name,info,...r}=o;if(c==='m')delete r.fill_kg;else if('fill_kg' in r)r.fill_kg=r.fill_kg||null;if(k==='growers')return {...r,name,...(c==='m'||!add?{}:{crop:c})};if(c!=='m')return {...r,name,info,...(add?{kind:k,crop:c}:{})};return {...r,[MT[k][1]]:name,description_long:info,...(k==='variety'&&add?{produce:NAME.m}:{})}};
 const nextCode=(k,c)=>Math.max(0,...D.lists[k].filter(x=>x.c===c).map(x=>num(x.code)))+1;
 async function save(t,u,o,want,ks){const R=u?.rows||[],W=[],keep=new Set();
  // Rows of crops that are turned off, or that this user may not change, stay linked
