@@ -17,7 +17,7 @@ async function archive(s){const A={};for(let i=0;;i+=1000){const r=await run(db.
  return {group:'גידול',views:[{k:'all',n:'הכול',g:1,cols:['סוג','גידול','פריט','תאריך'],rows:all},
   {k:'pallets',n:'משטחים',g:0,cols:['גידול','משטח','תאריך','מגדל','חלקה','זן','גודל','איכות','אריזה','ארגזים','משקל (ק״ג)',...(pr?['מחיר']:[]),'תעודת משלוח','לקוח'],rows:P.map(p=>[nm(p.c),k(p.pallet_no),fmt(p.d),k(p.grower),k(lots(p)),k(p.variety),k(p.size),k(p.quality),k(p.packaging),num(p.box_count),num(p.weight_kg),...(pr?[price.get(p.id)??'']:[]),k(p.n?.note_no),k(p.n?.customer_name)])},
   {k:'notes',n:'תעודות משלוח',g:0,cols:['גידול','מספר','תאריך','לקוח','משטחים','ארגזים','משקל (ק״ג)'],rows:N.map(n=>{const l=of(n);return [nn(n),k(n.note_no),fmt(n.d),k(n.customer_name),l.length,sum(l,p=>p.box_count),sum(l,p=>p.weight_kg)]})},
-  {k:'intake',n:'קבלת תוצרת',g:0,cols:['גידול','מספר','תאריך','מגדל','חלקה','משקל (ק״ג)','יצוא (ק״ג)','שוק מקומי (ק״ג)','הערה'],rows:I.map(x=>[nm(x.c),k(x.no),fmt(x.d),k(x.grower),k(plotN(x.plot_id)),num(x.weight_kg),x.s?num(x.s.export_kg):'',x.s?num(x.s.local_kg):'',k(x.note)])},
+  {k:'intake',n:'קבלת תוצרת',g:0,cols:['גידול','מספר','תאריך','מגדל','חלקה','משקל (ק״ג)','יצוא (ק״ג)','שוק מקומי (ק״ג)','בררה (ק״ג)','הערה'],rows:I.map(x=>[nm(x.c),k(x.no),fmt(x.d),k(x.grower),k(plotN(x.plot_id)),num(x.weight_kg),x.s?num(x.s.export_kg):'',x.s?num(x.s.local_kg):'',x.s?num(x.s.cull_kg):'',k(x.note)])},
   {k:'work',n:'מעקב עבודה',g:0,cols:['גידול','תאריך','חלקות','הערה'],rows:W.map(w=>[nm(w.c),fmt(w.d),k(w.l.map(plotN).filter(Boolean).join(', ')),k(w.note)])},
   {k:'moves',n:'תנועות מלאי',g:0,cols:['גידול','תאריך','פריט','יחידות','הערה'],rows:M.map(m=>[nm(m.c),fmt(m.d),k(m.k),m.n,k(m.note)])},
   {k:'counts',n:'ספירת מלאי',cols:['תאריך','נספר','מחושב','הפרש','הערה'],rows:S.map(x=>[fmt(x.d),num(x.total_counted),num(x.total_computed),num(x.total_diff),k(x.note)])}]}}
@@ -25,7 +25,7 @@ function item(t,d){const c=d.crop||crop(t),r=(kind,text)=>({kind,text:cr(c)+text
  if(t==='packing_pallets'||t==='yg_pallets')return r('משטח',K(d.pallet_no)+', '+K(d.variety)+', '+fmt(d.entry_date));
  if(t==='delivery_notes'||t==='yg_notes')return {kind:'תעודת משלוח',text:K(d.note_no+', '+d.customer_name)};
  if(t==='pk_intake')return r('קבלת תוצרת',K(d.no)+', '+K(plotN(d.plot_id))+', '+nf(d.weight_kg)+' ק״ג');
- if(t==='pk_sorts')return r('מיון',nf(d.export_kg)+' ק״ג, '+fmt(d.sort_date));
+ if(t==='pk_sorts')return r('מיון',nf(d.export_kg+(d.cull_kg||0))+' ק״ג, '+fmt(d.sort_date));
  if(t==='packing_work'||t==='yg_workdays')return r('מעקב עבודה',fmt(d.work_date)+', '+K((d.field_ids||d.plot_ids||[]).map(plotN).filter(Boolean).join(', ')));
  if(t==='stock_movements'||t==='yg_moves'||t==='pk_item_moves')return r('תנועת מלאי',K(d.packaging||D.lists.item.find(i=>i.id===d.item_id)?.name)+', '+nf(d.boxes??d.qty)+', '+fmt(d.move_date));
  if(t==='stock_counts')return r('ספירת מלאי',fmt(d.count_date)+', '+nf(d.total_counted));

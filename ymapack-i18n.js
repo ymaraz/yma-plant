@@ -303,5 +303,13 @@
 יצא יותר ממה שנכנס|More went out than came in|ออกมากกว่าที่เข้า
 יש משטחים שנארזו מהקבלה הזאת|Pallets were packed from this receipt|มีพาเลทที่บรรจุจากใบรับนี้
 קודם מוחקים את המיון של הקבלה|Delete the receipt’s sorting first|ลบผลคัดของใบรับก่อน
-אי אפשר למחוק, כי כבר השתמשו בזה. אפשר לסמן לא פעיל.|Can’t delete, it is already in use. You can mark it inactive.|ลบไม่ได้เพราะใช้งานแล้ว ทำเครื่องหมายไม่ใช้งานได้`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});
+אי אפשר למחוק, כי כבר השתמשו בזה. אפשר לסמן לא פעיל.|Can’t delete, it is already in use. You can mark it inactive.|ลบไม่ได้เพราะใช้งานแล้ว ทำเครื่องหมายไม่ใช้งานได้
+בררה (ק״ג)|Cull (kg)|ของคัดทิ้ง (กก.)
+מוין, כולל הבררה (ק״ג)|Sorted, cull included (kg)|คัดแล้ว รวมคัดทิ้ง (กก.)
+מתוך זה בררה (ק״ג)|Of which cull (kg)|ในจำนวนนี้คัดทิ้ง (กก.)
+הבררה גדולה ממה שמוין|The cull is more than what was sorted|ของคัดทิ้งมากกว่าที่คัด
+אחוז בררה|Cull percent|เปอร์เซ็นต์คัดทิ้ง
+עוד לא מוין|Not sorted yet|ยังไม่ได้คัด
+כמות משטחים|Number of pallets|จำนวนพาเลท
+מאיזו חלקה או קבלה|From which plot or receipt|จากแปลงหรือใบรับไหน`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});
 window.YMA_PAT=(window.YMA_PAT||[]).concat([[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();
