@@ -23,3 +23,4 @@ nav .g3>small{background:#e2f0fb;color:#1e4e79}.dark nav .g3>small{background:#1
 td.bad{color:#a3261f;font-weight:700}td.ok{color:#17683f;font-weight:700}.dark td.bad{color:#ffb4b4}.dark td.ok{color:#a7e8bf}
 .fg textarea{min-height:92px}.fg .wide{grid-column:1/-1}
 @media(max-width:820px){.og .card{padding:4px 8px}.kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kp b{font-size:22px}.gt.big{min-width:620px}}
+@media(min-width:821px){.brand{padding:0 16px;gap:6px}.brand b{font-size:16px;white-space:nowrap}}
