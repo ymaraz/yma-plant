@@ -6,6 +6,49 @@
 גידול|Crop|พืช
 אבטיח + ענבים|Watermelon + grapes|แตงโม + องุ่น
 תמר|Dates|อินทผลัม
+מנגו|Mango|มะม่วง
+אבטיח + מנגו|Watermelon + mango|แตงโม + มะม่วง
+ענבים + מנגו|Grapes + mango|องุ่น + มะม่วง
+תמר + מנגו|Dates + mango|อินทผลัม + มะม่วง
+לכבות את הגידול מנגו?|Turn off mango?|ปิดมะม่วง?
+לפני המשטח הראשון של המנגו צריך למלא פעם אחת בטבלאות|Before the first mango pallet, fill in these tables once|ก่อนพาเลทมะม่วงแรก กรุณากรอกตารางเหล่านี้หนึ่งครั้ง
+טבלת ספקים|Suppliers table|ตารางซัพพลายเออร์
+טבלת גדלים ואיכויות|Sizes and qualities table|ตารางขนาดและคุณภาพ
+חיפוש בכל הטבלאות|Search all tables|ค้นหาทุกตาราง
+שם, קוד, טלפון או כל פרט אחר|Name, code, phone or any other detail|ชื่อ รหัส โทรศัพท์ หรือรายละเอียดอื่น
+כותבים למעלה מה לחפש|Type above what to look for|พิมพ์คำค้นด้านบน
+לא נמצאו שורות|No rows found|ไม่พบแถว
+מעבר|Open|เปิด
+טבלה|Table|ตาราง
+ספק|Supplier|ซัพพลายเออร์
+שם ספק|Supplier name|ชื่อซัพพลายเออร์
+מספר כרטיס|Card number|หมายเลขบัตร
+ישוב|Town|เมือง
+טלפון נייד|Mobile|มือถือ
+מייל|Email|อีเมล
+סוג גידול|Growing type|ประเภทการปลูก
+אורגני|Organic|ออร์แกนิก
+קונבנציונלי|Conventional|ทั่วไป
+מקושר לגידול|Linked crops|พืชที่เชื่อมโยง
+פעיל / לא פעיל|Active / inactive|ใช้งาน / ไม่ใช้งาน
+סוג מוצר|Product type|ประเภทสินค้า
+לא נבחר|Not chosen|ยังไม่เลือก
+לבחור|Choose|เลือก
+תחתית|Base|ฐานกล่อง
+מאסטר|Master|กล่องมาสเตอร์
+מכסה|Lid|ฝา
+ארגז|Box|ลัง
+גודל ואיכות|Size and quality|ขนาดและคุณภาพ
+יעד|Destination|ปลายทาง
+שוק מקומי|Local market|ตลาดในประเทศ
+אחסנה זמנית|Temporary storage|จัดเก็บชั่วคราว
+לקוח מקושר|Linked customer|ลูกค้าที่เชื่อมโยง
+קבוצה|Group|กลุ่ม
++ הוספת פריט|+ Add item|+ เพิ่มรายการ
+השם כבר קיים בטבלה|This name is already in the table|ชื่อนี้มีอยู่ในตารางแล้ว
+כל המגדלים, הלקוחות והספקים במקום אחד. מתעדכן לבד.|All growers, customers and suppliers in one place. Updates by itself.|ผู้ปลูก ลูกค้า และซัพพลายเออร์ทั้งหมดในที่เดียว อัปเดตเอง
+מכסים, מדבקות, מאסטרים ועוד. בכרטיס האריזה קובעים כמה מהם יורד עם כל ארגז.|Lids, labels, masters and more. The packaging card sets how many go with each box.|ฝา ฉลาก มาสเตอร์ และอื่นๆ กำหนดจำนวนต่อลังในบัตรบรรจุภัณฑ์
+בכל שורה בוחרים אם היא גודל, איכות או שניהם יחד. שורה שהיא שניהם מופיעה גם בבחירת הגודל וגם בבחירת האיכות.|Each row is a size, a quality or both. A row that is both can be chosen as either.|แต่ละแถวเป็นขนาด คุณภาพ หรือทั้งสองอย่าง
 טבלת קישור|Linking table|ตารางเชื่อมโยง
 כל שורה נרשמת פעם אחת. לוחצים על הגידולים שהיא שייכת אליהם, ואפשר לסמן כמה יחד.|Each row is written once. Press the crops it belongs to; you can choose several.|บันทึกแต่ละแถวครั้งเดียว กดพืชที่เกี่ยวข้อง เลือกได้หลายชนิด
 אילו גידולים פעילים|Active crops|พืชที่ใช้งานอยู่
