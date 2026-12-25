@@ -1,5 +1,12 @@
 // Packing house texts for the site's translator (i18n.js), added to those of YmaGrape: Hebrew|English|Thai
-(function(){const D=window.YMA_DICT||(window.YMA_DICT={});`תעודות מיון|Sorting notes|ใบคัด
+(function(){const D=window.YMA_DICT||(window.YMA_DICT={});`חיפוש משטח לפי מספר|Find a pallet by number|ค้นหาพาเลทตามหมายเลข
+אישור הבחירה|Confirm the choice|ยืนยันการเลือก
+שינוי הבחירה|Change the choice|เปลี่ยนการเลือก
+נבחר|Chosen|เลือกแล้ว
+לא נמצא משטח עם המספר הזה.|No pallet with this number.|ไม่พบพาเลทหมายเลขนี้
+לא נמצא משטח עם המספר הזה|No pallet with this number|ไม่พบพาเลทหมายเลขนี้
+יש כמה משטחים כאלה. צריך להקליד מספר מלא|Several pallets match. Type the full number|มีหลายพาเลท พิมพ์หมายเลขเต็ม
+תעודות מיון|Sorting notes|ใบคัด
 תעודת מיון|Sorting note|ใบคัด
 + תעודת מיון|+ Sorting note|+ ใบคัด
 תעודת מיון חדשה|New sorting note|ใบคัดใหม่
@@ -452,4 +459,4 @@
 עוד לא מוין|Not sorted yet|ยังไม่ได้คัด
 כמות משטחים|Number of pallets|จำนวนพาเลท
 מאיזו חלקה או קבלה|From which plot or receipt|จากแปลงหรือใบรับไหน`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});
-window.YMA_PAT=(window.YMA_PAT||[]).concat([[/תעודת מיון (\d+) נשמרה/g,['Sorting note $1 was saved','บันทึกใบคัด $1 แล้ว']],[/תעודת מיון (\d+)/g,['Sorting note $1','ใบคัด $1']],[/תעודת כניסה (\d+) נשמרה/g,['Entry note $1 was saved','บันทึกใบรับเข้า $1 แล้ว']],[/תעודת כניסה (\d+)/g,['Entry note $1','ใบรับเข้า $1']],[/^תעודה (\d+)$/g,['Note $1','ใบ $1']],[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();
+window.YMA_PAT=(window.YMA_PAT||[]).concat([[/^נבחרו (\d+) מתוך (\d+)$/g,['$1 of $2 chosen','เลือก $1 จาก $2']],[/^אושרו (\d+)$/g,['$1 confirmed','ยืนยัน $1']],[/^משטח (\S+) סומן$/g,['Pallet $1 marked','เลือกพาเลท $1 แล้ว']],[/תעודת מיון (\d+) נשמרה/g,['Sorting note $1 was saved','บันทึกใบคัด $1 แล้ว']],[/תעודת מיון (\d+)/g,['Sorting note $1','ใบคัด $1']],[/תעודת כניסה (\d+) נשמרה/g,['Entry note $1 was saved','บันทึกใบรับเข้า $1 แล้ว']],[/תעודת כניסה (\d+)/g,['Entry note $1','ใบรับเข้า $1']],[/^תעודה (\d+)$/g,['Note $1','ใบ $1']],[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();
