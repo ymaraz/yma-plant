@@ -1,5 +1,39 @@
 // Packing house texts for the site's translator (i18n.js), added to those of YmaGrape: Hebrew|English|Thai
-(function(){const D=window.YMA_DICT||(window.YMA_DICT={});`תעודות כניסה|Entry notes|ใบรับเข้า
+(function(){const D=window.YMA_DICT||(window.YMA_DICT={});`תעודות מיון|Sorting notes|ใบคัด
+תעודת מיון|Sorting note|ใบคัด
++ תעודת מיון|+ Sorting note|+ ใบคัด
+תעודת מיון חדשה|New sorting note|ใบคัดใหม่
+תמרים בלבד. המספור מתחיל מ־1 בכל עונה.|Dates only. Numbers start at 1 every season.|เฉพาะอินทผลัม เลขเริ่มที่ 1 ทุกฤดูกาล
+אריזות שנכנסו|Packages in|บรรจุภัณฑ์ที่เข้า
+לח, יבש ופחת|Wet, dry and waste|เปียก แห้ง และของเสีย
+לח, יבש ופחת (ק״ג)|Wet, dry and waste (kg)|เปียก แห้ง และของเสีย (กก.)
+אחוזים|Percent|เปอร์เซ็นต์
+מתעודות כניסה:|From entry notes:|จากใบรับเข้า:
+סיכום|Summary|สรุป
+לפי הסינון שלמעלה|By the filter above|ตามตัวกรองด้านบน
+כל תעודות המיון|All sorting notes|ใบคัดทั้งหมด
+אין עדיין תעודות מיון|No sorting notes yet|ยังไม่มีใบคัด
+לא נרשמו תוצאות|No results recorded|ไม่มีผลที่บันทึก
+בוחרים מגדל, מסמנים מה מוין, ורושמים כמה לח, יבש ופחת. Enter עובר לשדה הבא.|Choose a grower, mark what was sorted, and record the wet, dry and waste. Enter goes to the next field.|เลือกผู้ปลูก ทำเครื่องหมายสิ่งที่คัด แล้วบันทึกเปียก แห้ง และของเสีย กด Enter ไปช่องถัดไป
+1. מה נכנס למיון|1. What went into sorting|1. สิ่งที่เข้าคัด
+2. תוצאות המיון|2. Sorting results|2. ผลการคัด
+סימון הכול|Mark all|เลือกทั้งหมด
+ביטול הסימון|Clear marks|ยกเลิกการเลือก
+אין למגדל הזה תעודות כניסה שמחכות למיון.|This grower has no entry notes waiting for sorting.|ผู้ปลูกนี้ไม่มีใบรับเข้าที่รอคัด
+אחרי בחירת מגדל יופיעו כאן תעודות הכניסה שלו שעוד לא מוינו.|After choosing a grower, the entry notes not sorted yet show here.|หลังเลือกผู้ปลูก ใบรับเข้าที่ยังไม่คัดจะแสดงที่นี่
+צריך לסמן לפחות תעודת כניסה אחת שמוינה|Mark at least one entry note that was sorted|เลือกใบรับเข้าที่คัดแล้วอย่างน้อยหนึ่งใบ
+חסרים איכות, כמות או משקל באחת השורות|A line is missing quality, amount or weight|บางแถวขาดคุณภาพ จำนวน หรือน้ำหนัก
+חלק ממה שסומן כבר מוין בתעודה אחרת|Part of what was marked is already in another sorting note|บางรายการอยู่ในใบคัดอื่นแล้ว
+תעודת הכניסה השתנתה או נמחקה. רעננו ונסו שוב|The entry note was changed or deleted. Refresh and try again|ใบรับเข้าถูกแก้ไขหรือลบ รีเฟรชแล้วลองใหม่
+התעודה כבר מוינה. קודם מוחקים את תעודת המיון שלה|This note was already sorted. Delete its sorting note first|ใบนี้คัดแล้ว ลบใบคัดก่อน
+מוין חלקית|Partly sorted|คัดบางส่วน
+מיון לפי מגדל ואיכות|Sorting by grower and quality|การคัดตามผู้ปลูกและคุณภาพ
+תעודות הכניסה והמיון מתחילות שוב מ־1|Entry and sorting notes start again at 1|ใบรับเข้าและใบคัดเริ่มที่ 1 ใหม่
+לראות תעודות מיון|See sorting notes|ดูใบคัด
+לרשום תעודת מיון|Record a sorting note|บันทึกใบคัด
+לערוך תעודת מיון|Edit a sorting note|แก้ไขใบคัด
+למחוק תעודת מיון|Delete a sorting note|ลบใบคัด
+תעודות כניסה|Entry notes|ใบรับเข้า
 תעודת כניסה|Entry note|ใบรับเข้า
 + תעודת כניסה|+ Entry note|+ ใบรับเข้า
 תעודת כניסה חדשה|New entry note|ใบรับเข้าใหม่
@@ -418,4 +452,4 @@
 עוד לא מוין|Not sorted yet|ยังไม่ได้คัด
 כמות משטחים|Number of pallets|จำนวนพาเลท
 מאיזו חלקה או קבלה|From which plot or receipt|จากแปลงหรือใบรับไหน`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});
-window.YMA_PAT=(window.YMA_PAT||[]).concat([[/תעודת כניסה (\d+) נשמרה/g,['Entry note $1 was saved','บันทึกใบรับเข้า $1 แล้ว']],[/תעודת כניסה (\d+)/g,['Entry note $1','ใบรับเข้า $1']],[/^תעודה (\d+)$/g,['Note $1','ใบ $1']],[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();
+window.YMA_PAT=(window.YMA_PAT||[]).concat([[/תעודת מיון (\d+) נשמרה/g,['Sorting note $1 was saved','บันทึกใบคัด $1 แล้ว']],[/תעודת מיון (\d+)/g,['Sorting note $1','ใบคัด $1']],[/תעודת כניסה (\d+) נשמרה/g,['Entry note $1 was saved','บันทึกใบรับเข้า $1 แล้ว']],[/תעודת כניסה (\d+)/g,['Entry note $1','ใบรับเข้า $1']],[/^תעודה (\d+)$/g,['Note $1','ใบ $1']],[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();
