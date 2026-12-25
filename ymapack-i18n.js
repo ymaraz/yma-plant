@@ -1,5 +1,68 @@
 // Packing house texts for the site's translator (i18n.js), added to those of YmaGrape: Hebrew|English|Thai
-(function(){const D=window.YMA_DICT||(window.YMA_DICT={});`ניווט בית אריזה|Packing house navigation|เมนูโรงบรรจุ
+(function(){const D=window.YMA_DICT||(window.YMA_DICT={});`תעודות כניסה|Entry notes|ใบรับเข้า
+תעודת כניסה|Entry note|ใบรับเข้า
++ תעודת כניסה|+ Entry note|+ ใบรับเข้า
+תעודת כניסה חדשה|New entry note|ใบรับเข้าใหม่
+תמרים שהגיעו מהמגדל. המספור מתחיל מ־1 בכל עונה.|Dates that came from the grower. Numbers start at 1 every season.|อินทผลัมที่มาจากผู้ปลูก เลขเริ่มที่ 1 ทุกฤดูกาล
+המספר ניתן לבד בשמירה. Enter עובר לשדה הבא.|The number is given on saving. Enter goes to the next field.|ระบบให้เลขเมื่อบันทึก กด Enter ไปช่องถัดไป
+מגדל או מספר|Grower or number|ผู้ปลูกหรือเลข
+שעה|Time|เวลา
+קוד מגדל|Grower code|รหัสผู้ปลูก
+אריזות|Packages|บรรจุภัณฑ์
+כמות אריזות|Packages|จำนวนบรรจุภัณฑ์
+סה״כ אריזות|Total packages|รวมบรรจุภัณฑ์
+ברוטו|Gross|น้ำหนักรวม
+ברוטו (ק״ג)|Gross (kg)|น้ำหนักรวม (กก.)
+נטו (ק״ג)|Net (kg)|น้ำหนักสุทธิ (กก.)
+ממוצע לאריזה|Average per package|เฉลี่ยต่อบรรจุภัณฑ์
+ממוצע לאריזה (ק״ג)|Average per package (kg)|เฉลี่ยต่อบรรจุภัณฑ์ (กก.)
+נשאר (ק״ג)|Left (kg)|คงเหลือ (กก.)
+מספר חיצוני (ברקוד)|External number (barcode)|เลขภายนอก (บาร์โค้ด)
+ללא משטח|No pallet|ไม่มีพาเลท
+מוצגת למטה|Shown below|แสดงด้านล่าง
+הצגה|Show|แสดง
+שכפול|Duplicate|ทำซ้ำ
+הסרה|Remove|นำออก
++ עוד שורה|+ Another line|+ เพิ่มแถว
+הערות|Notes|หมายเหตุ
+עותקים|Copies|สำเนา
+פתיחת תעודת משטח מהתוצרת הזאת|Open a pallet note from this produce|เปิดใบพาเลทจากผลผลิตนี้
+אין עדיין תעודות כניסה|No entry notes yet|ยังไม่มีใบรับเข้า
+אין תעודות שמתאימות לסינון|No notes match the filter|ไม่มีใบที่ตรงกับตัวกรอง
+חסר מגדל|Grower is missing|ขาดผู้ปลูก
+המספר החיצוני כבר רשום בתעודת כניסה|This external number is already in an entry note|เลขภายนอกนี้มีในใบรับเข้าแล้ว
+חסרים פרטים באחת השורות של התעודה|A line of the note is missing details|บางแถวของใบข้อมูลไม่ครบ
+תעודות משטח|Pallet notes|ใบพาเลท
++ תעודת משטח|+ Pallet note|+ ใบพาเลท
+תעודת משטח חדשה|New pallet note|ใบพาเลทใหม่
+עריכת תעודת משטח|Edit pallet note|แก้ไขใบพาเลท
+מתעודת כניסה|From entry note|จากใบรับเข้า
+חלקה או תעודת כניסה|Plot or entry note|แปลงหรือใบรับเข้า
++ עוד זן או גודל על אותו משטח|+ Another variety or size on the same pallet|+ เพิ่มพันธุ์หรือขนาดบนพาเลทเดียวกัน
+יישאר בתעודת הכניסה|Will be left in the entry note|จะเหลือในใบรับเข้า
+חריגה מתעודת הכניסה|Over the entry note|เกินใบรับเข้า
+סריקה במצלמה|Scan with camera|สแกนด้วยกล้อง
+סריקה או הקלדה|Scan or type|สแกนหรือพิมพ์
+סריקת ברקוד|Scan a barcode|สแกนบาร์โค้ด
+מכוונים את המצלמה לברקוד של המשטח|Point the camera at the pallet’s barcode|ส่องกล้องไปที่บาร์โค้ดของพาเลท
+לא ניתן להפעיל את המצלמה. אפשר להקליד את המספר.|The camera cannot be used. You can type the number.|ใช้กล้องไม่ได้ พิมพ์เลขแทนได้
+חסר מספר משטח. סורקים או מקלידים|Pallet number is missing. Scan or type it|ขาดหมายเลขพาเลท สแกนหรือพิมพ์
+חסרה תעודת כניסה|Entry note is missing|ขาดใบรับเข้า
+קודם רושמים|First record|บันทึกก่อน
+איזו תעודת כניסה מוינה|Which entry note was sorted|คัดใบรับเข้าใด
+אין תעודות כניסה שמחכות למיון|No entry notes are waiting for sorting|ไม่มีใบรับเข้าที่รอคัด
+קודם רושמים תעודת כניסה במסך|First record an entry note in the screen|บันทึกใบรับเข้าก่อนในหน้า
+קודם פותחים משטח במסך|First open a pallet in the screen|เปิดพาเลทก่อนในหน้า
+צריך לפתוח קודם תעודת משטח.|A pallet note must be opened first.|ต้องเปิดใบพาเลทก่อน
+מדבקת תעודת כניסה|Entry note label|ฉลากใบรับเข้า
+תעודות|Notes|ใบ
+מספור תעודות המשלוח ממשיך מהמספר האחרון|Delivery note numbers continue|เลขใบส่งของนับต่อ
+תעודות הכניסה מתחילות שוב מ־1|Entry notes start again at 1|ใบรับเข้าเริ่มที่ 1 ใหม่
+לראות תעודות כניסה|See entry notes|ดูใบรับเข้า
+לרשום תעודת כניסה|Record an entry note|บันทึกใบรับเข้า
+לערוך ולסיים תעודת כניסה|Edit and finish an entry note|แก้ไขและปิดใบรับเข้า
+למחוק תעודת כניסה|Delete an entry note|ลบใบรับเข้า
+ניווט בית אריזה|Packing house navigation|เมนูโรงบรรจุ
 בית אריזה|Packing house|โรงบรรจุ
 איזה גידול להציג|Which crop to show|แสดงพืชชนิดใด
 הכול|All|ทั้งหมด
@@ -355,4 +418,4 @@
 עוד לא מוין|Not sorted yet|ยังไม่ได้คัด
 כמות משטחים|Number of pallets|จำนวนพาเลท
 מאיזו חלקה או קבלה|From which plot or receipt|จากแปลงหรือใบรับไหน`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});
-window.YMA_PAT=(window.YMA_PAT||[]).concat([[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();
+window.YMA_PAT=(window.YMA_PAT||[]).concat([[/תעודת כניסה (\d+) נשמרה/g,['Entry note $1 was saved','บันทึกใบรับเข้า $1 แล้ว']],[/תעודת כניסה (\d+)/g,['Entry note $1','ใบรับเข้า $1']],[/^תעודה (\d+)$/g,['Note $1','ใบ $1']],[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();
