@@ -1,5 +1,9 @@
 // Packing house texts for the site's translator (i18n.js), added to those of YmaGrape: Hebrew|English|Thai
-(function(){const D=window.YMA_DICT||(window.YMA_DICT={});`המשטח החדש ביותר מופיע ראשון.|The newest pallet is first.|พาเลทใหม่ล่าสุดอยู่ก่อน
+(function(){const D=window.YMA_DICT||(window.YMA_DICT={});`סגירת החלונית|Close the window|ปิดหน้าต่าง
+מה שרשמת עוד לא נשמר. לסגור בכל זאת?|What you typed is not saved yet. Close anyway?|สิ่งที่พิมพ์ยังไม่ได้บันทึก ปิดเลยหรือไม่?
+סגירה בלי שמירה|Close without saving|ปิดโดยไม่บันทึก
+חזרה לתעודה|Back to the note|กลับไปที่ใบ
+המשטח החדש ביותר מופיע ראשון.|The newest pallet is first.|พาเลทใหม่ล่าสุดอยู่ก่อน
 מספר משטח או מגדל|Pallet number or grower|หมายเลขพาเลทหรือผู้ปลูก
 מוצג למטה|Shown below|แสดงด้านล่าง
 הדפסת מדבקה|Print label|พิมพ์ฉลาก
