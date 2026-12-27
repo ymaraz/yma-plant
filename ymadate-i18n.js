@@ -4,7 +4,7 @@
 עבודה במטע|Orchard work|งานในสวน
 מטע|Orchard|สวน
 תמרים|Dates|อินทผลัม
-צוותים בתמרים|Dates crews|ทีมงานอินทผลัม
+צוותים בתמרים|Date teams|ทีมงานอินทผลัม
 הפריות|Pollination|การผสมเกสร
 הפריה|Pollination|ผสมเกสร
 הפריה 1|Pollination 1|ผสมเกสร 1
@@ -21,7 +21,7 @@
 קשירות|Tying|ผูกทะลาย
 הורדת כפות+קיוץ|Frond and thorn removal|ตัดใบและหนาม
 אורגני|Organic|อินทรีย์
-צעיר|Young|ต้นอ่อน
+צעיר|Young|ต้นอายุน้อย
 בוגר|Mature|ต้นโต
 נחל צפון|Stream north|ลำธารเหนือ
 נחל דרום|Stream south|ลำธารใต้

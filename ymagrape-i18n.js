@@ -8,7 +8,7 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaGrape|YmaGrape navigation|
 דיווח מהשטח|Field report|รายงานจากแปลง
 ריסוסים והורמונים|Sprays and hormones|การพ่นยาและฮอร์โมน
 צוותים|Crews|ทีมงาน
-צוותים בענבים|Grape crews|ทีมงานองุ่น
+צוותים בענבים|Grape teams|ทีมงานองุ่น
 מה קורה בענבים|Grapes at a glance|ภาพรวมองุ่น
 עבודות שבוצעו|Jobs done|งานที่เสร็จแล้ว
 עבודות פתוחות|Open jobs|งานที่ยังไม่เสร็จ
@@ -45,7 +45,7 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaGrape|YmaGrape navigation|
 מצב|Status|สถานะ
 לא נרשם|Not recorded|ไม่ได้บันทึก
 טרם בוצע|Not done yet|ยังไม่ทำ
-ראש צוות|Crew leader|หัวหน้าทีม
+ראש צוות|Team leader|หัวหน้าทีม
 בעבודה|In progress|กำลังทำ
 מתוכנן|Planned|วางแผนไว้
 ריסוס חדש|New spray|เพิ่มการพ่นยา
@@ -159,7 +159,7 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaGrape|YmaGrape navigation|
 זן|Variety|พันธุ์
 גודל|Size|ขนาด
 איכות|Quality|คุณภาพ
-ארגזים|Boxes|กล่อง
+ארגזים|Boxes|ลัง
 משקל (ק״ג)|Weight (kg)|น้ำหนัก (กก.)
 משטחים|Pallets|พาเลท
 מדבקה|Label|ฉลาก
@@ -174,7 +174,7 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaGrape|YmaGrape navigation|
 בחירה|Choose|เลือก
 ללא|None|ไม่มี
 סוג משטח|Pallet type|ชนิดพาเลท
-כמות ארגזים|Number of boxes|จำนวนกล่อง
+כמות ארגזים|Number of boxes|จำนวนลัง
 מחיר|Price|ราคา
 ברירת מחדל|Default|ค่าเริ่มต้น
 בחירת ערכה|Choose a preset|เลือกชุดค่า
@@ -223,7 +223,7 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaGrape|YmaGrape navigation|
 יום עבודה|Work day|วันทำงาน
 ימי עבודה|Work days|วันทำงาน
 חלקות שנבצרו|Harvested plots|แปลงที่เก็บเกี่ยว
-מחושב לבד מתעודות המשטח, בארגזים|Computed from the pallets, in boxes|คำนวณจากพาเลท เป็นจำนวนกล่อง
+מחושב לבד מתעודות המשטח, בארגזים|Calculated from the pallet notes, in boxes|คำนวณจากใบพาเลท เป็นจำนวนลัง
 ללא אריזה|No packaging|ไม่มีบรรจุภัณฑ์
 אריזות של הענבים בלבד. המלאי של האבטיח לא משתנה מכאן.|Grape packaging only. Watermelon stock isn’t changed here.|เฉพาะบรรจุภัณฑ์องุ่น ไม่กระทบสต็อกแตงโม
 נכנס|In|เข้า
@@ -236,7 +236,7 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaGrape|YmaGrape navigation|
 תנועה|Movement|ความเคลื่อนไหว
 כניסה|In|เข้า
 יציאה|Out|ออก
-יחידות|Units|จำนวน
+יחידות|Units|หน่วย
 אין עדיין תנועות|No movements yet|ยังไม่มีรายการ
 אין עדיין אריזות|No packaging yet|ยังไม่มีบรรจุภัณฑ์
 קודם מוסיפים אריזה ב|First add packaging in the |เพิ่มบรรจุภัณฑ์ก่อนใน
@@ -283,14 +283,14 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaGrape|YmaGrape navigation|
 מים (מ״ק)|Water (m³)|น้ำ (ลบ.ม.)
 משטחים שנשלחו|Pallets shipped|พาเลทที่ส่งแล้ว
 משקל שנשלח (ק״ג)|Weight shipped (kg)|น้ำหนักที่ส่งแล้ว (กก.)
-תעודות משטח|Pallet slips|ใบพาเลท
+תעודות משטח|Pallet notes|ใบพาเลท
 משקל במשטחים (ק״ג)|Weight on pallets (kg)|น้ำหนักในพาเลท (กก.)
 רק ההגדרות של YmaGrape|YmaGrape settings only|เฉพาะการตั้งค่า YmaGrape
-ערכות למשטח חדש, שם העסק ומספר תעודה ראשון|Presets for a new pallet, business name and first note no.|ชุดค่าสำหรับพาเลทใหม่ ชื่อธุรกิจ และเลขใบส่งของแรก
+ערכות למשטח חדש, שם העסק ומספר תעודה ראשון|Presets for a new pallet, business name and first note number|ชุดค่าสำหรับพาเลทใหม่ ชื่อธุรกิจ และเลขใบส่งของแรก
 משתמשי בית אריזה|Packing house users|ผู้ใช้โรงคัดบรรจุ
 מי נכנס לבית האריזה של הענבים|Who enters the grape packing house|ผู้ที่เข้าโรงคัดบรรจุองุ่นได้
 ניהול הרשאות|Permissions|จัดการสิทธิ์
-מה כל עובד רואה ועורך|What each worker sees and edits|สิ่งที่พนักงานแต่ละคนเห็นและแก้ไขได้
+מה כל עובד רואה ועורך|What each worker sees and edits|สิ่งที่คนงานแต่ละคนเห็นและแก้ไขได้
 מעבר לכל ההגדרות|All settings|การตั้งค่าทั้งหมด
 ההגדרות של כל היישומים|Settings of all apps|การตั้งค่าของทุกแอป
 → חזרה להגדרות|→ Back to settings|→ กลับไปการตั้งค่า
@@ -320,13 +320,13 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaGrape|YmaGrape navigation|
 אחרי הבציר|After harvest|หลังเก็บเกี่ยว
 ק״ג|kg|กก.
 צוות חדש|New crew|ทีมใหม่
-הוספת צוות|Add crew|เพิ่มทีม
-עריכת צוות|Edit crew|แก้ไขทีม
+הוספת צוות|Add a team|เพิ่มทีม
+עריכת צוות|Edit team|แก้ไขทีม
 כולל ראש הצוות|including the leader|รวมหัวหน้าทีม
 ממתין|Waiting|รอดำเนินการ
 מינונים שנרשמו בלי חלקה|Doses recorded without a plot|ปริมาณยาที่บันทึกโดยไม่ระบุแปลง
 בחירת עובד|Choose a worker|เลือกคนงาน
-עובדים בצוות|Workers in the crew|คนงานในทีม
+עובדים בצוות|Workers in the team|คนงานในทีม
 לא נמצא עובד בשם הזה|No worker with this name|ไม่พบคนงานชื่อนี้
 עובד אחד|1 worker|1 คน
 הסרה|Remove|ลบ
@@ -340,7 +340,7 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaGrape|YmaGrape navigation|
 היום|Today|วันนี้
 מחר|Tomorrow|พรุ่งนี้
 ריסוסים שטרם בוצעו|Sprays not done yet|การพ่นที่ยังไม่ได้ทำ
-צוותים בעבודה|Crews at work|ทีมที่กำลังทำงาน
+צוותים בעבודה|Teams at work|ทีมที่กำลังทำงาน
 מים מדווחים (מ״ק)|Water reported (m³)|น้ำที่รายงาน (ลบ.ม.)
 משטחים במלאי|Pallets in stock|พาเลทในสต็อก
 עבודה אחת באיחור|1 job late|งานล่าช้า 1 งาน
@@ -352,7 +352,7 @@ window.YMA_DICT=(function(){const D={};`ניווט YmaGrape|YmaGrape navigation|
 עוד לא נקבעו תאריכים לעבודות, ולכן אין מה להציג כאן.|No dates have been set for the jobs yet, so there is nothing to show here.|ยังไม่ได้กำหนดวันที่ให้งาน จึงยังไม่มีข้อมูลแสดง
 קביעת תאריכים בלוח השנה|Set dates on the calendar|กำหนดวันที่ในปฏิทิน
 לכל העבודות בלוח השנה|All jobs on the calendar|งานทั้งหมดในปฏิทิน
-השבוע הקרוב|The coming week|สัปดาห์หน้า
+השבוע הקרוב|The next 7 days|7 วันข้างหน้า
 עבודות מתוכננות לפי חודשים|Planned jobs by month|งานที่วางแผนตามเดือน
 יופיע אחרי שתקבעו תאריכים.|Shown after you set dates.|จะแสดงหลังกำหนดวันที่
 צריכת מים לפי חודש (מ״ק)|Water use by month (m³)|การใช้น้ำรายเดือน (ลบ.ม.)
