@@ -13,7 +13,7 @@
 שמירה ועוד אחד|Save and add another|บันทึกและเพิ่มอีก
 לאישור לחצו שוב|Press again to confirm|กดอีกครั้งเพื่อยืนยัน
 אין עדיין מגדלים|No growers yet|ยังไม่มีผู้ปลูก
-קודם מוסיפים מגדל אחד לפחות. הרשימה משותפת לבית האריזה.|Add at least one grower first. The list is shared with the packing house.|เพิ่มผู้ปลูกอย่างน้อยหนึ่งรายก่อน รายชื่อนี้ใช้ร่วมกับโรงบรรจุ
+קודם מוסיפים מגדל אחד לפחות. הרשימה משותפת לבית האריזה.|Add at least one grower first. The list is shared with the packing house.|เพิ่มผู้ปลูกอย่างน้อยหนึ่งรายก่อน รายชื่อนี้ใช้ร่วมกับโรงคัดบรรจุ
 + מגדל חדש|+ New grower|+ ผู้ปลูกใหม่
 אין מסכים פתוחים עבורך ב-DateSeason. פנה למנהל.|No DateSeason screens are open for you. Ask a manager.|ไม่มีหน้าจอ DateSeason สำหรับคุณ ติดต่อผู้จัดการ
 הכניסה ל-DateSeason היא דרך המערכת הראשית.|Sign in to DateSeason through the main system.|เข้าสู่ DateSeason ผ่านระบบหลัก
@@ -49,7 +49,7 @@
 מחכה לטיפול|Waiting for you|รอดำเนินการ
 אין כרגע מה לטפל|Nothing is waiting now|ตอนนี้ไม่มีงานค้าง
 נכנס מול ארוז לפי חודש, ק״ג|Received and packed by month, kg|รับเข้าและบรรจุรายเดือน กก.
-הנתונים יגיעו מקבלת התוצרת ומתעודות המשטח בבית האריזה|The figures come from incoming produce and pallet notes in the packing house|ข้อมูลจะมาจากการรับผลผลิตและใบพาเลทในโรงบรรจุ
+הנתונים יגיעו מקבלת התוצרת ומתעודות המשטח בבית האריזה|The figures come from incoming produce and pallet notes in the packing house|ข้อมูลจะมาจากการรับผลผลิตและใบพาเลทในโรงคัดบรรจุ
 הוראה|Order|ใบสั่ง
 יעד|Target|เป้าหมาย
 כיסוי|Cover|ฝาครอบ
@@ -191,8 +191,8 @@
 ללא מגדל|No grower|ไม่มีผู้ปลูก
 הפרש|Difference|ส่วนต่าง
 הפרש: מה שמוין, פחות בתהליך, בררה, אגירה וארוז. פחת: ההפרש והבררה מתוך מה שנכנס. לבדיקה: פחת מעל 15%, בררה מעל 14% או הפרש שלילי.|Difference: sorted, less in process, cull, storage and packed. Waste: the difference and the cull out of what came in. To check: waste above 15%, cull above 14% or a negative difference.|ส่วนต่าง: ที่คัดแล้ว ลบในกระบวนการ คัดทิ้ง สต็อก และบรรจุ ของเสีย: ส่วนต่างและคัดทิ้งจากที่รับเข้า ต้องตรวจ: ของเสียเกิน 15% คัดทิ้งเกิน 14% หรือส่วนต่างติดลบ
-הנתונים יגיעו מקבלת התוצרת, מהמיון הראשוני ומתעודות המשטח בבית האריזה|The figures come from incoming produce, first sorting and pallet notes in the packing house|ข้อมูลจะมาจากการรับผลผลิต การคัดครั้งแรก และใบพาเลทในโรงบรรจุ
-רשימה אחת עם בית האריזה|One list with the packing house|รายชื่อเดียวกับโรงบรรจุ
+הנתונים יגיעו מקבלת התוצרת, מהמיון הראשוני ומתעודות המשטח בבית האריזה|The figures come from incoming produce, first sorting and pallet notes in the packing house|ข้อมูลจะมาจากการรับผลผลิต การคัดครั้งแรก และใบพาเลทในโรงคัดบรรจุ
+רשימה אחת עם בית האריזה|One list with the packing house|รายชื่อเดียวกับโรงคัดบรรจุ
 עריכת מגדל|Edit grower|แก้ไขผู้ปลูก
 מגדל חדש|New grower|ผู้ปลูกใหม่
 מספר מגדל|Grower number|หมายเลขผู้ปลูก
@@ -202,7 +202,7 @@
 עריכת סיכום יום|Edit day summary|แก้ไขสรุปวัน
 ישראלים|Israelis|คนอิสราเอล
 מחסן|Warehouse|คลังสินค้า
-בית אריזה (עובדים)|Packing house (workers)|โรงบรรจุ (คนงาน)
+בית אריזה (עובדים)|Packing house (workers)|โรงคัดบรรจุ (คนงาน)
 סה״כ עובדים|Total workers|รวมคนงาน
 שעות מכונה|Machine hours|ชั่วโมงเครื่อง
 חיצוניים ומשק|Outside and farm|ภายนอกและฟาร์ม
@@ -215,7 +215,7 @@
 משטחים ארוזים|Packed pallets|พาเลทที่บรรจุ
 ימי עבודה|Work days|วันทำงาน
 ממוצע עובדים ליום|Average workers a day|คนงานเฉลี่ยต่อวัน
-נכנס וארוז מגיעים מבית האריזה. המשקל ושעות המכונה מההקלדה כאן.|Received and packed come from the packing house. The weight and machine hours are typed here.|รับเข้าและบรรจุมาจากโรงบรรจุ น้ำหนักและชั่วโมงเครื่องพิมพ์ที่นี่
+נכנס וארוז מגיעים מבית האריזה. המשקל ושעות המכונה מההקלדה כאן.|Received and packed come from the packing house. The weight and machine hours are typed here.|รับเข้าและบรรจุมาจากโรงคัดบรรจุ น้ำหนักและชั่วโมงเครื่องพิมพ์ที่นี่
 משטחים באגירה|Stored pallets|พาเลทในสต็อก
 משטחים בתהליך|Pallets in process|พาเลทในกระบวนการ
 הוראות הייצור והמשטחים שלהן|The production orders and their pallets|ใบสั่งผลิตและพาเลท

@@ -43,7 +43,7 @@ window.ymaSeason=C=>{const IN=/^[A-Z]/.test(C.name)?'ב-'+C.name:'ב'+C.name,rpc
  return {open,can,K,sub:s=>T.some(t=>t[0]===s),tiles:s=>[['season',WORD,`סגירת ${s} ופתיחת ${s+1}`],['arc','ארכיון','העונות הקודמות, לצפייה בלבד'],['trash','סל מחזור','שחזור של מה שנמחק, עד 30 יום']].filter(t=>can(t[0]))}};
 // ---- Texts: Hebrew|English|Thai
 const D=window.YMA_DICT||(window.YMA_DICT={});`חילוף עונה|Season change|เปลี่ยนฤดูกาล
-בית האריזה|the packing house|โรงบรรจุ
+בית האריזה|the packing house|โรงคัดบรรจุ
 ארכיון|Archive|คลังเก็บ
 סל מחזור|Recycle bin|ถังขยะ
 הכול|All|ทั้งหมด

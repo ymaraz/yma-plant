@@ -20,20 +20,20 @@ const D=window.YMA_DICT||(window.YMA_DICT={});`יכול לסמן משימות ב
 עוד לא סומן|Not marked yet|ยังไม่ได้ทำเครื่องหมาย
 סימן|Marked by|ทำเครื่องหมายโดย
 אין משימות שמתוכננות להיום|No jobs planned for today|วันนี้ไม่มีงานที่วางแผนไว้
-צוותים באבטיח|Watermelon crews|ทีมงานแตงโม
-ראש צוות|Crew leader|หัวหน้าทีม
-עובדים בצוות|Workers in the crew|คนงานในทีม
+צוותים באבטיח|Watermelon teams|ทีมงานแตงโม
+ראש צוות|Team leader|หัวหน้าทีม
+עובדים בצוות|Workers in the team|คนงานในทีม
 עובד אחד|1 worker|คนงาน 1 คน
 עובדים|workers|คนงาน
 כולל ראש הצוות|including the leader|รวมหัวหน้าทีม
 צוות חדש|New crew|ทีมใหม่
-הוספת צוות|Add a crew|เพิ่มทีม
-עריכת צוות|Edit crew|แก้ไขทีม
+הוספת צוות|Add a team|เพิ่มทีม
+עריכת צוות|Edit team|แก้ไขทีม
 בחירת עובד|Choose a worker|เลือกคนงาน
 לא נמצא עובד בשם הזה|No worker with this name|ไม่พบคนงานชื่อนี้
-אין עדיין צוותים|No crews yet|ยังไม่มีทีม
+אין עדיין צוותים|No teams yet|ยังไม่มีทีม
 לא נבחר ראש צוות|No leader chosen|ยังไม่ได้เลือกหัวหน้าทีม
 למחוק? לחצו שוב|Delete? Press again|ลบ? กดอีกครั้ง
-הצוות נשמר|The crew was saved|บันทึกทีมแล้ว
+הצוות נשמר|The team was saved|บันทึกทีมแล้ว
 הצוות נמחק|The crew was deleted|ลบทีมแล้ว`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]||(D[h]=[e,t])});
 })();
