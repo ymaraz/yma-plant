@@ -49,14 +49,14 @@ const A={async done(k){const g=group(k);await saveAll(g.l.map(x=>x.t),ST.done);t
  mv(n){if(n==='0')ym=today().slice(0,7);else{const [y,m]=ym.split('-').map(Number);ym=new Date(Date.UTC(y,m-1+ +n,1)).toISOString().slice(0,7)}shut();redraw(`[data-h=mv][data-id="${n}"]`)},
  print(){window.print()},pick(id){pick.has(id)?pick.delete(id):pick.add(id);shut();redraw(`[data-h=pick][data-id="${id}"]`)},
  every(){const l=$$('[data-h=pick]').map(b=>b.dataset.id);pick=pick.size===l.length?new Set():new Set(l);shut();redraw('[data-h=every]')},
- async put(d){await setDates(X.tasks().filter(t=>pick.has(t.id)),false,d);pick=new Set();toast('התאריך נשמר');redraw()},
+ async put(d){if(!await setDates(X.tasks().filter(t=>pick.has(t.id)),false,d))return;pick=new Set();toast('התאריך נשמר');redraw()},
  open(k){shut();open=k;pick=new Set();redraw('#hd');$('#hsel')?.scrollIntoView({block:'center'})},close(){shut();redraw()},one(id){off.has(id)?off.delete(id):off.add(id);redraw(`[data-h=one][data-id="${id}"]`)},
- async date(){const i=$('#hd'),v=i.value;if(!v||!i.validity.valid)throw new Error('צריך לבחור תאריך');const {g,l}=chosen();if(v!==g.d)await setDates(l,g.done,v);ym=v.slice(0,7);shut();toast('התאריך נשמר');redraw()},
- async clear(){const {g,l}=chosen();await setDates(l,g.done,null);shut();toast('התאריך הוסר');redraw()},
+ async date(){const i=$('#hd'),v=i.value;if(!v||!i.validity.valid)throw new Error('צריך לבחור תאריך');const {g,l}=chosen();if(v!==g.d&&!await setDates(l,g.done,v))return;ym=v.slice(0,7);shut();toast('התאריך נשמר');redraw()},
+ async clear(){const {g,l}=chosen();if(!await setDates(l,g.done,null))return;shut();toast('התאריך הוסר');redraw()},
  async tog(){const {g,l}=chosen();await saveAll(l,g.done?{...ST.wait}:ST.done);shut();toast(g.done?'הסימון בוטל':'סומן שבוצע');redraw()}};
 main.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b&&!b.disabled)busy(b,()=>A[b.dataset.h](b.dataset.id))()});
 main.addEventListener('dragstart',e=>{const b=e.target.closest?.('button.hev');if(!b)return;drag=b.dataset.id;e.dataTransfer.setData('text/plain',drag);e.dataTransfer.effectAllowed='move'});
 main.addEventListener('dragend',()=>{drag='';$$('.hday.over').forEach(x=>x.classList.remove('over'))});
 main.addEventListener('dragover',e=>{const d=drag&&e.target.closest('.hday');$$('.hday.over').forEach(x=>x!==d&&x.classList.remove('over'));if(d){e.preventDefault();d.classList.add('over')}});
-main.addEventListener('drop',async e=>{const d=drag&&e.target.closest('.hday'),k=drag;if(!d)return;e.preventDefault();drag='';d.classList.remove('over');try{const g=group(k);if(g.d!==d.dataset.day){await setDates(g.l.map(x=>x.t),g.done,d.dataset.day);toast('התאריך נשמר')}shut();redraw()}catch(x){toast(x.message,true)}});
+main.addEventListener('drop',async e=>{const d=drag&&e.target.closest('.hday'),k=drag;if(!d)return;e.preventDefault();drag='';d.classList.remove('over');try{const g=group(k);if(g.d!==d.dataset.day){if(!await setDates(g.l.map(x=>x.t),g.done,d.dataset.day))return;toast('התאריך נשמר')}shut();redraw()}catch(x){toast(x.message,true)}});
 return a=>a==='cal'?cal():dash()};

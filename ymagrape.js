@@ -28,7 +28,7 @@ async function save(t,v){const r=await run(db.from('yg_tasks').update(v).eq('id'
 const toggle=id=>{const t=tasks.find(x=>x.id===id);return save(t,t.done?{done:false,done_on:null}:{done:true})};
 
 // One date per job: the planned date while it waits, the date it was done once it is done
-const shown=t=>t.done?t.done_on||t.due_on:t.due_on,setDate=(t,d)=>save(t,t.done?d?{done_on:d}:{done_on:null,due_on:null}:{due_on:d});
+const shown=t=>t.done?t.done_on||t.due_on:t.due_on,setDate=async(t,d)=>{if(!await ymaDate.ask({sub:plots.find(p=>p.id===t.plot_id)?.name,name:t.title||jobs.find(j=>j.id===t.job_id)?.name,from:shown(t),to:d})){ymaDate.say();return false}await save(t,t.done?d?{done_on:d}:{done_on:null,due_on:null}:{due_on:d});return true}; // false: not confirmed
 
 const V={
 home(a){home(a)},
@@ -44,7 +44,7 @@ function list(k,t,data,cols,row,add){const E=can(k,'e'),X=can(k,'d');main.innerH
 // ---- Forms: [name, label, type, required, options]
 const FORM={yg_crew:{table:'yg_works',name:'צוות',f:[['lead_id','ראש צוות','select',1,[['','בחירת עובד']]]]}};
 const NUM={number:' min="0" max="999"',int:' min="1" step="1"',dec:' min="0" step="any"'};
-function form(title,f,v,onSave,onDel,m={}){dlg.innerHTML=`<h2>${title}</h2><form${m.grid?' class="fg"':''}>${m.html||''}${f.map(([n,l,t,q,o,mx])=>`<label>${l}${t==='select'?`<select name="${n}"${q?' required':''}>${o.map(([k,x])=>`<option value="${k}"${String(v[n]??o[0][0])===k?' selected':''}>${x}</option>`).join('')}</select>`:`<input name="${n}" type="${NUM[t]?'number':t==='list'?'text':t}"${q?' required':''}${NUM[t]||(t==='date'?'':` maxlength="${mx||(n==='note'?500:n==='duration'?60:n==='crew'?80:120)}"`)}${t==='list'?` list="dl_${n}" autocomplete="off"`:''} value="${esc(v[n]??'')}">${t==='list'?`<datalist id="dl_${n}">${o.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:''}`}</label>`).join('')}${m.after||''}<div class="row full"><button>שמירה</button><button type="button" class="sec" data-x>ביטול</button>${onDel?'<button type="button" class="sec" data-del>מחיקה</button>':''}</div></form>`;
+function form(title,f,v,onSave,onDel,m={}){dlg.innerHTML=`<h2>${title}</h2><form${m.grid?' class="fg"':''}${v.id?' data-ed':''}>${m.html||''}${f.map(([n,l,t,q,o,mx])=>`<label>${l}${t==='select'?`<select name="${n}"${q?' required':''}>${o.map(([k,x])=>`<option value="${k}"${String(v[n]??o[0][0])===k?' selected':''}>${x}</option>`).join('')}</select>`:`<input name="${n}" type="${NUM[t]?'number':t==='list'?'text':t}"${q?' required':''}${NUM[t]||(t==='date'?'':` maxlength="${mx||(n==='note'?500:n==='duration'?60:n==='crew'?80:120)}"`)}${t==='list'?` list="dl_${n}" autocomplete="off"`:''} value="${esc(v[n]??'')}">${t==='list'?`<datalist id="dl_${n}">${o.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:''}`}</label>`).join('')}${m.after||''}<div class="row full"><button>שמירה</button><button type="button" class="sec" data-x>ביטול</button>${onDel?'<button type="button" class="sec" data-del>מחיקה</button>':''}</div></form>`;
  const F=$('form',dlg),b=$('button:not([type])',F);$('[data-x]',dlg).onclick=()=>dlg.close();
  F.onsubmit=busy(b,async()=>{const o={};f.forEach(([n,,t])=>{const x=F.elements[n].value.trim();o[n]=n==='done'?x==='true':NUM[t]?(x===''?null:Number(x)):x||null});if(o.date_from&&o.date_to&&o.date_to<o.date_from)throw new Error('תאריך הסיום לפני תאריך ההתחלה');await onSave(o);dlg.close();toast('נשמר');route()});
  const d=$('[data-del]',dlg);if(d)d.onclick=busy(d,async()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent='למחוק? לחצו שוב';return}await onDel();dlg.close();toast('נמחק');route()});if(m.init)m.init(F);dlg.showModal()}
@@ -70,7 +70,7 @@ main.onclick=async e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
 
 main.addEventListener('change',async e=>{const c=e.target,d=c.dataset,id=d.st||d.date||d.dose,t=id&&tasks.find(x=>x.id===id);if(!t)return;
  if(d.date&&c.validity.badInput||d.date&&c.value&&!c.validity.valid)return; // a year still being typed
- try{if(d.st){if(t.done!==(c.value==='1'))await toggle(id);const y=scrollY;route();scrollTo(0,y);$(`[data-st="${id}"]`)?.focus({preventScroll:true})}else if(d.date){if((shown(t)||'')===c.value)return;await setDate(t,c.value||null)}else{const v=c.value.trim();if(v===(t.dose||''))return;await save(t,{dose:v||null})}toast('נשמר')}
+ try{if(d.st){if(t.done!==(c.value==='1'))await toggle(id);const y=scrollY;route();scrollTo(0,y);$(`[data-st="${id}"]`)?.focus({preventScroll:true})}else if(d.date){if((shown(t)||'')===c.value)return;if(!await setDate(t,c.value||null)){c.value=shown(t)||'';return}}else{const v=c.value.trim();if(v===(t.dose||''))return;await save(t,{dose:v||null})}toast('נשמר')}
  catch(x){toast(x.message,true);if(d.st)c.value=t.done?'1':'0';else c.value=d.date?shown(t)||'':t.dose||''}});
 
 const pack=window.ygPack({$,$$,esc,run,db,can,head,chip,toast,busy,form,main,dlg,route:()=>route(),season:()=>SEASON,plots:()=>plots,tasks:()=>tasks,me:()=>me});Object.assign(V,pack.V);

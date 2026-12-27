@@ -39,13 +39,13 @@ function cal(){const T=all(),t0=today(),e=E();if(!ym)ym=t0.slice(0,7);const P=X.
 const get=id=>{const t=X.tasks().find(x=>x.id===id);if(!t)throw new Error('העבודה כבר לא קיימת. רעננו את המסך.');return t};
 // Redraw without losing the place on the page
 const redraw=f=>{const y=scrollY;route();scrollTo(0,y);if(f)$(f)?.focus({preventScroll:true})};
-const put=async(id,d)=>{const t=get(id);if(day(t)===d)return;await setDate(t,d);pick='';toast(d?'התאריך נשמר':'התאריך הוסר')};
+const put=async(id,d)=>{const t=get(id);if(day(t)===d)return;if(!await setDate(t,d))return false;pick='';toast(d?'התאריך נשמר':'התאריך הוסר')};
 const flip=async id=>{const t=get(id);await save(t,t.done?{done:false,done_on:null}:{done:true});toast(t.done?'סומן שבוצע':'הסימון בוטל')};
 const A={async done(id){await flip(id);redraw()},week(d){ym=d.slice(0,7);pick=open='';location.hash='#home/cal'},
  mv(n){if(n==='0')ym=today().slice(0,7);else{const [y,m]=ym.split('-').map(Number);ym=new Date(Date.UTC(y,m-1+ +n,1)).toISOString().slice(0,7)}open='';redraw(`[data-h=mv][data-id="${n}"]`)},
- print(){window.print()},pick(id){pick=pick===id?'':id;open='';redraw(`[data-h=pick][data-id="${id}"]`)},async put(d){await put(pick,d);redraw()},
+ print(){window.print()},pick(id){pick=pick===id?'':id;open='';redraw(`[data-h=pick][data-id="${id}"]`)},async put(d){if(await put(pick,d)!==false)redraw()},
  open(id){open=id;pick='';redraw('#hd');$('#hsel')?.scrollIntoView({block:'center'})},close(){open='';redraw()},
- async date(){const v=$('#hd').value;if(!v)throw new Error('צריך לבחור תאריך');await put(open,v);ym=v.slice(0,7);open='';redraw()},async clear(){await put(open,null);open='';redraw()},async tog(){await flip(open);redraw('[data-h=tog]')}};
+ async date(){const v=$('#hd').value;if(!v)throw new Error('צריך לבחור תאריך');if(await put(open,v)===false)return;ym=v.slice(0,7);open='';redraw()},async clear(){if(await put(open,null)===false)return;open='';redraw()},async tog(){await flip(open);redraw('[data-h=tog]')}};
 main.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b&&!b.disabled)busy(b,()=>A[b.dataset.h](b.dataset.id))()});
 main.addEventListener('dragstart',e=>{const b=e.target.closest?.('.hev,.hj');if(!b)return;drag=b.dataset.id;e.dataTransfer.setData('text/plain',drag);e.dataTransfer.effectAllowed='move'});
 main.addEventListener('dragend',()=>{drag='';$$('.hday.over').forEach(x=>x.classList.remove('over'))});
