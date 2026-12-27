@@ -27,7 +27,7 @@ const sure=b=>{if(b.dataset.sure)return true;const t=b.innerHTML;b.dataset.sure=
 A.clear=()=>{F={};route()};
 A.print=()=>window.print();
 const lib=(src,test,w=window)=>test()?Promise.resolve():new Promise((ok,no)=>{const s=w.document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/'+src;s.onload=ok;s.onerror=()=>no(new Error('אין חיבור לאינטרנט. נסו שוב.'));w.document.head.append(s)});
-A.xlsx=async()=>{await lib('xlsx@0.18.5/dist/xlsx.mini.min.js',()=>window.XLSX);const tr=window.ymaTr||(s=>s),[name,cols,rows]=sheet,ws=XLSX.utils.aoa_to_sheet([cols.map(tr),...rows]),wb=XLSX.utils.book_new();ws['!cols']=cols.map(()=>({wch:16}));wb.Workbook={Views:[{RTL:document.documentElement.dir==='rtl'}]};XLSX.utils.book_append_sheet(wb,ws,'YmaGrape');XLSX.writeFile(wb,'YmaGrape-'+name+'.xlsx')};
+A.xlsx=async()=>{await lib('xlsx@0.18.5/dist/xlsx.mini.min.js',()=>window.XLSX);const tr=window.ymaTr||(s=>s),[name,cols,rows]=sheet,ws=XLSX.utils.aoa_to_sheet([cols.map(tr),...rows.map(r=>r.map(c=>typeof c==='string'?tr(c):c))]),wb=XLSX.utils.book_new();ws['!cols']=cols.map(()=>({wch:16}));wb.Workbook={Views:[{RTL:document.documentElement.dir==='rtl'}]};XLSX.utils.book_append_sheet(wb,ws,'YmaGrape');XLSX.writeFile(wb,'YmaGrape-'+name+'.xlsx')};
 // One way to add, change and delete a row
 async function put(t,id,o,arr){const r=await run((id?db.from(t).update(o).eq('id',id):db.from(t).insert(o)).select());if(!r.length)throw new Error('אין לך הרשאה לפעולה הזאת');await load()}
 async function del(t,id,b){if(!sure(b))return;const r=await run(db.from(t).delete().eq('id',id).select('id'));if(!r.length)throw new Error('אין לך הרשאה לפעולה הזאת');await load();toast('נמחק');route()}
@@ -65,6 +65,6 @@ const S=window.ymaSeason({app:'ymagrape',name:'YmaGrape',file:'YmaGrape',ink:'va
 
 // ---- Settings
 V.set=sub=>{if(S.sub(sub)&&S.can(sub))return S.open(sub);const adm=X.me().role==='admin',tile=(a,t,s,id='')=>`<button type="button" class="tile" data-a="${a}" data-id="${id}"><b>${t}</b><span>${s}</span></button>`;
- screen('set',head('הגדרות','רק ההגדרות של YmaGrape')+`<div class="tiles">${S.tiles(season()).map(([k,t,x])=>tile('go',t,x,k)).join('')}${adm?tile('perms','ניהול הרשאות','מה כל עובד רואה ועורך'):''}${tile('allset','מעבר לכל ההגדרות','ההגדרות של כל היישומים')}</div>`)};
+ screen('set',head('הגדרות','רק ההגדרות של YmaGrape')+`<div class="tiles">${S.tiles(season()).map(([k,t,x])=>tile('go',t,x,k)).join('')}${adm?tile('perms','ניהול הרשאות','מה כל עובד רואה ועורך'):''}${window.ymaWords?.tile()||''}${tile('allset','מעבר לכל ההגדרות','ההגדרות של כל היישומים')}</div>`)};
 A.go=id=>{location.hash='#set/'+id};A.perms=()=>window.ymaPerms.open(db);A.allset=()=>{try{sessionStorage.setItem('ymaOpen','all')}catch{}location.href='/'};
 return {V,load,NEED:{irr:['yg_irr','v'],data:['yg_data','v'],set:['yg_home','v']},D}};

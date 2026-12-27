@@ -142,8 +142,11 @@ let notes=null;async function bellTab(v,t){const my=++seq,show=()=>{v.innerHTML=
  const r=await call('yt_notes',{p_token:tok});if(my!==seq||tab!=='b')return;if(r.error==='auth'){out();return draw()}if(r.error){err=r.error;v.innerHTML=title(t.bl,esc(st.name))+E();err='';return bindLang()}notes=r.rows;st.bell=0;show()}
 function bindLang(){app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(busy)return;tab='b';notes=null;err=okm='';draw();scrollTo(0,0)});app.querySelectorAll('[data-bp]').forEach(b=>b.onclick=approve);app.querySelectorAll('[data-later]').forEach(b=>b.onclick=()=>{set('yt_later',String(Date.now()+3*864e5));draw()});
  const l=app.querySelector('#lg');if(l)l.onchange=()=>{lang=l.value;set(lk,lang);draw()}}
-const draw0=draw;draw=function(){draw0();bindLang()};
-async function load(){if(!tok){draw();return home()};err='';if(tok){st=null;draw();const [s]=await Promise.all([call('yt_state',{p_token:tok}),jobsLoad()]);if(!tok)return;take(s);if(lead())tab='t'}draw();if(st&&!st.ro){let a;try{a=sessionStorage.getItem('yt_ask');sessionStorage.removeItem('yt_ask')}catch{}if(a){gp='ask';allow()}else warm()}if(st&&bpNow()==='ok')register().catch(()=>{})}
+// Names typed by the managers (plots, jobs, places) in the language of the worker. An option keeps its id as the value.
+let WD=null;async function wordsLoad(){const r=await call('yt_words',{p_token:tok});if(r.w)WD=new Map(r.w.map(x=>[x[0],x]))}
+function typed(){if(!WD)return;const i={he:1,en:2,th:3}[lang],own=st?.name,get=k=>{const x=WD.get(k);return x&&x[i]};const w=document.createTreeWalker(document.getElementById('view'),4);while(w.nextNode()){const n=w.currentNode,k=n.nodeValue.trim();if(!k||n.parentNode.nodeName==='TEXTAREA')continue;const t=get(k);if(t)n.nodeValue=n.nodeValue.replace(k,()=>t);else if(own&&k.endsWith(own)&&get(own))n.nodeValue=n.nodeValue.replace(own,()=>get(own))}}
+const draw0=draw;draw=function(){draw0();typed();bindLang()};
+async function load(){if(!tok){draw();return home()};err='';if(tok){st=null;draw();const [s]=await Promise.all([call('yt_state',{p_token:tok}),jobsLoad(),wordsLoad()]);if(!tok)return;take(s);if(lead())tab='t'}draw();if(st&&!st.ro){let a;try{a=sessionStorage.getItem('yt_ask');sessionStorage.removeItem('yt_ask')}catch{}if(a){gp='ask';allow()}else warm()}if(st&&bpNow()==='ok')register().catch(()=>{})}
 document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&tok&&!busy&&st&&(tab==='c'||tab==='b'||tab==='t')){const [s]=await Promise.all([call('yt_state',{p_token:tok}),jobsLoad()]);if(busy)return;take(s);months={};notes=null;if(!busy&&(tab==='c'||tab==='b'||tab==='t')){draw();if(st&&!st.ro&&tab==='c')warm()}}});
 load();
 })();

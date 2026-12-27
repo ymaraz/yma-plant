@@ -179,7 +179,7 @@ V.lists=async()=>{const A=can('yt_lists','a'),E=can('yt_lists','e'),T=[['yt_reas
 
 // ---- Settings: one screen for all apps, plus this app's own part
 V.settings=async(my,sub)=>{const adm=me.role==='admin',list=window.ymaPerms.own(me,'ymatime');
- main.innerHTML=head('הגדרות','רק ההגדרות של YmaTime','<button class="sec" data-go="all">מעבר לכל ההגדרות</button>')+(list.length?`<div class="tiles">${list.map(([id,t,s,,scr])=>`<button class="tile" data-go="${scr?'#'+id:id}"><b>${t}</b><span>${s}</span></button>`).join('')}</div>`:'<div class="card empty">אין לך הגדרות ביישום הזה.</div>');
+ main.innerHTML=head('הגדרות','רק ההגדרות של YmaTime','<button class="sec" data-go="all">מעבר לכל ההגדרות</button>')+(list.length?`<div class="tiles">${list.map(([id,t,s,,scr])=>`<button class="tile" data-go="${scr?'#'+id:id}"><b>${t}</b><span>${s}</span></button>`).join('')}${window.ymaWords?.tile()||''}</div>`:'<div class="card empty">אין לך הגדרות ביישום הזה.</div>');
  // #settings/lock and #settings/alerts: opened from the settings of all apps
  if(sub){history.replaceState(null,'','#settings');if(adm&&(sub==='lock'||sub==='alerts'))await (sub==='lock'?lock():alerts())}
  main.onclick=async e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g[0]==='#')location.hash=g;else if(g==='all'){try{sessionStorage.setItem('ymaOpen','all');sessionStorage.setItem('ymaFrom','ymatime')}catch{}location.href='/'}else try{await (g==='lock'?lock():alerts())}catch(x){toast(x.message,true)}}};
