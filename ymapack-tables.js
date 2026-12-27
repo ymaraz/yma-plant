@@ -6,13 +6,14 @@ const norm=s=>String(s??'').trim().toLowerCase(),nf3=v=>num(v).toLocaleString('h
 const KINDS=['תחתית','מאסטר','מכסה','מדבקה','משטח','ארגז'],DEST=['שוק מקומי','יצוא','אחסנה זמנית'],SQ={size:'גודל',quality:'איכות',both:'גודל ואיכות'},ORG=x=>x.organic?'אורגני':'קונבנציונלי',sqOf=u=>u.ks.length>1?'both':u.ks[0],ST='פעיל / לא פעיל',st=x=>x.active!==false?'פעיל':'לא פעיל';
 const o_=(a,b)=>(b!=null?[['',b]]:[]).concat(a.map(x=>[x,x])),AF=['active',ST,'select',0,[['true','פעיל'],['false','לא פעיל']]],PF=[['phone','טלפון','text',0,null,40],['email','מייל','email',0,null,120],['contact_name','איש קשר','text'],['address','כתובת','text']],NT=['notes','הערה','text'],LF=n=>[['code','קוד','cod'],['name',n,'text',1,null,80],['info','תאור מורחב','text',0,null,300]],PK=['product_kind','סוג מוצר','select',0,o_(KINDS,'לא נבחר')],MIN=['min_stock','מינימום במלאי','dec'];
 // Tables shared by all crops
-const SH={customers:'customers',fridge:'pk_fridges',item:'pk_items',supplier:'pk_suppliers'};
+const SH={customers:'customers',fridge:'pk_fridges',item:'pk_items',supplier:'pk_suppliers',marketer:'pk_marketers'};
 // Lines made of several rows, and the lists they come from
 const MG={growers:['growers'],pack:['pack'],size:['size','quality']};
 // Title, form fields
 const T={
  growers:['טבלת מגדלים',()=>[['code','קוד','text',0,null,20],['name','שם המגדל','text',1,null,80],['organic','סוג גידול','select',1,[['false','קונבנציונלי'],['true','אורגני']]],...PF,NT,AF]],
- customers:['טבלת לקוחות',()=>[['code','קוד','cod'],['name','שם לקוח','text',1,null,120],['destination','יעד','select',0,o_(DEST,'ללא')],['agent','משווק','list',0,uniq(D.customers.map(x=>x.agent)),80],['linked_customer','לקוח מקושר','list',0,D.customers.map(x=>x.name),120],['customer_group','קבוצה','text',0,null,80],...PF,['tax_id','ח.פ. / ע.מ.','text'],NT,AF]],
+ customers:['טבלת לקוחות',()=>[['code','קוד','cod'],['name','שם לקוח','text',1,null,120],['destination','יעד','select',0,o_(DEST,'ללא')],['agent','משווק','list',0,uniq([...D.lists.marketer.filter(x=>x.active).map(x=>x.name),...D.customers.map(x=>x.agent)]),80],['linked_customer','לקוח מקושר','list',0,D.customers.map(x=>x.name),120],['customer_group','קבוצה','text',0,null,80],...PF,['tax_id','ח.פ. / ע.מ.','text'],NT,AF]],
+ marketer:['טבלת משווקים',()=>[['code','קוד','int'],['name','שם משווק','text',1,null,80],['phone','טלפון','text',0,null,40],['email','מייל','email',0,null,120],NT,AF]],
  supplier:['טבלת ספקים',()=>[['code','מספר כרטיס','int'],['name','שם ספק','text',1,null,80],['town','ישוב','text',0,null,80],['phone','טלפון','text',0,null,40],['mobile','טלפון נייד','text',0,null,40],['email','מייל','email',0,null,120],NT,AF]],
  variety:['טבלת תוצרת / זנים',()=>[...LF('זן'),AF]],
  size:['טבלת גדלים ואיכויות',()=>[...LF('שם').slice(0,2),['sq','סוג','select',1,Object.entries(SQ)],LF('')[2],AF]],
@@ -20,7 +21,7 @@ const T={
  pack:['טבלת אריזות',()=>[...LF('תאור').slice(0,2),PK,['fill_kg','משקל פרי בתחתית (ק״ג)','dec'],['tare_kg','משקל ריק (ק״ג)','dec'],['per_pallet','כמות למשטח שלם','int'],MIN,LF('')[2],AF]],
  item:['טבלת פריטים נלווים',()=>[...LF('שם').slice(0,2),PK,LF('')[2],MIN,AF]],
  fridge:['טבלת מקררים',()=>[...LF('שם'),AF]],transit:['טבלת טרנזיט',()=>[...LF('תאור'),AF]]};
-const NOTE={customers:'רשימה אחת לכל היישומים. שינוי או מחיקה כאן משנים גם ב-YmaWatermelon וב-YmaGrape.',item:'מכסים, מדבקות, מאסטרים ועוד. בכרטיס האריזה קובעים כמה מהם יורד עם כל ארגז.',fridge:'מכאן מגיעים שמות המקררים',pack:'משקל ריק, כמות למשטח שלם ומינימום ממלאים ומחשבים לבד במשטח ובמלאי.',size:'בכל שורה בוחרים אם היא גודל, איכות או שניהם יחד. שורה שהיא שניהם מופיעה גם בבחירת הגודל וגם בבחירת האיכות.',variety:'כל שורה שייכת לגידול אחד, ומופיעה בבחירות רק בגידול הזה.'};
+const NOTE={marketer:'הקוד משמש לבחירת המשווק בתעודת המשלוח. שינוי שם כאן משנה אותו גם אצל הלקוחות.',customers:'רשימה אחת לכל היישומים. שינוי או מחיקה כאן משנים גם ב-YmaWatermelon וב-YmaGrape.',item:'מכסים, מדבקות, מאסטרים ועוד. בכרטיס האריזה קובעים כמה מהם יורד עם כל ארגז.',fridge:'מכאן מגיעים שמות המקררים',pack:'משקל ריק, כמות למשטח שלם ומינימום ממלאים ומחשבים לבד במשטח ובמלאי.',size:'בכל שורה בוחרים אם היא גודל, איכות או שניהם יחד. שורה שהיא שניהם מופיעה גם בבחירת הגודל וגם בבחירת האיכות.',variety:'כל שורה שייכת לגידול אחד, ומופיעה בבחירות רק בגידול הזה.'};
 const cs=x=>`<span class="crs">${x.cs.map(cr).join(' ')}</span>`,act_=x=>x.active!==false?chip('פעיל','g'):chip('לא פעיל','y'),B=v=>`<b>${K(v)}</b>`;
 const pick=(x,n,v,O,ok)=>ok?`<select data-${n}="${esc(x.id)}" aria-label="${esc(x.name)}">${O.map(([k,t])=>`<option value="${esc(k)}"${k===(v||'')?' selected':''}>${esc(t)}</option>`).join('')}</select>`:esc(O.find(o=>o[0]===(v||''))?.[1]||'');
 const f_=(l,n,h)=>[l,x=>x[n]??'',h||(x=>K(x[n]))],STC=[ST,st,act_],KD=[ 'סוג מוצר',x=>x.product_kind||'',x=>pick(x,'pk',x.product_kind,o_(KINDS,'לבחור'),may(x,'e'))],CROP=['גידול',x=>NAME[x.c],x=>cr(x.c)];
@@ -28,6 +29,7 @@ const f_=(l,n,h)=>[l,x=>x[n]??'',h||(x=>K(x[n]))],STC=[ST,st,act_],KD=[ 'סוג 
 const COL={
  growers:[f_('קוד','codes'),f_('שם המגדל','name',x=>B(x.name)),['סוג גידול',ORG,x=>x.organic?chip('אורגני','g'):'קונבנציונלי'],['מקושר לגידול',x=>x.cs.map(c=>NAME[c]).join(', '),cs],f_('טלפון','phone'),f_('מייל','email'),STC],
  customers:[f_('קוד','code'),f_('שם לקוח','name',x=>B(x.name)),f_('יעד','destination',x=>esc(x.destination||'')),f_('משווק','agent'),f_('לקוח מקושר','linked_customer'),f_('קבוצה','customer_group'),f_('טלפון','phone'),f_('מייל','email'),STC],
+ marketer:[f_('קוד','code'),f_('שם משווק','name',x=>B(x.name)),f_('טלפון','phone'),f_('מייל','email'),STC],
  supplier:[f_('מספר כרטיס','code'),f_('שם ספק','name',x=>B(x.name)),f_('ישוב','town'),f_('טלפון','phone'),f_('טלפון נייד','mobile'),f_('מייל','email'),STC],
  size:[CROP,f_('קוד','codes'),f_('שם','name',x=>B(x.name)),['סוג',x=>SQ[sqOf(x)],x=>pick(x,'sq',sqOf(x),Object.entries(SQ),may(x,'e')&&can('size','a',x.c)&&can('quality','a',x.c))],f_('תאור מורחב','info'),STC],
  pack:[['סוג גידול',x=>x.cs.map(c=>NAME[c]).join(', '),cs],f_('קוד','codes'),f_('תאור','name',x=>B(x.name)),KD,f_('משקל פרי בתחתית (ק״ג)','fill_kg'),f_('משקל ריק (ק״ג)','tare_kg'),f_('כמות למשטח שלם','per_pallet'),['יורד יחד עם כל ארגז',x=>IT(x).map(i=>i.join(' ')).join(', '),x=>IT(x).map(([n,q])=>K(n)+' '+nf3(q)).join(', ')],STC],

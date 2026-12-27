@@ -1,5 +1,29 @@
 // Packing house texts for the site's translator (i18n.js), added to those of YmaGrape: Hebrew|English|Thai
-(function(){const D=window.YMA_DICT||(window.YMA_DICT={});`סגירת החלונית|Close the window|ปิดหน้าต่าง
+(function(){const D=window.YMA_DICT||(window.YMA_DICT={});`מקלידים קוד לקוח וקוד משווק, ו-Enter עובר לשדה הבא.|Type a customer code and a marketer code; Enter moves to the next field.|พิมพ์รหัสลูกค้าและรหัสผู้จัดจำหน่าย กด Enter ไปช่องถัดไป
+בחירת משטחים|Choose pallets|เลือกพาเลท
+המשטחים בתעודה|Pallets in the note|พาเลทในใบ
+לחיצה על משטח מעבירה אותו לצד השני.|Press a pallet to move it to the other side.|กดพาเลทเพื่อย้ายไปอีกฝั่ง
+נבחרו לתעודה|Chosen for the note|เลือกไว้ในใบ
+החזרת הכול|Return all|คืนทั้งหมด
+בחירת הכול|Choose all|เลือกทั้งหมด
+החזרה|Return|คืน
+אישור הבחירה|Confirm the choice|ยืนยันการเลือก
+עוד לא נבחרו משטחים|No pallets chosen yet|ยังไม่ได้เลือกพาเลท
+כל המשטחים נבחרו|All pallets are chosen|เลือกพาเลททั้งหมดแล้ว
+לא נמצא משטח זמין עם המספר הזה|No available pallet with this number|ไม่พบพาเลทที่พร้อมด้วยหมายเลขนี้
+המשטח כבר נבחר|This pallet is already chosen|เลือกพาเลทนี้แล้ว
+אין משטחים זמינים. קודם פותחים משטח במסך|No pallets available. First open a pallet in|ไม่มีพาเลทที่พร้อม เปิดพาเลทก่อนที่
+אין משטחים זמינים. צריך לפתוח קודם תעודת משטח.|No pallets available. A pallet note has to be opened first.|ไม่มีพาเลทที่พร้อม ต้องเปิดใบพาเลทก่อน
+קוד לקוח|Customer code|รหัสลูกค้า
+קוד משווק|Marketer code|รหัสผู้จัดจำหน่าย
+אין קוד כזה: לקוח|No such code: customer|ไม่มีรหัสนี้: ลูกค้า
+אין קוד כזה: משווק|No such code: marketer|ไม่มีรหัสนี้: ผู้จัดจำหน่าย
+חסר לקוח|A customer is missing|ยังไม่ได้ระบุลูกค้า
+טבלת משווקים|Marketers table|ตารางผู้จัดจำหน่าย
+שם משווק|Marketer name|ชื่อผู้จัดจำหน่าย
+הקוד משמש לבחירת המשווק בתעודת המשלוח. שינוי שם כאן משנה אותו גם אצל הלקוחות.|The code is used to choose the marketer in the delivery note. A new name here also changes at the customers.|ใช้รหัสเลือกผู้จัดจำหน่ายในใบส่งของ เปลี่ยนชื่อที่นี่จะเปลี่ยนที่ลูกค้าด้วย
+טבלאות מקררים, פריטים נלווים, ספקים ומשווקים|Cold rooms, extra items, suppliers and marketers tables|ตารางห้องเย็น ของเสริม ซัพพลายเออร์ และผู้จัดจำหน่าย
+סגירת החלונית|Close the window|ปิดหน้าต่าง
 מה שרשמת עוד לא נשמר. לסגור בכל זאת?|What you typed is not saved yet. Close anyway?|สิ่งที่พิมพ์ยังไม่ได้บันทึก ปิดเลยหรือไม่?
 סגירה בלי שמירה|Close without saving|ปิดโดยไม่บันทึก
 חזרה לתעודה|Back to the note|กลับไปที่ใบ
@@ -481,4 +505,4 @@
 עוד לא מוין|Not sorted yet|ยังไม่ได้คัด
 כמות משטחים|Number of pallets|จำนวนพาเลท
 מאיזו חלקה או קבלה|From which plot or receipt|จากแปลงหรือใบรับไหน`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});
-window.YMA_PAT=(window.YMA_PAT||[]).concat([[/^משטח (.+) נשמר$/g,['Pallet $1 was saved','บันทึกพาเลท $1 แล้ว']],[/^שורה (\d+)$/g,['Line $1','แถว $1']],[/^נבחרו (\d+) מתוך (\d+)$/g,['$1 of $2 chosen','เลือก $1 จาก $2']],[/^אושרו (\d+)$/g,['$1 confirmed','ยืนยัน $1']],[/^משטח (\S+) סומן$/g,['Pallet $1 marked','เลือกพาเลท $1 แล้ว']],[/תעודת מיון (\d+) נשמרה/g,['Sorting note $1 was saved','บันทึกใบคัด $1 แล้ว']],[/תעודת מיון (\d+)/g,['Sorting note $1','ใบคัด $1']],[/תעודת כניסה (\d+) נשמרה/g,['Entry note $1 was saved','บันทึกใบรับเข้า $1 แล้ว']],[/תעודת כניסה (\d+)/g,['Entry note $1','ใบรับเข้า $1']],[/^תעודה (\d+)$/g,['Note $1','ใบ $1']],[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();
+window.YMA_PAT=(window.YMA_PAT||[]).concat([[/^עריכת תעודת משלוח (\d+)$/g,['Edit delivery note $1','แก้ไขใบส่งของ $1']],[/^נבחרו לתעודה \((\d+)\)$/g,['Chosen for the note ($1)','เลือกไว้ในใบ ($1)']],[/^משטחים זמינים \((\d+)\)$/g,['Available pallets ($1)','พาเลทที่พร้อม ($1)']],[/^(\d+) זמינים · (\d+) נבחרו$/g,['$1 available · $2 chosen','พร้อม $1 · เลือก $2']],[/^([\d,]+) משטחים · ([\d,]+) אריזות · ([\d.,]+) ק״ג$/g,['$1 pallets · $2 packages · $3 kg','$1 พาเลท · $2 บรรจุภัณฑ์ · $3 กก.']],[/^([\d,]+) אריזות · ([\d.,]+) ק״ג$/g,['$1 packages · $2 kg','$1 บรรจุภัณฑ์ · $2 กก.']],[/^(?:בחירת|החזרת|הסרת) משטח (.+)$/g,['Pallet $1','พาเลท $1']],[/^משטח (.+) נשמר$/g,['Pallet $1 was saved','บันทึกพาเลท $1 แล้ว']],[/^שורה (\d+)$/g,['Line $1','แถว $1']],[/^נבחרו (\d+) מתוך (\d+)$/g,['$1 of $2 chosen','เลือก $1 จาก $2']],[/^אושרו (\d+)$/g,['$1 confirmed','ยืนยัน $1']],[/^משטח (\S+) סומן$/g,['Pallet $1 marked','เลือกพาเลท $1 แล้ว']],[/תעודת מיון (\d+) נשמרה/g,['Sorting note $1 was saved','บันทึกใบคัด $1 แล้ว']],[/תעודת מיון (\d+)/g,['Sorting note $1','ใบคัด $1']],[/תעודת כניסה (\d+) נשמרה/g,['Entry note $1 was saved','บันทึกใบรับเข้า $1 แล้ว']],[/תעודת כניסה (\d+)/g,['Entry note $1','ใบรับเข้า $1']],[/^תעודה (\d+)$/g,['Note $1','ใบ $1']],[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();
