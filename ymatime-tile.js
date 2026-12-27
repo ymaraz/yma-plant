@@ -68,8 +68,10 @@ addEventListener('load',()=>{noPacking();settings();back();
   // Someone with no settings of this app's own gets the shared ones
   if(u&&t==='settings'&&!all){const o=document.getElementById('setPackUsers');if(!o||o.hidden||u.realRole)setAll(true)}return r};
  // A screen asked for by another app
- const iv=setInterval(()=>{if(!ready()||document.getElementById('app').classList.contains('hidden'))return;clearInterval(iv);firstLogin();let go;try{go=sessionStorage.getItem('ymaOpen');sessionStorage.removeItem('ymaOpen')}catch(e){}
-  let mine;try{mine=sessionStorage.getItem('ymaMine');sessionStorage.removeItem('ymaMine')}catch(e){}if(mine&&OWN[mine]&&me().role==='worker'){tab('portal');OWN[mine](document.querySelector('[data-app-tile='+mine+'] small'));return}
+ const iv=setInterval(()=>{if(!ready()||document.getElementById('app').classList.contains('hidden'))return;clearInterval(iv);let bye;try{bye=sessionStorage.getItem('ymaOut');sessionStorage.removeItem('ymaOut')}catch(e){}if(bye)return document.getElementById('logout')?.click();firstLogin();let go;try{go=sessionStorage.getItem('ymaOpen');sessionStorage.removeItem('ymaOpen')}catch(e){}
+  let mine;try{mine=sessionStorage.getItem('ymaMine');sessionStorage.removeItem('ymaMine')}catch(e){}
+  // A worker whose only app is YmaTime goes straight into it
+  const W=me(),just=W.role==='worker'&&!W.realRole&&ymaPerms.APPS.filter(a=>ymaPerms.visible(W,a.key)).map(a=>a.key).join()==='ymatime'&&!ymaPerms.extra(W,'ymatime');try{just?sessionStorage.setItem('ymaOnly','1'):sessionStorage.removeItem('ymaOnly')}catch(e){}if(just&&!go)mine='ymatime';if(mine&&OWN[mine]&&me().role==='worker'){tab('portal');OWN[mine](document.querySelector('[data-app-tile='+mine+'] small'));return}
   const v=document.querySelector('#app>.tab:not(.hidden)');if(v&&!COMMON.includes(v.id)&&!ymaPerms.visible(me(),'ymawatermelon'))tab('portal');
   if(go==='all'){all=first=true;tab('settings')}else if(go){tab('settings');const b=document.querySelector('[data-settings-go="'+go+'"]');if(b&&!b.hidden)b.click()}},150)});
 })();
