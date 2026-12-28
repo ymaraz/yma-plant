@@ -27,7 +27,7 @@ async function load(){const s=(await run(db.from('yma_seasons').select('season')
  D.orders.sort((a,b)=>a.created_at.localeCompare(b.created_at));D.stock.sort((a,b)=>cmp(a.no,b.no));D.proc.sort((a,b)=>cmp(b.no,a.no));D.frz.sort((a,b)=>b.date_in.localeCompare(a.date_in)||cmp(a.no,b.no));D.priv.sort((a,b)=>a.created_at.localeCompare(b.created_at));D.days.sort((a,b)=>b.day.localeCompare(a.day));D.growers.sort((a,b)=>cmp(a.code||a.name,b.code||b.name))}
 // ---- Pieces of a screen
 const head=(t,s='',b='')=>`<div class="head"><div><h1>${t}</h1>${s?`<div class="mut">${s}</div>`:''}</div><div class="row noprint">${b}</div></div>`;
-const btn=(a,id,t,c='sec sm')=>`<button type="button" class="${c}" data-a="${a}" data-id="${esc(id)}">${t}</button>`,act=(...b)=>`<div class="acts">${b.filter(Boolean).join('')}</div>`;
+const PDF={print:''},btn=(a,id,t,c='sec sm')=>`<button type="button" class="${c}" data-a="${a}" data-id="${esc(id)}"${a in PDF?` data-pdf="${PDF[a]}"`:''}>${t}</button>`,act=(...b)=>`<div class="acts">${b.filter(Boolean).join('')}</div>`;
 // A cell that is {c:class,h:html} colours itself
 const td=c=>c&&c.h!==undefined?`<td class="${c.c}">${c.h}</td>`:`<td>${c??''}</td>`;
 const table=(cols,rows,foot)=>`<div class="scroll"><table class="gt big"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(td).join('')}</tr>`).join('')}</tbody>${foot?`<tfoot><tr>${foot.map(td).join('')}</tr></tfoot>`:''}</table></div>`;
@@ -35,7 +35,7 @@ const none=t=>`<div class="empty">${t}</div>`,OUT='<section class="card" id="out
 let F={},key='',sheet=null; // filters of the open screen, and what the Excel button writes
 const flt=(n,l,type,o)=>`<label>${l}${type==='select'?`<select data-f="${n}">${o.map(([k,t])=>`<option value="${esc(k)}"${k===(F[n]||'')?' selected':''}>${esc(t)}</option>`).join('')}</select>`:`<input data-f="${n}" type="${type}" value="${esc(F[n]||'')}">`}</label>`;
 const range=()=>flt('from','מתאריך','date')+flt('to','עד תאריך','date'),inR=d=>(!F.from||(d||'')>=F.from)&&(!F.to||(d||'')<=F.to);
-const out=()=>`${btn('xlsx','','ייצוא לאקסל')}${btn('print','','הדפסה / שמירה PDF')}`,bar=h=>`<section class="card flt noprint">${h}<div class="acts">${btn('clear','','נקה סינון')}${out()}</div></section>`;
+const out=()=>`${btn('xlsx','','ייצוא לאקסל')}${btn('print','','הדפסה')}`,bar=h=>`<section class="card flt noprint">${h}<div class="acts">${btn('clear','','נקה סינון')}${out()}</div></section>`;
 function screen(k,html,after){if(key!==k){key=k;F={}}main.innerHTML=html();const o=$('#out');if(o&&after)o.innerHTML=after();$$('[data-f]').forEach(e=>e.oninput=()=>{F[e.dataset.f]=e.value;$('#out').innerHTML=after()})}
 const A={},V={};
 document.addEventListener('click',async e=>{const b=e.target.closest('main [data-a]');if(!b||b.disabled)return;await busy(b,()=>A[b.dataset.a](b.dataset.id,b))()});

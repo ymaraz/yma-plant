@@ -16,7 +16,7 @@ const lang=()=>{try{return localStorage.getItem('ymaLang')||'he'}catch{return 'h
 const home=/^\/(index\.html)?$/.test(location.pathname);
 // The main page holds both the start page and YmaWatermelon
 function name(){if(home){const p=D.getElementById('portal');return !p||p.classList.contains('hidden')?'YmaWatermelon':'Y.M.A.RAZ'}const t=(D.title||'').split(/\s[|–-]\s/)[0].trim()||'Y.M.A.RAZ';return OTHER[t]?.[lang()]||t}
-const tone=n=>home?['#9A57A2','#d3a3da']:n==='YmaTime'?['#1d4fa8','#9dc0f5']:null;
+const tone=n=>n==='YmaWatermelon'?['#8c1616','#ffb3ad']:home?['#9A57A2','#d3a3da']:n==='YmaTime'?['#1d4fa8','#9dc0f5']:null;
 const letters=n=>window.Intl?.Segmenter?[...new Intl.Segmenter().segment(n)].map(x=>x.segment):[...n];
 function make(){const n=name(),b=D.createElement('span'),c=tone(n);b.className='ylw'+(n.includes('.')?' dots':'');b.dir=/[\u0590-\u05FF]/.test(n)?'rtl':'ltr';b.setAttribute('role','img');b.setAttribute('aria-label',n);b.setAttribute('data-keep','');b.setAttribute('translate','no');
  if(c)b.style.setProperty('--ylc',D.querySelector('.dark')?c[1]:c[0]);

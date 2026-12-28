@@ -9,11 +9,11 @@ async function all(t,...order){const out=[];for(let i=0;;i+=1000){let q=db.from(
 async function load(){[D.irr,D.plan]=await Promise.all([all('yd_irrigations','-created_at'),all('yd_irr_plan','sort')]);D.irr=D.irr.filter(x=>x.season===season());D.plan=D.plan.filter(x=>x.season===season())}
 const plot=id=>X.plots().find(p=>p.id===id)?.name||'';
 // ---- Pieces of a screen
-const btn=(a,id,t,c='sec sm')=>`<button type="button" class="${c}" data-a="${a}" data-id="${esc(id)}">${t}</button>`;
+const PDF={print:''},btn=(a,id,t,c='sec sm')=>`<button type="button" class="${c}" data-a="${a}" data-id="${esc(id)}"${a in PDF?` data-pdf="${PDF[a]}"`:''}>${t}</button>`;
 const act=(...b)=>`<div class="acts">${b.filter(Boolean).join('')}</div>`;
 const table=(cols,rows,foot)=>`<div class="scroll"><table class="gt"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c??''}</td>`).join('')}</tr>`).join('')}</tbody>${foot?`<tfoot><tr>${foot.map(c=>`<td>${c??''}</td>`).join('')}</tr></tfoot>`:''}</table></div>`;
 const none=t=>`<div class="empty">${t}</div>`,hint=t=>`<p class="mut ht">${t}</p>`;
-const out=()=>`${btn('xlsx','','ייצוא לאקסל')}${btn('print','','הדפסה / שמירה PDF')}`;
+const out=()=>`${btn('xlsx','','ייצוא לאקסל')}${btn('print','','הדפסה')}`;
 let F={},key='',sheet=null; // filters of the open screen, and what the Excel button writes
 const flt=(n,l,type,o)=>`<label>${l}${type==='select'?`<select data-f="${n}">${o.map(([k,t])=>`<option value="${esc(k)}"${k===(F[n]||'')?' selected':''}>${esc(t)}</option>`).join('')}</select>`:`<input data-f="${n}" type="${type}" value="${esc(F[n]||'')}">`}</label>`;
 const range=()=>flt('from','מתאריך','date')+flt('to','עד תאריך','date'),inR=d=>(!F.from||(d||'')>=F.from)&&(!F.to||(d||'')<=F.to);
@@ -45,7 +45,7 @@ A.stageDel=(id,b)=>del('yd_irr_plan',id,b);
 // ---- Data: the same look as in YmaWatermelon (yma-data.css)
 const cards=a=>`<div class="rv-cards">${a.map(([l,v])=>`<div class="rv-card"><span class="muted">${l}</span><b>${v}</b></div>`).join('')}</div>`;
 A.reload=async()=>{await load();route()};
-V.data=()=>screen('data',()=>`<section class="card rv"><h1>נתוני שדה</h1><div class="rv-flt noprint">${range()+flt('p','חלקה','select',[['','הכל'],...X.plots().map(p=>[p.id,p.name])])}</div><div class="rv-actions noprint">${btn('clear','','נקה סינון','sec')}${btn('reload','','רענן נתונים','')}${btn('xlsx','','ייצוא לאקסל','')}${btn('print','','הדפסה / שמירה PDF','')}</div><div id="out"></div></section>`,()=>FIELD());
+V.data=()=>screen('data',()=>`<section class="card rv"><h1>נתוני שדה</h1><div class="rv-flt noprint">${range()+flt('p','חלקה','select',[['','הכל'],...X.plots().map(p=>[p.id,p.name])])}</div><div class="rv-actions noprint">${btn('clear','','נקה סינון','sec')}${btn('reload','','רענן נתונים','')}${btn('xlsx','','ייצוא לאקסל','')}${btn('print','','הדפסה','')}</div><div id="out"></div></section>`,()=>FIELD());
 function FIELD(){const L=X.plots().filter(p=>!F.p||p.id===F.p).map(p=>{const t=X.tasks().filter(x=>x.plot_id===p.id),i=D.irr.filter(x=>x.plot_id===p.id&&inR(x.irr_date)),g=t.filter(x=>x.done&&x.grams!=null&&(!F.from&&!F.to||inR(x.done_on)));return {f:X.farm(p).name,n:p.name,a:num(p.dunam),d:t.filter(x=>x.done).length,t:t.length,h:g.length,g:sum(g,x=>x.grams),i:i.length,w:sum(i,x=>x.water_m3)}}),
   C=['מטע','חלקה','דונם','עבודות שבוצעו','סך הכול עבודות','הפריות','גרם לעץ','דיווחי השקיה','מים (מ״ק)'];sheet=['field',C,L.map(x=>[x.f,x.n,x.a,x.d,x.t,x.h,Math.round(x.g*100)/100,x.i,x.w])];
   return cards([['חלקות',L.length],['דונם',nf(sum(L,x=>x.a))],['עבודות שבוצעו',sum(L,x=>x.d)+'/'+sum(L,x=>x.t)],['הפריות',sum(L,x=>x.h)],['מים (מ״ק)',nf(sum(L,x=>x.w))]])+table(C,L.map(x=>[K(x.f),esc(x.n),nf(x.a),x.d,x.t,x.h,nf(x.g),x.i,nf(x.w)]),['סה״כ','',nf(sum(L,x=>x.a)),sum(L,x=>x.d),sum(L,x=>x.t),sum(L,x=>x.h),'',sum(L,x=>x.i),nf(sum(L,x=>x.w))])}

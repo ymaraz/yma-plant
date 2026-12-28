@@ -1,6 +1,6 @@
 /* YmaGrape: on top of ymatime.css, which holds the shared layout */
 :root{--ink:#193324;--mut:#55695d;--blue:#8a1f4d;--acc:#8a1f4d;--soft:#fbe9f0;--page:#f4f9f1;--font:Heebo;--ok:#17803f;--okbg:#dff3e6;--okline:#a9dbbb;--okink:#14582f}
-.dark{--acc:#f2a3c3;--soft:#4b2436;--page:#14241b;--okbg:#14301f;--okline:#2f6b45;--okink:#a7e8bf}
+.dark{--ink:#edf5ef;--mut:#a9bdb0;--acc:#f2a3c3;--soft:#4b2436;--page:#14241b;--okbg:#14301f;--okline:#2f6b45;--okink:#a7e8bf}
 .season{padding:2px 14px 10px;color:var(--mut)}.season b{color:var(--ink)}
 h1{font-size:26px;font-weight:800}.stats b{font-size:28px}
 .pl{width:100%;background:none;color:var(--ink);font-weight:400;border-radius:10px;padding:8px 6px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;text-align:start}.pl:hover{background:var(--soft)}

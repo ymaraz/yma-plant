@@ -1,0 +1,18 @@
+/* The colours of YmaWatermelon: light red, a green frame and dark red text. body.portal-mode is the start page, which keeps its own colours. */
+#portal #ptMelon{background:#ffe1e1!important;border:3px solid #3f9a52!important;color:#8c1616!important}
+#portal #ptMelon small{color:#8c1616}
+#portal #ptMelon .pt-ico{background:#fff}
+body:not(.portal-mode):has(#app:not(.hidden)){--primary:#8c1616;--mbg:#ffe1e1;--msoft:#fff0f0;--mline:#3f9a52;--mink:#8c1616;--tint:var(--mbg)}
+body.dark-design:not(.portal-mode):has(#app:not(.hidden)){--primary:#ffb3ad;--mbg:#4a2323;--msoft:#3a2222;--mline:#5bb870;--mink:#ffc9c5}
+body:not(.portal-mode):where(:has(#app:not(.hidden))) button:not(.secondary):not(.danger):not(.cal-event):not(.gantt-point):not(.dash-stat):not(.dash-job-button):not(.swatch):not(header *):not(dialog .ym-x){background:var(--mbg);color:var(--mink);border:2px solid var(--mline)}
+body:not(.portal-mode):has(#app:not(.hidden)) header{border-bottom:3px solid var(--mline)!important}
+body:not(.portal-mode) #ymaCrumb b{color:var(--mink)!important}
+body:not(.portal-mode) #app h2{color:var(--mink)}
+body:not(.portal-mode) #app>nav button:not(.active){border-color:transparent!important;color:var(--ink)!important}
+body:not(.portal-mode) #app>nav button.active{background:var(--mbg)!important;color:var(--mink)!important;box-shadow:inset 0 0 0 2px var(--mline)!important}
+body:not(.portal-mode) #navUser .nu-av{background:var(--mbg);color:var(--mink);border:2px solid var(--mline);box-sizing:border-box}
+body:not(.portal-mode) #app table:not(.cal) thead th{background:var(--msoft)!important;color:var(--mink)!important;border-bottom:2px solid var(--mline)!important}
+body:not(.portal-mode) .dash-grid .dash-stat,body:not(.portal-mode) #home .hm-tile{background:var(--msoft)!important;border:2px solid var(--mline)!important;color:var(--mink)!important}
+body:not(.portal-mode) #home .hm-hero{background:var(--mbg);color:var(--mink);border:2px solid var(--mline)}
+body:not(.portal-mode) #app .ymS,body:not(.portal-mode) #app [data-pdf]{background:var(--mbg);color:var(--mink)}
+@media print{body:not(.portal-mode) header{border:0!important}}
