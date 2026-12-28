@@ -254,5 +254,15 @@
 לראות את המגדלים|View the growers|ดูผู้ปลูก
 להוסיף מגדל|Add a grower|เพิ่มผู้ปลูก
 לערוך מגדל|Edit a grower|แก้ไขผู้ปลูก
+דוח מיון|Sorting report|รายงานการคัด
+נכון לתאריך|As of|ณ วันที่
+סיכום לפי גודל ואיכות|Summary by size and quality|สรุปตามขนาดและคุณภาพ
+אריזות פרטיות|Private packages|บรรจุภัณฑ์ส่วนตัว
+אגירה (ק״ג)|Storage (kg)|สต็อก (กก.)
+סה״כ (ק״ג)|Total (kg)|รวม (กก.)
+אחוז|Percent|เปอร์เซ็นต์
+ללא גודל|No size|ไม่มีขนาด
+אין עדיין פרי ארוז או באגירה|No packed or stored fruit yet|ยังไม่มีผลไม้ที่บรรจุหรือเก็บไว้
+הפרש: מה שמוין, פחות בתהליך, בררה, אגירה וארוז. פחת: ההפרש והבררה מתוך מה שנכנס.|Difference: what was sorted, less in process, cull, storage and packed. Waste: the difference and the cull out of what came in.|ส่วนต่าง: ที่คัดแล้ว ลบกำลังดำเนินการ คัดทิ้ง สต็อก และบรรจุ ของเสีย: ส่วนต่างและคัดทิ้งเทียบกับที่รับเข้า
 עוד אין|Not yet|ยังไม่มี
 מספר התעודה מופיע לבד אחרי ששומרים "הזמנה פרטית מגדל" בבית האריזה. הזמנה שיש לה תעודה משנים דרך התעודה.|The note number appears by itself after "Grower's private order" is saved in the packing house. An order that has a note is changed through the note.|หมายเลขใบจะแสดงเองหลังบันทึก "คำสั่งซื้อส่วนตัวของผู้ปลูก" ในโรงบรรจุ คำสั่งซื้อที่มีใบแล้วให้แก้ไขผ่านใบ`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]})})();

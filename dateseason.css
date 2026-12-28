@@ -27,3 +27,5 @@ td.bad{color:#a3261f;font-weight:700}td.ok{color:#17683f;font-weight:700}.dark t
 
 /* A list with the code of its table beside it */
 .fg .cdr{display:flex;gap:6px}.fg .cdr input{flex:0 0 72px;width:72px;min-width:0;text-align:center;padding-inline:6px}.fg .cdr select{flex:1 1 0;min-width:0}.fg small.r{display:block;color:#a3261f;font-weight:700}.fg small.r[hidden]{display:none}.dark .fg small.r{color:#ffb4b4}
+/* The report of one grower */
+dialog.wide{width:min(1040px,96vw);max-height:94vh}.rep{display:flex;flex-direction:column;gap:16px}.rep h2,.rep h3,.rep p{margin:0}.rep h3{margin-bottom:10px;font-size:18px}.rep .sp{align-items:flex-start;flex-wrap:nowrap}.rep [data-x]{flex:none;min-width:44px;min-height:44px;padding:0;font-size:22px;line-height:1}.rep .acts{display:flex;flex-wrap:wrap;gap:8px}.rep .rt{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:12px}.rt span{display:block;font-size:14px}.rt b{display:block;font-size:20px}html[dir=rtl] .rt b{text-align:right}

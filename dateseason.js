@@ -28,7 +28,7 @@ async function load(){const s=(await run(db.from('yma_seasons').select('season')
  D.orders.sort((a,b)=>a.created_at.localeCompare(b.created_at));D.stock.sort((a,b)=>cmp(a.no,b.no));D.proc.sort((a,b)=>cmp(b.no,a.no));D.frz.sort((a,b)=>b.date_in.localeCompare(a.date_in)||cmp(a.no,b.no));D.priv.sort((a,b)=>a.created_at.localeCompare(b.created_at));D.days.sort((a,b)=>b.day.localeCompare(a.day));D.growers.sort((a,b)=>cmp(a.code||a.name,b.code||b.name))}
 // ---- Pieces of a screen
 const head=(t,s='',b='')=>`<div class="head"><div><h1>${t}</h1>${s?`<div class="mut">${s}</div>`:''}</div><div class="row noprint">${b}</div></div>`;
-const PDF={print:''},btn=(a,id,t,c='sec sm')=>`<button type="button" class="${c}" data-a="${a}" data-id="${esc(id)}"${a in PDF?` data-pdf="${PDF[a]}"`:''}>${t}</button>`,act=(...b)=>`<div class="acts">${b.filter(Boolean).join('')}</div>`;
+const PDF={print:'',sortPrint:''},btn=(a,id,t,c='sec sm')=>`<button type="button" class="${c}" data-a="${a}" data-id="${esc(id)}"${a in PDF?` data-pdf="${PDF[a]}"`:''}>${t}</button>`,act=(...b)=>`<div class="acts">${b.filter(Boolean).join('')}</div>`;
 // A cell that is {c:class,h:html} colours itself
 const td=c=>c&&c.h!==undefined?`<td class="${c.c}">${c.h}</td>`:`<td>${c??''}</td>`;
 const table=(cols,rows,foot)=>`<div class="scroll"><table class="gt big"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(td).join('')}</tr>`).join('')}</tbody>${foot?`<tfoot><tr>${foot.map(td).join('')}</tr></tfoot>`:''}</table></div>`;
@@ -39,7 +39,7 @@ const range=()=>flt('from','מתאריך','date')+flt('to','עד תאריך','da
 const out=()=>`${btn('xlsx','','ייצוא לאקסל')}${btn('print','','הדפסה')}`,bar=h=>`<section class="card flt noprint">${h}<div class="acts">${btn('clear','','נקה סינון')}${out()}</div></section>`;
 function screen(k,html,after){if(key!==k){key=k;F={}}main.innerHTML=html();const o=$('#out');if(o&&after)o.innerHTML=after();$$('[data-f]').forEach(e=>e.oninput=()=>{F[e.dataset.f]=e.value;$('#out').innerHTML=after()})}
 const A={},V={};
-document.addEventListener('click',async e=>{const b=e.target.closest('main [data-a]');if(!b||b.disabled)return;await busy(b,()=>A[b.dataset.a](b.dataset.id,b))()});
+document.addEventListener('click',async e=>{const b=e.target.closest('main [data-a],#dlg [data-a]');if(!b||b.disabled)return;await busy(b,()=>A[b.dataset.a](b.dataset.id,b))()});
 const sure=(b,q='למחוק? לחצו שוב')=>{if(b.dataset.sure)return true;const t=b.innerHTML;b.dataset.sure=1;b.textContent=q;setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.innerHTML=t}},5000);return false};
 A.clear=()=>{F={};route()};A.print=()=>window.print();
 A.xlsx=async()=>{if(!window.XLSX)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.mini.min.js';s.onload=ok;s.onerror=()=>no(new Error('אין חיבור לאינטרנט. נסו שוב.'));document.head.append(s)});
@@ -62,7 +62,7 @@ function numbers(t){const o=[];for(const x of String(t||'').split(/[\s,;]+/).fil
 // The growers' list is one with the packing house. The name is what is kept on a row, as there
 const growers=v=>[['','בחירה'],...D.growers.filter(g=>g.active||g.name===v).map(g=>[g.name,g.name+(g.code?' ('+g.code+')':''),1]),...(v&&!D.growers.some(g=>g.name===v)?[[v,v,1]]:[])],gname=n=>{const c=D.growers.find(g=>g.name===n)?.code;return K(n+(c?' ('+c+')':''))};
 const needG=()=>{if(D.growers.some(g=>g.active))return true;dlg.innerHTML=`<h2>אין עדיין מגדלים</h2><p>קודם מוסיפים מגדל אחד לפחות. הרשימה משותפת לבית האריזה.</p><div class="row">${can('grow','a')?'<button type="button" data-g>+ מגדל חדש</button>':''}<button type="button" class="sec" data-x>סגור</button></div>`;$('[data-x]',dlg).onclick=()=>dlg.close();const g=$('[data-g]',dlg);if(g)g.onclick=()=>{dlg.close();A.grow('')};dlg.showModal();return false};
-const X={A,V,D,$,$$,main,dlg,db,run,busy,toast,esc,num,nf,sum,today,fmt,K,cmp,uniq,head,btn,act,table,none,OUT,flt,range,inR,out,bar,screen,form,put,del,sure,again,numbers,growers,gname,needG,can,load,season:()=>SEASON,me:()=>me,F:()=>F,setF:o=>{F=o},sheet:x=>sheet=x,route:()=>route()};
+const X={A,V,D,$,$$,main,dlg,db,run,busy,toast,esc,num,nf,sum,today,fmt,K,cmp,uniq,head,btn,act,table,none,OUT,flt,range,inR,out,bar,screen,form,put,del,sure,again,numbers,growers,gname,needG,can,load,season:()=>SEASON,me:()=>me,F:()=>F,setF:o=>{F=o},sheet:x=>sheet=x,sheetOf:()=>sheet,route:()=>route()};
 const S=window.dsScreens(X);
 const NEED={home:['home'],orders:['orders'],stock:['stock'],proc:['proc'],day:['day'],cool:['cool'],frz:['cool'],sort:['sort'],priv:['priv'],grow:['grow']};
 const ok=v=>v==='set'?can('home')||can('arch')||can('trash'):!!NEED[v]&&can(...NEED[v]);
