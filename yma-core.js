@@ -2,6 +2,7 @@
 // A new app loads this file and calls ymaCore.theme(db), ymaCore.bell(db,userId,slot) and ymaCore.sync(db,topics=>...).
 // Topics: people, fields, design, perms, time, notif. A new table joins with a yma_signal trigger in the database.
 (function(){'use strict';
+if(!window.ymaLoad){const s=document.createElement('script');s.src='/yma-load.js';document.head.append(s)} // the name of the app while it loads; best placed right after the <title> of the page
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ---- Live sync: a push channel, with a check every 30 seconds in case it drops
 function sync(db,on){window.ymaWords?.start(db);let last=null,set=new Set(),t=0,busy=false;

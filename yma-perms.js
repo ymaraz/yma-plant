@@ -1,5 +1,6 @@
 // Permissions dialog shared by every app on this site.
 // A new app adds one entry to APPS with a tile, and appears on the start page of every user by itself, unless it is closed for a user here.
+// Its loading screen comes from yma-load.js: the <title> of the page is the name that appears.
 // tile.worker: where a plain worker goes instead, to see only his own data. defaultOpen:false keeps an app closed until opened;
 // its database functions must check the same rule (perms -> key -> v = true).
 // settings: the app's own settings, shown under its name in the settings of all apps: [id, title, text, link, screen it needs (none: main admin only)].
