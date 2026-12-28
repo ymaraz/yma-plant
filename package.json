@@ -4,6 +4,7 @@
   "private": true,
   "dependencies": {
     "web-push": "^3.6.7",
-    "nodemailer": "^11.4.1"
+    "nodemailer": "^11.4.1",
+    "imapflow": "^2.15.2"
   }
 }
