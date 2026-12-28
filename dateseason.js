@@ -1,4 +1,4 @@
-// DateSeason: production orders, storage, processes, cooling rooms, private orders, growers' sorting and the daily summary of the dates season.
+// DateSeason: production orders, storage, processes, private orders, growers' sorting and the daily summary of the dates season.
 // What came in, what was sorted and what was packed is read from the packing house app (ds_pack in the database). The screens are in dateseason-screens.js.
 (function(){'use strict';
 const URL_='https://gpwrehoxxpachupxjlba.supabase.co',KEY='sb_publishable_iqwwoVIyRKXMpodxjN01ng_-eAJ4I86',APP='dateseason';
@@ -18,14 +18,14 @@ const num=v=>Number(v)||0,nf=v=>num(v).toLocaleString('he-IL',{maximumFractionDi
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date()),fmt=s=>s?s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4):'';
 const K=v=>`<bdi data-keep>${esc(v??'')}</bdi>`,cmp=(a,b)=>String(a).localeCompare(String(b),'he',{numeric:true}),uniq=a=>[...new Set(a.filter(Boolean))].sort(cmp);
 // ---- Data of the open season
-const D={types:[],orders:[],goals:[],stock:[],proc:[],frz:[],priv:[],days:[],rooms:[],cells:[],growers:[],pack:{growers:[],months:[]}};
+const D={types:[],orders:[],goals:[],stock:[],proc:[],priv:[],days:[],growers:[],pack:{growers:[],months:[]}};
 async function all(t,on,season=true){if(!on)return [];const out=[];for(let i=0;;i+=1000){let q=db.from(t).select('*');if(season)q=q.eq('season',SEASON);const r=await run(q.order('id').range(i,i+999));out.push(...r);if(r.length<1000)return out}}
 async function load(){const s=(await run(db.from('yma_seasons').select('season').eq('app',APP).maybeSingle())).season;if(SEASON&&s!==SEASON)return location.reload();SEASON=s;$('#season').textContent=s;
- const h=can('home'),G=['stock','proc','cool','priv','sort','grow'].some(x=>can(x));
- [D.types,D.orders,D.goals,D.stock,D.proc,D.frz,D.priv,D.days,D.rooms,D.cells,D.growers,D.pack,D.privL]=await Promise.all([h||can('orders')||can('stock')||can('arch')?run(db.from('ds_types').select('*').order('sort')):[],all('ds_orders',h||can('orders')),all('ds_goals',h||can('stock')),all('ds_stock',h||can('stock')||can('sort')),all('ds_proc',h||can('proc')||can('sort')),all('ds_freezer',h||can('cool')),all('ds_private',h||can('priv')),all('ds_days',h||can('day')),can('cool')?run(db.from('ds_rooms').select('*').order('sort')):[],all('ds_cells',can('cool'),false),
+ const h=can('home'),G=['stock','proc','priv','sort','grow'].some(x=>can(x));
+ [D.types,D.orders,D.goals,D.stock,D.proc,D.priv,D.days,D.growers,D.pack,D.privL]=await Promise.all([h||can('orders')||can('stock')||can('arch')?run(db.from('ds_types').select('*').order('sort')):[],all('ds_orders',h||can('orders')),all('ds_goals',h||can('stock')),all('ds_stock',h||can('stock')||can('sort')),all('ds_proc',h||can('proc')||can('sort')),all('ds_private',h||can('priv')),all('ds_days',h||can('day')),
   G?run(db.from('yg_growers').select('id,name,code,active,email').eq('crop','d')):[],h||can('sort')||can('day')?run(db.rpc('ds_pack')):{growers:[],months:[]},can('priv')?run(db.rpc('ds_private_lists')):{sizes:[],packs:[]}]);D.privL.codes||={size:{},pack:{}};
  if(can('sort'))await ymaMail.load(db,SEASON);
- D.orders.sort((a,b)=>a.created_at.localeCompare(b.created_at));D.stock.sort((a,b)=>cmp(a.no,b.no));D.proc.sort((a,b)=>cmp(b.no,a.no));D.frz.sort((a,b)=>b.date_in.localeCompare(a.date_in)||cmp(a.no,b.no));D.priv.sort((a,b)=>a.created_at.localeCompare(b.created_at));D.days.sort((a,b)=>b.day.localeCompare(a.day));D.growers.sort((a,b)=>cmp(a.code||a.name,b.code||b.name))}
+ D.orders.sort((a,b)=>a.created_at.localeCompare(b.created_at));D.stock.sort((a,b)=>cmp(a.no,b.no));D.proc.sort((a,b)=>cmp(b.no,a.no));D.priv.sort((a,b)=>a.created_at.localeCompare(b.created_at));D.days.sort((a,b)=>b.day.localeCompare(a.day));D.growers.sort((a,b)=>cmp(a.code||a.name,b.code||b.name))}
 // ---- Pieces of a screen
 const head=(t,s='',b='')=>`<div class="head"><div><h1>${t}</h1>${s?`<div class="mut">${s}</div>`:''}</div><div class="row noprint">${b}</div></div>`;
 const PDF={print:'',sortPrint:''},btn=(a,id,t,c='sec sm')=>`<button type="button" class="${c}" data-a="${a}" data-id="${esc(id)}"${a in PDF?` data-pdf="${PDF[a]}"`:''}>${t}</button>`,act=(...b)=>`<div class="acts">${b.filter(Boolean).join('')}</div>`;
@@ -64,7 +64,7 @@ const growers=v=>[['','בחירה'],...D.growers.filter(g=>g.active||g.name===v)
 const needG=()=>{if(D.growers.some(g=>g.active))return true;dlg.innerHTML=`<h2>אין עדיין מגדלים</h2><p>קודם מוסיפים מגדל אחד לפחות. הרשימה משותפת לבית האריזה.</p><div class="row">${can('grow','a')?'<button type="button" data-g>+ מגדל חדש</button>':''}<button type="button" class="sec" data-x>סגור</button></div>`;$('[data-x]',dlg).onclick=()=>dlg.close();const g=$('[data-g]',dlg);if(g)g.onclick=()=>{dlg.close();A.grow('')};dlg.showModal();return false};
 const X={A,V,D,$,$$,main,dlg,db,run,busy,toast,esc,num,nf,sum,today,fmt,K,cmp,uniq,head,btn,act,table,none,OUT,flt,range,inR,out,bar,screen,form,put,del,sure,again,numbers,growers,gname,needG,can,load,season:()=>SEASON,me:()=>me,F:()=>F,setF:o=>{F=o},sheet:x=>sheet=x,sheetOf:()=>sheet,route:()=>route()};
 const S=window.dsScreens(X);
-const NEED={home:['home'],orders:['orders'],stock:['stock'],proc:['proc'],day:['day'],cool:['cool'],frz:['cool'],sort:['sort'],priv:['priv'],grow:['grow']};
+const NEED={home:['home'],orders:['orders'],stock:['stock'],proc:['proc'],day:['day'],sort:['sort'],priv:['priv'],grow:['grow']};
 const ok=v=>v==='set'?can('home')||can('arch')||can('trash'):!!NEED[v]&&can(...NEED[v]);
 function route(){const [v,a]=location.hash.slice(1).split('/'),k=ok(v)?v:Object.keys(NEED).find(ok);$$('nav a,#top a').forEach(x=>{const n=x.hash.slice(1);x.hidden=!ok(n);n===k?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});$$('nav .gp').forEach(g=>g.hidden=!$('a:not([hidden])',g));
  if(!k){main.innerHTML='<div class="card empty">אין מסכים פתוחים עבורך ב-DateSeason. פנה למנהל.</div>';return}V[k](k===v?a:undefined)}

@@ -220,7 +220,8 @@
 משטחים בתהליך|Pallets in process|พาเลทในกระบวนการ
 הוראות הייצור והמשטחים שלהן|The production orders and their pallets|ใบสั่งผลิตและพาเลท
 האגירה, היעדים והתהליכים|The storage, targets and processes|สต็อก เป้าหมาย และกระบวนการ
-הפריזר, ההזמנות הפרטיות והסיכומים היומיים|The freezer, private orders and daily summaries|ห้องแช่แข็ง คำสั่งซื้อส่วนตัว และสรุปรายวัน
+ההזמנות הפרטיות והסיכומים היומיים|The private orders and daily summaries|คำสั่งซื้อส่วนตัวและสรุปรายวัน
+הקירור, שנמצא ב-YmaFreeze|The cooling, which is in YmaFreeze|ห้องเย็น ซึ่งอยู่ใน YmaFreeze
 מיון המגדלים, כפי שהוא היום|The growers' sorting as it is today|การคัดตามผู้ปลูกตามสถานะวันนี้
 הסוגים והמגדלים|The types and the growers|ชนิดและผู้ปลูก
 המקררים ומה שעומד בהם|The cooling rooms and what stands in them|ห้องเย็นและสิ่งที่อยู่ข้างใน

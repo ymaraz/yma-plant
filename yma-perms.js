@@ -68,13 +68,12 @@ const APPS=[
  settings:[['season','חילוף עונה','סגירת העונה ופתיחת עונה חדשה','/dateseason.html#set/season'],['arc','ארכיון','העונות הקודמות, לצפייה בלבד','/dateseason.html#set/arc','ds_arch'],['trash','סל מחזור','שחזור של מה שנמחק, עד 30 יום','/dateseason.html#set/trash','ds_trash']],
  defaultOpen:true,may:u=>!u.packing_only,
  tile:{href:'/dateseason.html',bg:'#fff6dc',line:'#e2c06a',ink:'#5a3a00',ring:'#fbe9bd',icon:'<svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 21 24 13l17 8v17H7z" fill="none" stroke="#7a4a00" stroke-width="3" stroke-linejoin="round"/><path d="M24 4v7M24 6c-4 0-6 2-7 5M24 6c4 0 6 2 7 5" fill="none" stroke="#4e7a3a" stroke-width="2.600" stroke-linecap="round"/><ellipse cx="17" cy="30" rx="4" ry="6" fill="#c98a1e"/><ellipse cx="31" cy="30" rx="4" ry="6" fill="#c98a1e"/><ellipse cx="24" cy="31" rx="4" ry="6.500" fill="#7a4a00"/></svg>',
-  text:{he:'הוראות ייצור, אגירה, מקררים, מיון',en:'Production orders, storage, cooling, sorting',th:'ใบสั่งผลิต การเก็บ ห้องเย็น การคัด'}},
+  text:{he:'הוראות ייצור, אגירה, מיון',en:'Production orders, storage, sorting',th:'ใบสั่งผลิต การเก็บ การคัด'}},
  screens:[
  ['ds_home','מסך הבית','עונת התמרים',{v:'לראות את מצב העונה, כולל כל הנתונים'}],
  ['ds_orders','הוראות ייצור','עונת התמרים',{v:'לראות הוראות ייצור',e:'לסמן סטטוס ולעדכן משטחים',a:'להוסיף הוראה',m:'לערוך הוראה ולהעביר לארכיון',d:'למחוק הוראה'}],
  ['ds_stock','אגירה','עונת התמרים',{v:'לראות את האגירה',a:'להוסיף משטח',e:'לערוך, לסמן שנארז ולקבוע יעד',d:'למחוק משטח'}],
  ['ds_proc','תהליכים','עונת התמרים',{v:'לראות את התהליכים',a:'להוסיף משטח',e:'לערוך ולסמן שחזר למיון',d:'למחוק משטח'}],
- ['ds_cool','מקררים ו-Freezer room 29','עונת התמרים',{v:'לראות את המקררים והפריזר',a:'להכניס משטחים לפריזר',e:'להזיז ולהוציא משטחים',m:'לשנות גודל של מקרר',d:'למחוק משטח מהפריזר'}],
  ['ds_day','סיכום יומי','עונת התמרים',{v:'לראות את הסיכום היומי והחודשי',a:'להוסיף יום',e:'לערוך יום',d:'למחוק יום'}],
  ['ds_sort','מיון מגדלים','עונת התמרים',{v:'לראות את מיון המגדלים',e:'לשלוח מייל למגדל'}],
  ['ds_priv','הזמנות פרטיות','עונת התמרים',{v:'לראות הזמנות פרטיות',a:'להוסיף הזמנה',e:'לערוך ולסמן הוכן ונלקח',d:'למחוק הזמנה'}],
@@ -82,6 +81,18 @@ const APPS=[
  ['ds_arch','ארכיון','עונת התמרים',{v:'לראות עונות קודמות'}],
  ['ds_trash','סל מחזור','עונת התמרים',{v:'לראות מה נמחק',e:'לשחזר רשומה שנמחקה'}]],
  base(u,k,a){return u.role==='manager'?!u.packing_only:u.role==='worker'&&k==='ds_orders'&&(a==='v'||a==='e')}},
+{key:'ymafreeze',name:'YmaFreeze',color:'#2b8db3',
+ settings:[['season','חילוף עונה','סגירת העונה ופתיחת עונה חדשה','/ymafreeze.html#set/season'],['arc','ארכיון','העונות הקודמות, לצפייה בלבד','/ymafreeze.html#set/arc','fz_arch'],['trash','סל מחזור','שחזור של מה שנמחק, עד 30 יום','/ymafreeze.html#set/trash','fz_trash']],
+ defaultOpen:true,may:u=>!u.packing_only,
+ tile:{href:'/ymafreeze.html',bg:'#e4f4fb',line:'#8cc7e0',ink:'#0e4f6b',ring:'#c5e6f4',icon:'<svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="#0e5674" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5v38M7.5 14.5l33 19M40.5 14.5l-33 19M19 8l5 5 5-5M19 40l5-5 5 5M8 21l6.5-2.5L13 12M40 27l-6.5 2.5L35 36M40 21l-6.5-2.5L35 12M8 27l6.5 2.5L13 36"/></svg>',
+  text:{he:'מקררים, חדר הקפאה',en:'Coolers, freezer room',th:'ตู้แช่ ห้องแช่แข็ง'}},
+ screens:[
+ ['fz_home','מסך הבית','קירור',{v:'לראות את מצב הקירור'}],
+ ['fz_cool','מקררים','קירור',{v:'לראות את המקררים',e:'להכניס, להזיז ולהוציא משטחים',m:'לשנות גודל של מקרר'}],
+ ['fz_frz','Freezer room 29','קירור',{v:'לראות את הפריזר',a:'להכניס משטחים לפריזר',e:'לערוך ולהוציא משטחים',d:'למחוק משטח מהפריזר'}],
+ ['fz_arch','ארכיון','קירור',{v:'לראות עונות קודמות'}],
+ ['fz_trash','סל מחזור','קירור',{v:'לראות מה נמחק',e:'לשחזר רשומה שנמחקה'}]],
+ base(u){return u.role==='manager'&&!u.packing_only}},
 // The packing work of all crops. The yg_ screens hold for the grapes and the dates. grantOnly: a plain worker sees the app only after he was given something in it.
 // The database asks the same question by this app's key (yg_can, perm_ok, perm_grant).
 {key:'ymapack',name:'בית אריזה',color:'#0d5f56',defaultOpen:true,grantOnly:true,may:()=>true,
