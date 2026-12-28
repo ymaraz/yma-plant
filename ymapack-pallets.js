@@ -1,11 +1,13 @@
 // Packing house: the pallets, and the form that sets one up from one or more plots, varieties and sizes.
 window.ymaPackPallets=function(X){'use strict';
-const {A,V,D,whole,qOf,main,toast,route,load,busy,on,NAME,$,$$,dlg,db,run,esc,num,nf,sum,today,fmt,K,uniq,chip,cr,head,btn,act,table,none,OUT,bar,flt,range,inR,screen,form,opt,names,crops,can,any,first,put,sure,noteOf,plotN,palPlots,palNote,ageD,pals,card,labels,prn,IT}=X;
+const {A,V,D,whole,qOf,main,toast,route,load,busy,on,NAME,$,$$,dlg,db,run,esc,num,nf,sum,today,fmt,K,uniq,chip,cr,head,btn,act,table,none,OUT,bar,flt,range,inR,screen,form,opt,names,crops,can,any,first,put,sure,noteOf,plotN,palPlots,palNote,ageD,card,labels,prn,IT}=X;
 const hm=t=>(t||'').slice(0,5),r2=n=>Math.round(n*100)/100,sq=(s,q)=>!q||q===s?s||'':(s||'')+' · '+q;
 // The lines of a pallet for the screen, the paper and Excel. A date pallet has a grower, a lid, a pallet type and a weight in every line
 const linesOf=p=>whole(p)?p.lines.map(l=>({g:l.grower,f:'',v:l.variety,sq:sq(l.size,l.quality),p:l.pack,b:num(l.boxes),l:l.lid||'',n:l.lid?num(l.lids):'',t:l.ptype||'',gr:num(l.gross),w:num(l.kg)})):X.LN(p).map((l,i,a)=>({g:p.grower,f:plotN(l.plot),v:l.v,sq:sq(l.s,p.quality),p:p.packaging||'',b:l.b,l:'',n:'',t:p.pallet_type||'',gr:a.length>1||p.gross_kg==null?'':num(p.gross_kg),w:r2(l.w)}));
 const cols=L=>[['מגדל','g'],...(L.some(r=>r.f)?[['חלקה','f']]:[]),['זן','v'],['גודל ואיכות','sq'],['תחתית','p'],['כמות','b',1],['מכסה','l'],['כמות','n',1],['משטח','t'],['ברוטו (ק״ג)','gr',1],['נטו (ק״ג)','w',1]],show=(r,[,k,n])=>r[k]===''||r[k]==null?(k==='l'?'ללא':''):n?nf(r[k]):r[k];
 const fridgeN=p=>D.lists.fridge.find(f=>f.id===p.fridge_id)?.name||'',stT=p=>p.note!=null?'תעודה '+p.note:'במלאי',sizes=p=>uniq(X.LN(p).map(l=>l.s)).join(', ');
+// Goods of a private order are kept as a pallet, but are not one
+const pals=()=>X.pals().filter(p=>!p.private);
 let shown=[];
 // The newest pallet is first. A pallet opens in the window
 V.pallets=a=>{

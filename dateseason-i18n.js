@@ -253,4 +253,6 @@
 למחוק הזמנה|Delete an order|ลบคำสั่งซื้อ
 לראות את המגדלים|View the growers|ดูผู้ปลูก
 להוסיף מגדל|Add a grower|เพิ่มผู้ปลูก
-לערוך מגדל|Edit a grower|แก้ไขผู้ปลูก`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]})})();
+לערוך מגדל|Edit a grower|แก้ไขผู้ปลูก
+עוד אין|Not yet|ยังไม่มี
+מספר התעודה מופיע לבד אחרי ששומרים "הזמנה פרטית מגדל" בבית האריזה. הזמנה שיש לה תעודה משנים דרך התעודה.|The note number appears by itself after "Grower's private order" is saved in the packing house. An order that has a note is changed through the note.|หมายเลขใบจะแสดงเองหลังบันทึก "คำสั่งซื้อส่วนตัวของผู้ปลูก" ในโรงบรรจุ คำสั่งซื้อที่มีใบแล้วให้แก้ไขผ่านใบ`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]})})();
