@@ -33,7 +33,7 @@ function paperOf(d){let z='',m='';const used=n=>[...d.body.querySelectorAll('mai
  let M=m.trim()?m.trim().split(/\s+/).map(mm):[10];if(M.some(isNaN))M=[10];return {S,M:[M[0],M[1]??M[0],M[2]??M[0],M[3]??M[1]??M[0]],free:!z}}
 const ROWS='tr,h1,h2,h3,h4,p,li,.card,.chip,.sp,.hday,.pb,.ps,.row,img,svg';
 // pages: which elements each take a sheet of their own
-async function make(f,name,pages){const x=f.contentWindow,d=x.document;let {S,M,free}=paperOf(d);
+async function make(f,name,pages,raw){const x=f.contentWindow,d=x.document;let {S,M,free}=paperOf(d);
  f.style.cssText='position:fixed;left:-20000px;top:0;border:0;visibility:visible;background:#fff';const size=()=>{f.style.width=Math.round((S[0]-M[1]-M[3])*MM)+'px';f.style.height=Math.round((S[1]-M[0]-M[2])*MM)+'px'};size();
  d.documentElement.style.setProperty('overflow','hidden','important'); // a scroll bar would push the text out of the picture
  await Promise.all([...d.images].map(i=>i.decode().catch(()=>{})));await Promise.race([d.fonts?.ready,new Promise(r=>setTimeout(r,4000))]);
@@ -56,7 +56,7 @@ async function make(f,name,pages){const x=f.contentWindow,d=x.document;let {S,M,
    if(!first)pdf.addPage(S,S[0]>S[1]?'landscape':'portrait');first=false;let top=M[0];
    if(hd){const c=await shot(e,hd.y,hd.h);pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',M[3],top,c.width/SC/k,c.height/SC/k);top+=hd.h/k}
    const c=await shot(e,y,h);pdf.addImage(c.toDataURL('image/jpeg',.9),'JPEG',M[3],top,c.width/SC/k,c.height/SC/k);y+=h}}
- give(pdf.output('blob'),name)}
+ const out=pdf.output('blob');if(raw)return out;give(out,name)}
 
 // ---- The open screen, as it is printed: a copy of the page in which the printing rules always hold
 function printCss(R){let o='';for(const r of R){if(r.type===4){const m=r.conditionText||r.media.mediaText;if(/\bprint\b/.test(m)&&!/not\s+print/.test(m))o+=printCss(r.cssRules);else if(/\bscreen\b/.test(m))continue;else o+=`@media ${m}{${printCss(r.cssRules)}}`}
@@ -78,8 +78,10 @@ async function run(fn){if(busy)return;busy=true;say(w(1));try{await fn()}catch(e
 const real=window.print.bind(window);window.print=()=>{if(take())run(()=>screen());else real()};
 // A document in a frame of its own (a delivery note, a label, a report)
 function print(x,name){if(!take()){x.focus();x.print();return}const f=x.frameElement;run(async()=>{try{await make(f,name||clean(x.document.querySelector('h1,h2')?.textContent)||screenName(),'.l,.d,.print-field')}finally{f.remove()}})}
+// A page of HTML -> a PDF file that is not downloaded, for a mail
+async function blob(html,pages){const f=D.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;left:-20000px;top:0;width:794px;height:1123px;border:0';D.body.append(f);const x=f.contentWindow;x.document.open();x.document.write(html);x.document.close();try{return await make(f,'',pages,true)}finally{f.remove()}}
 // For an app that builds the file by itself: ask saving() before, done() when it starts
-window.ymaPdf={print,page:n=>run(()=>screen(n)),saving,take,give,say:i=>say(i==null?'':w(i),i===3,i>1?5000:0),name:fname};
+window.ymaPdf={print,blob,page:n=>run(()=>screen(n)),saving,take,give,say:i=>say(i==null?'':w(i),i===3,i>1?5000:0),name:fname};
 const T=window.YMA_DICT||(window.YMA_DICT={});`הדפסה|Print|พิมพ์
 הדפסת התעודה|Print the note|พิมพ์ใบส่งของ
 הדפסת המדבקות|Print the labels|พิมพ์ฉลาก

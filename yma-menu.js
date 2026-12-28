@@ -41,7 +41,7 @@ function ofCell(td){const tr=td.parentElement,t=td.closest('table');if(!t||t.clo
  const it=D.createTreeWalker(td,NodeFilter.SHOW_TEXT);while(it.nextNode())if(clean(it.currentNode.nodeValue)&&!it.currentNode.parentElement.closest('button,a'))return null;
  const F=B.filter(b=>!SAVE.test(text(b))&&!b.hasAttribute('aria-pressed'));
  // One quick action ("קליטה", "שחזור") stays a button; one edit, delete or show goes behind the dots like in every other table
- return F.length>1||F.length===1&&(VIEW.test(text(F[0]))||EDIT.test(text(F[0]))||red(F[0]))?F:null}
+ return F.length>1||F.length===1&&(VIEW.test(text(F[0]))||EDIT.test(text(F[0]))||red(F[0])||/Mail$/.test(F[0].dataset.a||''))?F:null}
 function ofActs(a){const B=[...a.children].filter(b=>b.matches(BTN)),F=B.filter(b=>{const k=b.dataset.a||'';return b.dataset.id&&!b.dataset.id.startsWith('+')&&(FOLD.test(k)||EDIT.test(text(b))||red(b))});return F.length?F:null}
 
 function fold(box,F){let d=box.querySelector(':scope .ymD');for(const b of F)b.classList.add('ymH');
