@@ -504,5 +504,18 @@
 אחוז בררה|Cull percent|เปอร์เซ็นต์คัดทิ้ง
 עוד לא מוין|Not sorted yet|ยังไม่ได้คัด
 כמות משטחים|Number of pallets|จำนวนพาเลท
-מאיזו חלקה או קבלה|From which plot or receipt|จากแปลงหรือใบรับไหน`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});
+מאיזו חלקה או קבלה|From which plot or receipt|จากแปลงหรือใบรับไหน
+סוג תעודה|Note type|ประเภทใบ
+סוג התעודה|Note type|ประเภทใบ
+העברה בין מחסנים|Warehouse transfer|ย้ายระหว่างคลัง
+לאיזה מחסן|To which warehouse|ไปคลังไหน
+ריכוז|Summary|สรุป
+פירוט המשטחים|Pallet details|รายละเอียดพาเลท
+לכל סוג תעודה יש מספור משלו. תעודה אחת יכולה לכלול כמה גידולים יחד.|Each note type has its own numbering. One note can include several crops.|ใบแต่ละประเภทมีเลขของตัวเอง ใบเดียวรวมหลายพืชได้
+הסוג נבחר לבד לפי היעד שרשום בטבלת לקוחות, ואפשר לשנות.|The type is chosen by the destination in the customers table, and can be changed.|ระบบเลือกประเภทตามปลายทางในตารางลูกค้า และเปลี่ยนได้
+אין תעודות שמתאימות לסינון|No notes match the filter|ไม่มีใบที่ตรงกับตัวกรอง
+מספר ראשון: שוק מקומי|First number: local market|เลขแรก: ตลาดในประเทศ
+מספר ראשון: יצוא|First number: export|เลขแรก: ส่งออก
+מספר ראשון: העברה בין מחסנים|First number: warehouse transfer|เลขแรก: ย้ายระหว่างคลัง
+שם העסק בתעודות:|Business name on notes:|ชื่อธุรกิจบนใบ:`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});
 window.YMA_PAT=(window.YMA_PAT||[]).concat([[/^עריכת תעודת משלוח (\d+)$/g,['Edit delivery note $1','แก้ไขใบส่งของ $1']],[/^נבחרו לתעודה \((\d+)\)$/g,['Chosen for the note ($1)','เลือกไว้ในใบ ($1)']],[/^משטחים זמינים \((\d+)\)$/g,['Available pallets ($1)','พาเลทที่พร้อม ($1)']],[/^(\d+) זמינים · (\d+) נבחרו$/g,['$1 available · $2 chosen','พร้อม $1 · เลือก $2']],[/^([\d,]+) משטחים · ([\d,]+) אריזות · ([\d.,]+) ק״ג$/g,['$1 pallets · $2 packages · $3 kg','$1 พาเลท · $2 บรรจุภัณฑ์ · $3 กก.']],[/^([\d,]+) אריזות · ([\d.,]+) ק״ג$/g,['$1 packages · $2 kg','$1 บรรจุภัณฑ์ · $2 กก.']],[/^(?:בחירת|החזרת|הסרת) משטח (.+)$/g,['Pallet $1','พาเลท $1']],[/^משטח (.+) נשמר$/g,['Pallet $1 was saved','บันทึกพาเลท $1 แล้ว']],[/^שורה (\d+)$/g,['Line $1','แถว $1']],[/^נבחרו (\d+) מתוך (\d+)$/g,['$1 of $2 chosen','เลือก $1 จาก $2']],[/^אושרו (\d+)$/g,['$1 confirmed','ยืนยัน $1']],[/^משטח (\S+) סומן$/g,['Pallet $1 marked','เลือกพาเลท $1 แล้ว']],[/תעודת מיון (\d+) נשמרה/g,['Sorting note $1 was saved','บันทึกใบคัด $1 แล้ว']],[/תעודת מיון (\d+)/g,['Sorting note $1','ใบคัด $1']],[/תעודת כניסה (\d+) נשמרה/g,['Entry note $1 was saved','บันทึกใบรับเข้า $1 แล้ว']],[/תעודת כניסה (\d+)/g,['Entry note $1','ใบรับเข้า $1']],[/^תעודה (\d+)$/g,['Note $1','ใบ $1']],[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();

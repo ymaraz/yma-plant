@@ -39,15 +39,15 @@ function treeForm(old,c,L,v){form(old?'עריכת מוצר':'מוצר חדש',[[
 A.treeDel=(id,b)=>del('product_tree',id,b);
 
 // ---- Data: the user chooses the subject, the filters, what to sum by and which numbers to show
-const DN={date:'תאריך',crop:'גידול',grower:'מגדל',plot:'חלקה',v:'זן',s:'גודל',q:'איכות',p:'אריזה',cu:'לקוח',st:'מצב',note:'תעודה',driver:'נהג',reason:'סיבת פחת'},PD=['date','crop','grower','plot','v','s','q','p'];
+const DN={date:'תאריך',crop:'גידול',grower:'מגדל',plot:'חלקה',v:'זן',s:'גודל',q:'איכות',p:'אריזה',cu:'לקוח',st:'מצב',note:'תעודה',kind:'סוג תעודה',driver:'נהג',reason:'סיבת פחת'},PD=['date','crop','grower','plot','v','s','q','p'];
 const palR=(p,x)=>LN(p).map(l=>({id:p.id,date:p.entry_date,crop:NAME[p.c],grower:l.g,plot:plotN(l.plot)||dash,v:l.v,s:l.s,q:l.q||'ללא',p:l.p||'ללא',b:l.b,w:l.w,...x}));
 const SRC={
  pal:{n:'משטחים',cnt:'משטחים',dims:[...PD,'cu','st'],ms:['n','b','w','avg','pct'],g:['v','s','p'],rows:()=>pals().flatMap(p=>palR(p,{cu:noteOf(p)?.customer_name||'עוד במלאי',st:p.note!=null?'נשלח':'במלאי'}))},
- note:{n:'תעודות משלוח',cnt:'משטחים',dims:['cu','note',...PD,'driver'],ms:['n','b','w','avg','pct'],g:['cu','p'],rows:()=>pals().filter(noteOf).flatMap(p=>{const n=noteOf(p);return palR(p,{date:n.date,note:String(n.no),cu:n.customer_name,driver:n.driver||dash})})},
+ note:{n:'תעודות משלוח',cnt:'משטחים',dims:['cu','note','kind',...PD,'driver'],ms:['n','b','w','avg','pct'],g:['cu','p'],rows:()=>pals().filter(noteOf).flatMap(p=>{const n=noteOf(p);return palR(p,{date:n.date,note:String(n.no),kind:X.KND[n.kind],cu:n.customer_name,driver:n.driver||dash})})},
  intake:{n:'קבלת תוצרת',cnt:'תעודות',dims:['date','crop','grower','st'],ms:['n','b','bins','w','avg','pct'],g:['grower'],rows:()=>D.intake.filter(inC).map(x=>({id:x.id,date:x.entry_date,crop:NAME[x.c],grower:x.grower||dash,plot:plotN(x.plot_id),st:x.done?'הסתיים':sortOf(x)?'מוין':'לא מוין',b:X.boxesOf(x),bins:num(x.bins),w:num(x.weight_kg)}))},
  sort:{n:'מיון ראשוני',cnt:'תעודות',dims:['date','crop','grower','v','s','q','p'],ms:['n','b','w','pct'],g:['grower','q'],rows:()=>D.sorts.filter(inC).flatMap(s=>s.lines.map(l=>({id:s.id,date:s.sort_date,crop:NAME.d,grower:s.grower,v:s.variety||dash,s:l.size||'ללא',q:l.quality,p:l.pack||'ללא',b:num(l.boxes),w:num(l.kg)})))}};
 const READY=[['גודל ואריזה',{src:'pal',g:['v','s','p'],m:['n','b','w'],f:{}}],['יבול לפי חלקה',{src:'pal',g:['plot'],m:['b','w','pct'],f:{}}],['מה נשלח ללקוח',{src:'note',g:['cu','p'],m:['n','b','w'],f:{}}],['מיון לפי מגדל ואיכות',{src:'sort',g:['grower','q'],m:['b','w','pct'],f:{}}]];
-let R=structuredClone(READY[0][1]);const FIXED=['עוד במלאי','ללא',dash,'נשלח','במלאי','מוין','לא מוין','הסתיים',...Object.values(NAME)],sig=d=>JSON.stringify([d.src,d.g,d.m,Object.entries(d.f||{}).sort()]),same=d=>sig(d)===sig(R);
+let R=structuredClone(READY[0][1]);const FIXED=[...Object.values(X.KND),'עוד במלאי','ללא',dash,'נשלח','במלאי','מוין','לא מוין','הסתיים',...Object.values(NAME)],sig=d=>JSON.stringify([d.src,d.g,d.m,Object.entries(d.f||{}).sort()]),same=d=>sig(d)===sig(R);
 const tb=(a,id,t,on)=>`<button type="button" class="tb" data-a="${a}" data-id="${esc(id)}" aria-pressed="${!!on}">${t}</button>`,tabs=h=>`<div class="row tabs">${h}</div>`;
 A.rSrc=k=>{R={src:k,g:[...SRC[k].g],m:SRC[k].ms.slice(0,3),f:{}};route()};A.rBy=k=>{R.g=R.g.includes(k)?R.g.filter(x=>x!==k):[...R.g,k];route()};
 A.rNum=k=>{const m=SRC[R.src].ms.filter(x=>R.m.includes(x)!==(x===k));if(m.length)R.m=m;route()};A.rNo=()=>{R.f={};route()};
