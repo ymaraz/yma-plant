@@ -519,6 +519,7 @@
 מספר ראשון: העברה בין מחסנים|First number: warehouse transfer|เลขแรก: ย้ายระหว่างคลัง
 שם העסק בתעודות:|Business name on notes:|ชื่อธุรกิจบนใบ:
 הזמנה פרטית מגדל|Grower's private order|คำสั่งซื้อส่วนตัวของผู้ปลูก
+מקלידים קוד בכל שדה, ו-Enter עובר לשדה הבא. לא צריך לפתוח קודם משטח.|Type a code in every field, and Enter moves to the next one. No pallet has to be opened first.|พิมพ์รหัสในแต่ละช่อง แล้วกด Enter ไปช่องถัดไป ไม่ต้องเปิดพาเลทก่อน
 + הזמנה פרטית מגדל|+ Grower's private order|+ คำสั่งซื้อส่วนตัวของผู้ปลูก
 לכמויות קטנות. לא צריך לפתוח קודם משטח.|For small quantities. No pallet has to be opened first.|สำหรับจำนวนน้อย ไม่ต้องเปิดพาเลทก่อน
 מה המגדל לוקח|What the grower takes|สิ่งที่ผู้ปลูกรับไป

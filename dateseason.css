@@ -24,3 +24,6 @@ td.bad{color:#a3261f;font-weight:700}td.ok{color:#17683f;font-weight:700}.dark t
 .fg textarea{min-height:92px}.fg .wide{grid-column:1/-1}
 @media(max-width:820px){.og .card{padding:4px 8px}.kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kp b{font-size:22px}.gt.big{min-width:620px}}
 @media(min-width:821px){.brand{padding:0 16px;gap:6px}.brand b{font-size:16px;white-space:nowrap}}
+
+/* A list with the code of its table beside it */
+.fg .cdr{display:flex;gap:6px}.fg .cdr input{flex:0 0 72px;width:72px;min-width:0;text-align:center;padding-inline:6px}.fg .cdr select{flex:1 1 0;min-width:0}.fg small.r{display:block;color:#a3261f;font-weight:700}.fg small.r[hidden]{display:none}.dark .fg small.r{color:#ffb4b4}
