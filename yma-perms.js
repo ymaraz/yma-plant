@@ -132,6 +132,12 @@ const APPS=[
  tile:{href:'/ymareport.html',bg:'#f1eefb',line:'#b9abea',ink:'#37286d',ring:'#dcd4f5',icon:'<svg width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="#4c3a8f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5h18l9 9v29H11zM29 5v9h9M18 36v-7M24.5 36V22M31 36v-10"/></svg>',
   text:{he:'כל הדוחות של כל היישומים',en:'All the reports of all the apps',th:'รายงานทั้งหมดของทุกแอป'}},
  // A report shows only to someone who may see that data in its own app, so there is nothing more to set here. The database: yr_ok
+ screens:[],base:()=>false},
+// The field work of all the crops in one place, for main admins and farm managers only
+{key:'ymatask',name:'YmaTask',color:'#4a6510',defaultOpen:true,may:u=>u.role==='manager'&&!u.packing_only,
+ tile:{href:'/ymatask.html',bg:'#f3f8e1',line:'#b9cf7a',ink:'#354a08',ring:'#dce9b4',icon:'<svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#4a6510" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13l3 3 6-6M8 25l3 3 6-6M8 37l3 3 6-6M24 13h16M24 25h16M24 37h16"/></svg>',
+  text:{he:'כל משימות השדה במקום אחד',en:'All the field jobs in one place',th:'งานในแปลงทั้งหมดในที่เดียว'}},
+ // A crop shows, and can be changed, only as its own app allows
  screens:[],base:()=>false}];
 const shut=(u,a)=>a.defaultOpen===false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
