@@ -259,6 +259,18 @@
 נכון לתאריך|As of|ณ วันที่
 סיכום לפי גודל ואיכות|Summary by size and quality|สรุปตามขนาดและคุณภาพ
 אריזות פרטיות|Private packages|บรรจุภัณฑ์ส่วนตัว
+ארוז לאריזות קטנות|Packed for small packages|บรรจุสำหรับแพ็กเล็ก
+ארוז לאריזות קטנות (ק״ג)|Packed for small packages (kg)|บรรจุสำหรับแพ็กเล็ก (กก.)
+בתהליך וארוז לאריזות קטנות|In process and packed for small packages|ในกระบวนการและบรรจุสำหรับแพ็กเล็ก
+משקל פחת|Waste weight|น้ำหนักของเสีย
+יצא יותר ממה שמוין|More came out than was sorted|ออกมากกว่าที่คัด
+אין עדיין פרי ארוז|No packed fruit yet|ยังไม่มีผลไม้ที่บรรจุ
+מיון ביניים|Interim sorting|การคัดระหว่างทาง
+סיכום|Summary|สรุป
+המצב עד עכשיו, כשהמיון עוד נמשך|The state so far, while the sorting goes on|สถานะจนถึงตอนนี้ ขณะที่ยังคัดอยู่
+הדוח הסופי, בסיום המיון|The final report, at the end of the sorting|รายงานสุดท้ายเมื่อคัดเสร็จ
+משקל פחת: הבררה, ועוד מה שמוין ולא נמצא בתהליך, בארוז לאריזות קטנות או בארוז. אחוז פחת: משקל הפחת מתוך מה שנכנס.|Waste weight: the cull, and what was sorted and is not in process, in packed for small packages or in packed. Waste percent: the waste weight out of what came in.|น้ำหนักของเสีย: ที่คัดทิ้ง และที่คัดแล้วแต่ไม่อยู่ในกระบวนการ แพ็กเล็ก หรือบรรจุแล้ว เปอร์เซ็นต์ของเสีย: น้ำหนักของเสียเทียบกับที่รับเข้า
+משקל פחת: הבררה, ועוד מה שמוין ולא נמצא בתהליך, בארוז לאריזות קטנות או בארוז. אחוז פחת: משקל הפחת מתוך מה שנכנס. לבדיקה: פחת מעל 15%, בררה מעל 14%, או שיצא יותר ממה שמוין.|Waste weight: the cull, and what was sorted and is not in process, in packed for small packages or in packed. Waste percent: the waste weight out of what came in. To check: waste above 15%, cull above 14%, or more came out than was sorted.|น้ำหนักของเสีย: ที่คัดทิ้ง และที่คัดแล้วแต่ไม่อยู่ในกระบวนการ แพ็กเล็ก หรือบรรจุแล้ว เปอร์เซ็นต์ของเสีย: น้ำหนักของเสียเทียบกับที่รับเข้า ต้องตรวจ: ของเสียเกิน 15% คัดทิ้งเกิน 14% หรือออกมากกว่าที่คัด
 אגירה (ק״ג)|Storage (kg)|สต็อก (กก.)
 סה״כ (ק״ג)|Total (kg)|รวม (กก.)
 אחוז|Percent|เปอร์เซ็นต์
