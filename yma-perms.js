@@ -138,6 +138,12 @@ const APPS=[
  tile:{href:'/ymatask.html',bg:'#f3f8e1',line:'#b9cf7a',ink:'#354a08',ring:'#dce9b4',icon:'<svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#4a6510" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13l3 3 6-6M8 25l3 3 6-6M8 37l3 3 6-6M24 13h16M24 25h16M24 37h16"/></svg>',
   text:{he:'כל משימות השדה במקום אחד',en:'All the field jobs in one place',th:'งานในแปลงทั้งหมดในที่เดียว'}},
  // A crop shows, and can be changed, only as its own app allows
+ screens:[],base:()=>false},
+// The working vehicles, for main admins and farm managers only. The database: yv_ok
+{key:'ymavehicles',name:'YmaVehicles',color:'#36506b',defaultOpen:true,may:u=>u.role==='manager'&&!u.packing_only,
+ settings:[['trash','סל מחזור','שחזור של מה שנמחק','/ymavehicles.html#trash']],
+ tile:{href:'/ymavehicles.html',bg:'#e9eff5',line:'#a3b7cb',ink:'#22364a',ring:'#cfdce8',icon:'<svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="#36506b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="32" r="9"/><circle cx="15" cy="32" r="2"/><circle cx="38" cy="36" r="5"/><path d="M10 22V9h14l3 13h15v9M24 32h9M35 22v-9"/></svg>',
+  text:{he:'כלים, טסטים, טיפולים, פילטרים',en:'Vehicles, tests, services, filters',th:'ยานพาหนะ ตรวจสภาพ บำรุงรักษา ไส้กรอง'}},
  screens:[],base:()=>false}];
 const shut=(u,a)=>a.defaultOpen===false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
