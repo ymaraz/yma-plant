@@ -22,7 +22,7 @@ const ALL={key:'all',name:'כל היישומים יחד',ink:'#4c3a8f'},app=k=>k
 const HREF={mField:'/',mNext:'/',mWater:'/',tMonth:'/ymatime.html#reports',tTask:'/ymatime.html#reports',tMiss:'/ymatime.html#month',tOver:'/ymatime.html#standard',gField:'/ymagrape.html#data',gSpray:'/ymagrape.html',dField:'/ymadate.html#data',dPollen:'/ymadate.html',sSort:'/dateseason.html#sort',sDay:'/dateseason.html#day',sStock:'/dateseason.html#stock',sPriv:'/dateseason.html#priv',pSize:'/ymapack.html#data',pPlot:'/ymapack.html#data',pCust:'/ymapack.html#data',pSort:'/ymapack.html#data',pCrate:'/ymapack.html#crates',fRoom:'/ymafreeze.html#cool',fFrz:'/ymafreeze.html#frz'};
 
 // ---- What is chosen: dates, month, text, and the reports in the combined one
-const P={from:'',to:'',m:today().slice(0,7)};let q='',rq='',mix=[],mixName='',seq=0;
+const P={from:ymaDate.month()[0],to:ymaDate.month()[1],m:today().slice(0,7)};let q='',rq='',mix=[],mixName='',seq=0;
 try{mix=JSON.parse(sessionStorage.getItem('yrMix'))||[]}catch{}
 const keepMix=()=>{try{sessionStorage.setItem('yrMix',JSON.stringify(mix))}catch{}},rep=id=>R.REPORTS.find(r=>r.id===id);
 
@@ -53,7 +53,7 @@ const dates=L=>`${L.some(r=>r.month)?`<label>חודש<input type="month" data-p=
 const wait='<div class="empty">טוען…</div>',bad=e=>`<div class="empty">${esc(e.message)}</div>`;
 const A={xlsx,print:()=>window.print(),
  mix:id=>{mix=inMix(id)?mix.filter(x=>x!==id):[...mix,id];keepMix();const b=$$(`[data-a=mix][data-id="${id}"]`);b.forEach(x=>{x.outerHTML=mixB(id)})},
- clear:()=>{rq='';P.from=P.to='';route()},mixNone:()=>{mix=[];mixName='';keepMix();if(/^#mix\//.test(location.hash))location.hash='#mix';else route()},
+ clear:()=>{rq='';[P.from,P.to]=ymaDate.month();route()},mixNone:()=>{mix=[];mixName='';keepMix();if(/^#mix\//.test(location.hash))location.hash='#mix';else route()},
  async save(){const n=$('#mixN').value.trim();if(!n)throw new Error('צריך לכתוב שם לדוח');if(!mix.length)throw new Error('צריך לסמן לפחות דוח אחד');const old=saved.find(x=>x.name===n),r=await run((old?db.from('yr_reports').update({def:{ids:mix}}).eq('id',old.id):db.from('yr_reports').insert({name:n,def:{ids:mix}})).select().single());
   mixName=n;await loadSaved();toast('הדוח נשמר');if(location.hash==='#mix/'+r.id)route();else location.hash='#mix/'+r.id},
  async del(id,b){if(!b.dataset.sure){const t=b.innerHTML;b.dataset.sure=1;b.textContent='למחוק? לחצו שוב';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.innerHTML=t}},5000);return}await run(db.from('yr_reports').delete().eq('id',id));await loadSaved();mixName='';toast('נמחק');location.hash='#mix'}};

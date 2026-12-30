@@ -8,7 +8,7 @@ const only=(k,o)=>{const n=new Set(D.lists[o].filter(x=>x.c==='d').map(x=>x.name
 const from=s=>[...s.src].map(r=>{const i=D.intake.find(x=>x.id===r.intake);return {no:i?.no??'',ext:i?.lines?.find(l=>l.id===r.line)?.ext||''}}).sort((a,b)=>String(a.ext).localeCompare(String(b.ext),'he',{numeric:true})),fromT=s=>from(s).map(r=>r.no+(r.ext?' ('+r.ext+')':'')).join(', ');
 const CL=['גודל','איכות','אריזה','כמות אריזות','נטו (ק״ג)','אחוזים'],BAD='לח, יבש ופחת';
 V.sort=a=>{
- screen('sort',()=>head('מיון ראשוני','תמרים בלבד. המספור מתחיל מ־1 בכל עונה.',sq('a')?btn('sort','','+ תעודת מיון',''):'')+`<section class="card flt noprint">${range()+flt('q','מגדל או מספר','search')}<div class="acts">${btn('clear','','נקה סינון')}</div></section><div id="out" class="stk"></div>`,list);
+ screen('sort',()=>head('מיון ראשוני','תמרים בלבד. המספור מתחיל מ־1 בכל עונה.',sq('a')?btn('sort','','+ תעודת מיון',''):'')+`<section class="card flt noprint">${range(1)+flt('q','מגדל או מספר','search')}<div class="acts">${btn('clear','','נקה סינון')}</div></section><div id="out" class="stk"></div>`,list);
  const x=D.sorts.find(x=>x.id===(a||'').replace('@',''));if(a==='new'&&sq('a'))page(null);else if(x&&a[0]==='@')see(x);else if(x&&sq('e'))page(x);else if(a)location.replace('#sort')};
 const list=()=>{const F=X.F(),q=(F.q||'').trim().toLowerCase(),L=[...D.sorts].sort((a,b)=>b.no-a.no).filter(x=>inR(x.sort_date)&&(!q||[x.no,x.grower,...from(x).map(r=>r.ext)].some(v=>String(v).toLowerCase().includes(q))));
  if(!L.length)return `<section class="card">${none(D.sorts.length?'אין תעודות שמתאימות לסינון':'אין עדיין תעודות מיון')}</section>`;

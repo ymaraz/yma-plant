@@ -35,13 +35,14 @@ const table=(cols,rows,foot)=>`<div class="scroll"><table class="gt big"><thead>
 const none=t=>`<div class="empty">${t}</div>`,OUT='<section class="card" id="out"></section>';
 let F={},key='',sheet=null; // filters of the open screen, and what the Excel button writes
 const flt=(n,l,type,o)=>`<label>${l}${type==='select'?`<select data-f="${n}">${o.map(([k,t])=>`<option value="${esc(k)}"${k===(F[n]||'')?' selected':''}>${esc(t)}</option>`).join('')}</select>`:`<input data-f="${n}" type="${type}" value="${esc(F[n]||'')}">`}</label>`;
-const range=()=>flt('from','מתאריך','date')+flt('to','עד תאריך','date'),inR=d=>(!F.from||(d||'')>=F.from)&&(!F.to||(d||'')<=F.to);
+// The season starts on 1 August
+const S0=()=>SEASON+'-08-01',range=()=>{if(F.from==null&&F.to==null)[F.from,F.to]=ymaDate.month();return `<div class="frs">${flt('from','מתאריך','date')}<button type="button" data-a="fromSeason" data-id="" aria-pressed="${F.from===S0()}">מתחילת העונה</button></div>`+flt('to','עד תאריך','date')},inR=d=>(!F.from||(d||'')>=F.from)&&(!F.to||(d||'')<=F.to);
 const out=()=>`${btn('xlsx','','ייצוא לאקסל')}${btn('print','','הדפסה')}`,bar=h=>`<section class="card flt noprint">${h}<div class="acts">${btn('clear','','נקה סינון')}${out()}</div></section>`;
-function screen(k,html,after){if(key!==k){key=k;F={}}main.innerHTML=html();const o=$('#out');if(o&&after)o.innerHTML=after();$$('[data-f]').forEach(e=>e.oninput=()=>{F[e.dataset.f]=e.value;$('#out').innerHTML=after()})}
+function screen(k,html,after){if(key!==k){key=k;F={}}main.innerHTML=html();const o=$('#out');const up=()=>{const o=$('#out');o.innerHTML=after();ymaDate.hint(o,F)};if(o&&after)up();$$('[data-f]').forEach(e=>e.oninput=()=>{F[e.dataset.f]=e.value;up()})}
 const A={},V={};
 document.addEventListener('click',async e=>{const b=e.target.closest('main [data-a],#dlg [data-a]');if(!b||b.disabled)return;await busy(b,()=>A[b.dataset.a](b.dataset.id,b))()});
 const sure=(b,q='למחוק? לחצו שוב')=>{if(b.dataset.sure)return true;const t=b.innerHTML;b.dataset.sure=1;b.textContent=q;setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.innerHTML=t}},5000);return false};
-A.clear=()=>{F={};route()};A.print=()=>window.print();
+A.clear=()=>{F={};route()};A.fromSeason=()=>{F.from=S0();route()};A.print=()=>window.print();
 A.xlsx=async()=>{if(!window.XLSX)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.mini.min.js';s.onload=ok;s.onerror=()=>no(new Error('אין חיבור לאינטרנט. נסו שוב.'));document.head.append(s)});
  const tr=window.ymaTr||(s=>s),[name,cols,rows]=sheet,ws=XLSX.utils.aoa_to_sheet([cols.map(tr),...rows.map(r=>r.map(c=>typeof c==='string'?tr(c):c))]),wb=XLSX.utils.book_new();ws['!cols']=cols.map(()=>({wch:16}));wb.Workbook={Views:[{RTL:document.documentElement.dir==='rtl'}]};XLSX.utils.book_append_sheet(wb,ws,'DateSeason');XLSX.writeFile(wb,'DateSeason-'+name+'.xlsx')};
 // ---- One way to add, change and delete a row

@@ -5,7 +5,7 @@ const LOC={en:'en-GB',th:'th-TH-u-ca-gregory'}[window.YMA_LANG]||'he-IL',tr=s=>w
 const mName=m=>new Intl.DateTimeFormat(LOC,{month:'long',year:'numeric',timeZone:'UTC'}).format(D(m+'-01')),mAdd=(m,n)=>{const [y,x]=m.split('-').map(Number);return new Date(Date.UTC(y,x-1+n,1)).toISOString().slice(0,7)};
 const full=d=>dm(d)+'.'+d.slice(0,4),dec=m=>(m/60).toFixed(2),sign=(m,f)=>(m<0?'-':m>0?'+':'')+f(Math.abs(m));
 const SHOW=[['io','כניסה ויציאה'],['task','משימה'],['pct','פירוט 100%, 125%, 150%'],['sat','שבת וחג'],['std','תקן והפרש'],['note','הערות והיעדרויות'],['week','סיכום שבועי'],['dec','סיכום בעשרוני'],['days','סיכום ימים'],['pay','סיכום שעות לתשלום'],['tasks','שעות לפי משימה'],['sign','מקום לחתימות']];
-const base=()=>({per:'m',m:today().slice(0,7),from:today().slice(0,8)+'01',to:today(),m2:today().slice(0,7),who:'',ids:[],team:'',agr:'',st:'1',sort:'n',view:'p',show:SHOW.map(x=>x[0]).filter(k=>k!=='week')});
+const base=()=>({per:'m',m:today().slice(0,7),from:ymaDate.month()[0],to:ymaDate.month()[1],m2:today().slice(0,7),who:'',ids:[],team:'',agr:'',st:'1',sort:'n',view:'p',show:SHOW.map(x=>x[0]).filter(k=>k!=='week')});
 const read=(s,k)=>{try{return JSON.parse(s.getItem(k))}catch{return null}};
 // The choices are kept for the next time, except for the dates, which start at the current month
 let O=null;const save=()=>{try{const {m,m2,from,to,...o}=O;localStorage.setItem('yt_card',JSON.stringify(o))}catch{}};

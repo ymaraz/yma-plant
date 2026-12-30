@@ -7,6 +7,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=d=>d?String(d).slice(0,10).split('-').reverse().join('.'):NONE,gap=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const st=document.createElement('style');st.textContent=`dialog.ydt{box-sizing:border-box;width:460px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:18px;padding:22px;margin:auto;background:#fff;color:#193324;box-shadow:0 18px 50px #10221850;font-size:15px;line-height:1.45}dialog.ydt::backdrop{background:#10221873}.ydt h2{margin:0;font-size:22px;font-weight:800;color:inherit}.ydt p{margin:0;color:#55695d}.ydt .y1{display:flex;flex-direction:column;gap:16px}.ydt .y2{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#f4f9f1;border-radius:14px;padding:14px 16px}.ydt .y2 small{display:block;font-size:13px;color:#55695d}.ydt .y2 b{font-size:19px;white-space:nowrap}.ydt .y2 .n{color:#17683f}.ydt .y2 i{font-style:normal;font-size:22px;color:#55695d}.ydt .y2 em{font-style:normal;background:#193324;color:#fff;border-radius:20px;padding:4px 12px;font-weight:700;font-size:14px;white-space:nowrap}.ydt .y3{border:1px solid #e1e9e4;border-radius:12px;margin-top:6px;max-height:230px;overflow:auto}.ydt .y3 div{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;padding:7px 14px}.ydt .y3 div+div{border-top:1px solid #edf2ee}.ydt .y3 span+span{color:#55695d}.ydt .y4{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ydt .y4 button{font:inherit;font-size:16px;font-weight:700;min-height:48px;margin:0;padding:8px;border-radius:12px;cursor:pointer;border:1px solid #cfdcd3!important;background:#fff!important;color:#193324!important}.ydt .y4 .g{background:#17683f!important;border-color:#17683f!important;color:#fff!important}
 .ydtT{position:fixed;inset-block-end:24px;inset-inline-start:24px;z-index:9999;background:#193324;color:#fff;border-radius:12px;padding:12px 18px;font-weight:700;margin:0;border:0}
+.ydh{margin:6px 0 0}.frs{display:flex;flex-direction:column;gap:6px;flex:0 1 180px}.frs label{flex:none!important}.frs button{min-height:40px;padding:4px 10px;margin:0;border:2px solid #0d5f56;border-radius:10px;background:transparent;color:#0d5f56;font-weight:700}.frs button[aria-pressed=true]{background:#0d5f56;color:#fff}.dark .frs button{border-color:#7cc4b6;color:#a9e0d5}.dark .frs button[aria-pressed=true]{background:#0d5f56;color:#fff}.flt:has(>.frs){align-items:start}.flt:has(>.frs)>.acts,.flt:has(>.frs)>button{margin-top:26px}
+@media(max-width:820px){.frs{flex:1 1 140px}.flt:has(>.frs)>.acts,.flt:has(>.frs)>button{margin-top:0}}
 @media(max-width:560px){dialog.ydt{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:22px 22px 0 0;padding:20px 18px 26px}.ydt .y4{grid-template-columns:1fr}}`;document.head.append(st);
 let open=null;
 function ask({sub='',name='',from,to,moves=[],note='',head='גם התאריכים האלה יתעדכנו'}){if(open)return Promise.resolve(false);return new Promise(ok=>{const d=open=document.createElement('dialog');d.className='ydt';d.dir=document.documentElement.dir||'rtl';d.setAttribute('aria-labelledby','ydtT');
@@ -25,10 +27,21 @@ const label=i=>[...(i.closest('label')?.childNodes||[])].filter(n=>n!==i&&!n.con
 document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches?.('form[data-ed]'))return;const L=[...f.elements].filter(i=>i.type==='date'&&i.value!==i.defaultValue),key=L.map(i=>i.name+i.value).join();if(!L.length||f._yd===key)return;
  e.preventDefault();e.stopImmediatePropagation();const b=e.submitter,box=f.closest('dialog,main,section')||f,[a,...o]=L,ok=await ask({name:[box.querySelector('h1,h2')?.textContent.trim(),label(a)].filter(Boolean).join(' · '),from:a.defaultValue,to:a.value,moves:o.map(i=>[label(i),i.defaultValue,i.value])});
  if(ok){f._yd=key;b&&b.form===f&&!b.disabled?f.requestSubmit(b):f.requestSubmit()}else{for(const i of L){i.value=i.defaultValue;fire(i)}say()}},true);
-window.ymaDate={ask,say,fmt,NO};
+// ---- An empty date field takes this year by itself: the first digit fills in today, and it is typed over the day. Not in YmaWatermelon (the main page)
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date()),home=/^\/(index\.html)?$/.test(location.pathname);
+if(!home){document.addEventListener('keydown',e=>{const t=e.target;if(!t.matches?.('input[type=date]')||!/^\d$/.test(e.key)||e.ctrlKey||e.metaKey||e.altKey||t.readOnly||t.disabled||t.value||t.validity.badInput)return;t.value=today();t._y=1},true);
+ document.addEventListener('input',e=>{e.target._y=0},true);
+ // The day typed is today's: nothing changed for the browser, so it is told here
+ document.addEventListener('keyup',e=>{const t=e.target;if(t._y){t._y=0;t.dispatchEvent(new Event('input',{bubbles:true}));fire(t)}},true)}
+// ---- Filters by dates open on the current month. hint: says so under an empty list
+const month=()=>{const t=today(),[y,m]=t.split('-').map(Number);return [t.slice(0,8)+'01',t.slice(0,8)+new Date(Date.UTC(y,m,0)).getUTCDate()]};
+const hint=(o,F)=>{const e=(F.from||F.to)&&o&&!o.querySelector('tbody tr')&&o.querySelector('.empty');if(e){const p=document.createElement('p');p.className='ydh';p.textContent='מוצגים רק התאריכים שבסינון.';e.append(p)}};
+window.ymaDate={ask,say,fmt,NO,month,hint};
 // ---- Texts: Hebrew|English|Thai
 const D=window.YMA_DICT||(window.YMA_DICT={});`אישור עדכון תאריך|Confirm date update|ยืนยันการเปลี่ยนวันที่
 אישור עדכון|Confirm update|ยืนยัน
+מתחילת העונה|From the season’s start|ตั้งแต่เริ่มฤดูกาล
+מוצגים רק התאריכים שבסינון.|Only the dates in the filter are shown.|แสดงเฉพาะวันที่ในตัวกรอง
 ביטול|Cancel|ยกเลิก
 היום רשום|Currently|วันที่เดิม
 תאריך חדש|New date|วันที่ใหม่

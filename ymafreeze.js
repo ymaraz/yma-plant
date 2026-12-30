@@ -33,9 +33,9 @@ const table=(cols,rows,foot)=>`<div class="scroll"><table class="gt big"><thead>
 const none=t=>`<div class="empty">${t}</div>`,OUT='<section class="card" id="out"></section>';
 let F={},key='',sheet=null; // filters of the open screen, and what the Excel button writes
 const flt=(n,l,type,o)=>`<label>${l}${type==='select'?`<select data-f="${n}">${o.map(([k,t])=>`<option value="${esc(k)}"${k===(F[n]||'')?' selected':''}>${esc(t)}</option>`).join('')}</select>`:`<input data-f="${n}" type="${type}" value="${esc(F[n]||'')}">`}</label>`;
-const range=()=>flt('from','מתאריך','date')+flt('to','עד תאריך','date'),inR=d=>(!F.from||(d||'')>=F.from)&&(!F.to||(d||'')<=F.to);
+const range=()=>{if(F.from==null&&F.to==null)[F.from,F.to]=ymaDate.month();return flt('from','מתאריך','date')+flt('to','עד תאריך','date')},inR=d=>(!F.from||(d||'')>=F.from)&&(!F.to||(d||'')<=F.to);
 const out=()=>`${btn('xlsx','','ייצוא לאקסל')}${btn('print','','הדפסה')}`,bar=h=>`<section class="card flt noprint">${h}<div class="acts">${btn('clear','','נקה סינון')}${out()}</div></section>`;
-function screen(k,html,after){if(key!==k){key=k;F={}}main.innerHTML=html();const o=$('#out');if(o&&after)o.innerHTML=after();$$('[data-f]').forEach(e=>e.oninput=()=>{F[e.dataset.f]=e.value;$('#out').innerHTML=after()})}
+function screen(k,html,after){if(key!==k){key=k;F={}}main.innerHTML=html();const o=$('#out');const up=()=>{const o=$('#out');o.innerHTML=after();ymaDate.hint(o,F)};if(o&&after)up();$$('[data-f]').forEach(e=>e.oninput=()=>{F[e.dataset.f]=e.value;up()})}
 const A={},V={};
 document.addEventListener('click',async e=>{const b=e.target.closest('main [data-a],#dlg [data-a]');if(!b||b.disabled)return;await busy(b,()=>A[b.dataset.a](b.dataset.id,b))()});
 const sure=(b,q='למחוק? לחצו שוב')=>{if(b.dataset.sure)return true;const t=b.innerHTML;b.dataset.sure=1;b.textContent=q;setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.innerHTML=t}},5000);return false};
