@@ -1,4 +1,6 @@
 // YmaWatermelon: asks before every change to a date (the window is in yma-date.js). app.js still does the saving; only the way in is replaced here.
+// The treatments and clean-up jobs in the counts and in the tasks screen
+{const s=document.createElement('script');s.src='/yma-jobs-melon.js';s.async=false;document.head.append(s)}
 (function(){'use strict';if(!window.ymaDate||typeof saveEventDate!=='function')return;const {ask,say}=window.ymaDate;
 const fname=id=>fields.find(f=>f.id===id)?.name||'',plus=(d,n)=>{const x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
 // The same rules as the database (calculate_planting_dates): a planting moves everything, a hormone moves what depends on it
