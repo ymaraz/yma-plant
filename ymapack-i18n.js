@@ -69,6 +69,7 @@ Tab עובר בין הקודים והכמויות. הכמות והמשקל מת�
 אחוזים|Percent|เปอร์เซ็นต์
 מתעודות כניסה:|From entry notes:|จากใบรับเข้า:
 סיכום|Summary|สรุป
+חודש|Month|เดือน
 לפי הסינון שלמעלה|By the filter above|ตามตัวกรองด้านบน
 כל תעודות המיון|All sorting notes|ใบคัดทั้งหมด
 אין עדיין תעודות מיון|No sorting notes yet|ยังไม่มีใบคัด
@@ -544,5 +545,45 @@ YmaPack בלבד|YmaPack only|เฉพาะ YmaPack
 חסרים פרטים באחת השורות|Details are missing in one of the lines|ข้อมูลในแถวหนึ่งไม่ครบ
 אחת ההזמנות השתנתה או כבר בתעודה אחרת. סגרו ופתחו שוב|One of the orders changed or is already in another note. Close and open again|คำสั่งซื้อหนึ่งเปลี่ยนไปหรืออยู่ในใบอื่นแล้ว ปิดแล้วเปิดใหม่
 התעודה בוטלה וההזמנות חזרו להיות פתוחות|The note was cancelled and the orders are open again|ยกเลิกใบแล้ว และคำสั่งซื้อกลับมาเปิดอีกครั้ง
-ההזמנה נמצאת בתעודה, ומשנים אותה דרך התעודה|The order is in a note, and is changed through the note|คำสั่งซื้ออยู่ในใบแล้ว ให้แก้ไขผ่านใบ`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});
-window.YMA_PAT=(window.YMA_PAT||[]).concat([[/^עריכת הזמנה פרטית מגדל (\d+)$/g,["Edit grower's private order $1",'แก้ไขคำสั่งซื้อส่วนตัว $1']],[/^תעודה (\d+) נשמרה, וההזמנות עודכנו$/g,['Note $1 was saved, and the orders were updated','บันทึกใบ $1 แล้ว และอัปเดตคำสั่งซื้อแล้ว']],[/^ההזמנה נמצאת בתעודה (\d+)\. צריך להסיר אותה מהתעודה קודם$/g,['The order is in note $1. Remove it from the note first','คำสั่งซื้ออยู่ในใบ $1 ให้นำออกจากใบก่อน']],[/^עריכת תעודת משלוח (\d+)$/g,['Edit delivery note $1','แก้ไขใบส่งของ $1']],[/^נבחרו לתעודה \((\d+)\)$/g,['Chosen for the note ($1)','เลือกไว้ในใบ ($1)']],[/^משטחים זמינים \((\d+)\)$/g,['Available pallets ($1)','พาเลทที่พร้อม ($1)']],[/^(\d+) זמינים · (\d+) נבחרו$/g,['$1 available · $2 chosen','พร้อม $1 · เลือก $2']],[/^([\d,]+) משטחים · ([\d,]+) אריזות · ([\d.,]+) ק״ג$/g,['$1 pallets · $2 packages · $3 kg','$1 พาเลท · $2 บรรจุภัณฑ์ · $3 กก.']],[/^([\d,]+) אריזות · ([\d.,]+) ק״ג$/g,['$1 packages · $2 kg','$1 บรรจุภัณฑ์ · $2 กก.']],[/^(?:בחירת|החזרת|הסרת) משטח (.+)$/g,['Pallet $1','พาเลท $1']],[/^משטח (.+) נשמר$/g,['Pallet $1 was saved','บันทึกพาเลท $1 แล้ว']],[/^שורה (\d+)$/g,['Line $1','แถว $1']],[/^נבחרו (\d+) מתוך (\d+)$/g,['$1 of $2 chosen','เลือก $1 จาก $2']],[/^אושרו (\d+)$/g,['$1 confirmed','ยืนยัน $1']],[/^משטח (\S+) סומן$/g,['Pallet $1 marked','เลือกพาเลท $1 แล้ว']],[/תעודת מיון (\d+) נשמרה/g,['Sorting note $1 was saved','บันทึกใบคัด $1 แล้ว']],[/תעודת מיון (\d+)/g,['Sorting note $1','ใบคัด $1']],[/תעודת כניסה (\d+) נשמרה/g,['Entry note $1 was saved','บันทึกใบรับเข้า $1 แล้ว']],[/תעודת כניסה (\d+)/g,['Entry note $1','ใบรับเข้า $1']],[/^תעודה (\d+)$/g,['Note $1','ใบ $1']],[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();
+ההזמנה נמצאת בתעודה, ומשנים אותה דרך התעודה|The order is in a note, and is changed through the note|คำสั่งซื้ออยู่ในใบแล้ว ให้แก้ไขผ่านใบ
+סיכום משטחים|Pallet summary|สรุปพาเลท
+בניית דוח|Build a report|สร้างรายงาน
+טבלת סיכומים|Summaries table|ตารางสรุป
+טבלאות מקררים, פריטים נלווים, ספקים, משווקים וסיכומים|Cold rooms, extra items, suppliers, marketers and summaries tables|ตารางห้องเย็น ของเสริม ซัพพลายเออร์ ผู้จัดจำหน่าย และสรุป
+כותבים קוד או בוחרים מהרשימה, והטבלה מתעדכנת מיד|Type a code or choose from the list, and the table updates at once|พิมพ์รหัสหรือเลือกจากรายการ ตารางจะอัปเดตทันที
+סיכום לפי|Summary by|สรุปตาม
+קוד הסיכום|Summary code|รหัสสรุป
+מספר חיצוני|External number|หมายเลขภายนอก
+כל המשטחים|All pallets|พาเลททั้งหมด
+נשלחו|Sent|ส่งแล้ว
+סוג תוצרת|Produce type|ประเภทผลผลิต
+כל סוגי התוצרת|All produce|ผลผลิตทั้งหมด
+כל הזנים|All varieties|ทุกพันธุ์
+כל הגדלים|All sizes|ทุกขนาด
+כל האיכויות|All qualities|ทุกคุณภาพ
+כל היעדים|All destinations|ปลายทางทั้งหมด
+כל האריזות|All packages|บรรจุภัณฑ์ทั้งหมด
+כל המקררים|All cold rooms|ห้องเย็นทั้งหมด
+כל המשווקים|All marketers|ผู้จัดจำหน่ายทั้งหมด
+אין קוד כזה. מוצג עדיין הסיכום הקודם.|No such code. The previous summary is still shown.|ไม่มีรหัสนี้ ยังแสดงสรุปก่อนหน้า
+סה״כ שורות|Total lines|รวมแถว
+סה״כ משטחים|Total pallets|รวมพาเลท
+סה״כ משקל (ק״ג)|Total weight (kg)|น้ำหนักรวม (กก.)
+קודם מוסיפים סיכום ב|First add a summary in the |เพิ่มสรุปก่อนใน
+אין עדיין סיכומים|No summaries yet|ยังไม่มีสรุป
+לפי מה לסכם|What to sum by|สรุปตามอะไร
+לפי מה מסכמים|Sums by|สรุปตาม
+קוד או מילה|Code or word|รหัสหรือคำ
+לא נמצא סיכום כזה|No such summary|ไม่พบสรุปนี้
+הסיכומים שאפשר לבחור במסך סיכום משטחים. הטבלה משותפת לכל המשתמשים.|The summaries offered in the pallet summary screen. The table is shared by all users.|สรุปที่เลือกได้ในหน้าสรุปพาเลท ผู้ใช้ทุกคนใช้ตารางร่วมกัน
++ הוספת סיכום|+ Add summary|+ เพิ่มสรุป
+עריכת סיכום|Edit summary|แก้ไขสรุป
+סיכום חדש|New summary|สรุปใหม่
+לוחצים לפי הסדר שרוצים. לחיצה נוספת מורידה.|Press in the order you want. Press again to remove.|กดตามลำดับที่ต้องการ กดอีกครั้งเพื่อเอาออก
+כך ייראה השם:|The name will be:|ชื่อจะเป็น:
+עוד לא נבחר|Nothing chosen yet|ยังไม่ได้เลือก
+צריך לבחור לפחות דבר אחד|Choose at least one|เลือกอย่างน้อยหนึ่งรายการ
+הקוד כבר תפוס|The code is already taken|รหัสนี้ถูกใช้แล้ว
+למחוק את הסיכום?|Delete the summary?|ลบสรุปนี้หรือไม่
+המשטחים והתעודות לא נמחקים, רק האפשרות לסכם כך.|Pallets and notes are not deleted, only this way of summing.|พาเลทและใบส่งของไม่ถูกลบ ลบเฉพาะรูปแบบสรุปนี้`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});
+window.YMA_PAT=(window.YMA_PAT||[]).concat([[/^כבר יש סיכום כזה, בקוד (\d+)$/g,['This summary already exists, code $1','มีสรุปนี้แล้ว รหัส $1']],[/^עריכת הזמנה פרטית מגדל (\d+)$/g,["Edit grower's private order $1",'แก้ไขคำสั่งซื้อส่วนตัว $1']],[/^תעודה (\d+) נשמרה, וההזמנות עודכנו$/g,['Note $1 was saved, and the orders were updated','บันทึกใบ $1 แล้ว และอัปเดตคำสั่งซื้อแล้ว']],[/^ההזמנה נמצאת בתעודה (\d+)\. צריך להסיר אותה מהתעודה קודם$/g,['The order is in note $1. Remove it from the note first','คำสั่งซื้ออยู่ในใบ $1 ให้นำออกจากใบก่อน']],[/^עריכת תעודת משלוח (\d+)$/g,['Edit delivery note $1','แก้ไขใบส่งของ $1']],[/^נבחרו לתעודה \((\d+)\)$/g,['Chosen for the note ($1)','เลือกไว้ในใบ ($1)']],[/^משטחים זמינים \((\d+)\)$/g,['Available pallets ($1)','พาเลทที่พร้อม ($1)']],[/^(\d+) זמינים · (\d+) נבחרו$/g,['$1 available · $2 chosen','พร้อม $1 · เลือก $2']],[/^([\d,]+) משטחים · ([\d,]+) אריזות · ([\d.,]+) ק״ג$/g,['$1 pallets · $2 packages · $3 kg','$1 พาเลท · $2 บรรจุภัณฑ์ · $3 กก.']],[/^([\d,]+) אריזות · ([\d.,]+) ק״ג$/g,['$1 packages · $2 kg','$1 บรรจุภัณฑ์ · $2 กก.']],[/^(?:בחירת|החזרת|הסרת) משטח (.+)$/g,['Pallet $1','พาเลท $1']],[/^משטח (.+) נשמר$/g,['Pallet $1 was saved','บันทึกพาเลท $1 แล้ว']],[/^שורה (\d+)$/g,['Line $1','แถว $1']],[/^נבחרו (\d+) מתוך (\d+)$/g,['$1 of $2 chosen','เลือก $1 จาก $2']],[/^אושרו (\d+)$/g,['$1 confirmed','ยืนยัน $1']],[/^משטח (\S+) סומן$/g,['Pallet $1 marked','เลือกพาเลท $1 แล้ว']],[/תעודת מיון (\d+) נשמרה/g,['Sorting note $1 was saved','บันทึกใบคัด $1 แล้ว']],[/תעודת מיון (\d+)/g,['Sorting note $1','ใบคัด $1']],[/תעודת כניסה (\d+) נשמרה/g,['Entry note $1 was saved','บันทึกใบรับเข้า $1 แล้ว']],[/תעודת כניסה (\d+)/g,['Entry note $1','ใบรับเข้า $1']],[/^תעודה (\d+)$/g,['Note $1','ใบ $1']],[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();
