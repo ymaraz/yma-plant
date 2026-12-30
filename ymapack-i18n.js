@@ -29,6 +29,12 @@
 חזרה לתעודה|Back to the note|กลับไปที่ใบ
 המשטח החדש ביותר מופיע ראשון.|The newest pallet is first.|พาเลทใหม่ล่าสุดอยู่ก่อน
 מספר משטח או מגדל|Pallet number or grower|หมายเลขพาเลทหรือผู้ปลูก
+כל המגדלים|All growers|ผู้ปลูกทั้งหมด
+Tab עובר בין הקודים והכמויות. הכמות והמשקל מתמלאים לבד.|Tab moves between the codes and the amounts. The amount and the weight fill in by themselves.|Tab เลื่อนระหว่างรหัสและจำนวน จำนวนและน้ำหนักจะเติมเอง
++ עוד שורה לאותו משטח|+ Another line on the same pallet|+ เพิ่มแถวในพาเลทเดียวกัน
+משקל, מחושב לבד|Weight, calculated by itself|น้ำหนัก คำนวณเอง
+אין לתחתית הזאת משקל פרי, ולכן אי אפשר לחשב את המשקל. מוסיפים אותו בטבלת אריזות.|This base has no fruit weight, so the weight can’t be calculated. Add it in the packaging table.|ฐานนี้ไม่มีน้ำหนักผลไม้ จึงคำนวณน้ำหนักไม่ได้ เพิ่มได้ในตารางบรรจุภัณฑ์
+אין לתחתית משקל פרי בטבלת אריזות|The base has no fruit weight in the packaging table|ฐานไม่มีน้ำหนักผลไม้ในตารางบรรจุภัณฑ์
 מוצג למטה|Shown below|แสดงด้านล่าง
 הדפסת מדבקה|Print label|พิมพ์ฉลาก
 אין משטחים שמתאימים לסינון|No pallets match the filter|ไม่มีพาเลทตามตัวกรอง

@@ -22,7 +22,7 @@ document.addEventListener('change',e=>{const t=e.target;if(late(t)&&t._k){e.stop
 document.addEventListener('focusout',e=>{const t=e.target;if(!late(t))return;t._k=0;if(t._p){t._p=0;if(t.isConnected)fire(t)}},true);
 // ---- Forms of an existing record: asked on saving, only about dates that changed
 const label=i=>[...(i.closest('label')?.childNodes||[])].filter(n=>n!==i&&!n.contains?.(i)).map(n=>n.textContent).join(' ').replace(/\s*\(.*\)\s*$/,'').trim()||i.getAttribute('aria-label')||'';
-document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches?.('form[data-ed]'))return;const L=[...f.querySelectorAll('input[type=date]')].filter(i=>i.value!==i.defaultValue),key=L.map(i=>i.name+i.value).join();if(!L.length||f._yd===key)return;
+document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches?.('form[data-ed]'))return;const L=[...f.elements].filter(i=>i.type==='date'&&i.value!==i.defaultValue),key=L.map(i=>i.name+i.value).join();if(!L.length||f._yd===key)return;
  e.preventDefault();e.stopImmediatePropagation();const b=e.submitter,box=f.closest('dialog,main,section')||f,[a,...o]=L,ok=await ask({name:[box.querySelector('h1,h2')?.textContent.trim(),label(a)].filter(Boolean).join(' · '),from:a.defaultValue,to:a.value,moves:o.map(i=>[label(i),i.defaultValue,i.value])});
  if(ok){f._yd=key;b&&b.form===f&&!b.disabled?f.requestSubmit(b):f.requestSubmit()}else{for(const i of L){i.value=i.defaultValue;fire(i)}say()}},true);
 window.ymaDate={ask,say,fmt,NO};
