@@ -37,7 +37,6 @@ Tab עובר בין הקודים והכמויות. הכמות והמשקל מת�
 אין לתחתית משקל פרי בטבלת אריזות|The base has no fruit weight in the packaging table|ฐานไม่มีน้ำหนักผลไม้ในตารางบรรจุภัณฑ์
 מוצג למטה|Shown below|แสดงด้านล่าง
 הדפסת מדבקה|Print label|พิมพ์ฉลาก
-אין משטחים שמתאימים לסינון|No pallets match the filter|ไม่มีพาเลทตามตัวกรอง
 מקלידים קוד בכל שדה, ו-Enter עובר לשדה הבא. הכמות והמשקל מתמלאים לבד.|Type a code in each field; Enter moves to the next one. The amount and the weight fill in by themselves.|พิมพ์รหัสในแต่ละช่อง กด Enter ไปช่องถัดไป จำนวนและน้ำหนักจะเติมเอง
 משקל (ק״ג)|Weight (kg)|น้ำหนัก (กก.)
 משקל האריזות|Packaging weight|น้ำหนักบรรจุภัณฑ์
@@ -70,6 +69,19 @@ Tab עובר בין הקודים והכמויות. הכמות והמשקל מת�
 מתעודות כניסה:|From entry notes:|จากใบรับเข้า:
 סיכום|Summary|สรุป
 חודש|Month|เดือน
+סיכום משלוחים|Shipments summary|สรุปการจัดส่ง
+סיכום קבלת תוצרת|Incoming produce summary|สรุปการรับผลผลิต
+טרנזיט|Transit|ทรานซิต
+כל הסוגים|All types|ทุกประเภท
+כל הנהגים|All drivers|คนขับทั้งหมด
+כל סוגי המשטח|All pallet types|พาเลททุกประเภท
+תעודות לאותו יעד באותו יום|Notes to one destination on one day|ใบไปปลายทางเดียวกันในวันเดียวกัน
+בשורה אחת|In one line|ในแถวเดียว
+להפריד|Separate|แยก
+סה״כ תעודות|Total notes|รวมใบ
+של איזה מסך|For which screen|ของหน้าไหน
+לכל מסך יש רשימת סיכומים וקודים משלו. הטבלה משותפת לכל המשתמשים.|Each screen has its own summaries and codes. The table is shared by all users.|แต่ละหน้ามีสรุปและรหัสของตัวเอง ผู้ใช้ทุกคนใช้ตารางร่วมกัน
+רשימת המשלוחים, קבוע|Shipments list, fixed|รายการจัดส่ง คงที่
 לפי הסינון שלמעלה|By the filter above|ตามตัวกรองด้านบน
 כל תעודות המיון|All sorting notes|ใบคัดทั้งหมด
 אין עדיין תעודות מיון|No sorting notes yet|ยังไม่มีใบคัด
@@ -487,6 +499,7 @@ YmaPack בלבד|YmaPack only|เฉพาะ YmaPack
 אין עדיין מסירות|No handovers yet|ยังไม่มีการส่งมอบ
 אין עדיין מוצרים|No products yet|ยังไม่มีสินค้า
 אין תנועות בתאריכים האלה|No movements on these dates|ไม่มีการเคลื่อนไหวในวันที่เหล่านี้
+אין משטחים שמתאימים לסינון|No pallets match the filter|ไม่มีพาเลทที่ตรงกับตัวกรอง
 אין נתונים שמתאימים לסינון|No data matches the filter|ไม่มีข้อมูลตรงกับตัวกรอง
 לא נארז כלום ביום הזה|Nothing was packed on this day|ไม่มีการบรรจุในวันนี้
 אין קבלות שמחכות למיון|No receipts wait for sorting|ไม่มีใบรับที่รอคัด
@@ -575,7 +588,6 @@ YmaPack בלבד|YmaPack only|เฉพาะ YmaPack
 לפי מה מסכמים|Sums by|สรุปตาม
 קוד או מילה|Code or word|รหัสหรือคำ
 לא נמצא סיכום כזה|No such summary|ไม่พบสรุปนี้
-הסיכומים שאפשר לבחור במסך סיכום משטחים. הטבלה משותפת לכל המשתמשים.|The summaries offered in the pallet summary screen. The table is shared by all users.|สรุปที่เลือกได้ในหน้าสรุปพาเลท ผู้ใช้ทุกคนใช้ตารางร่วมกัน
 + הוספת סיכום|+ Add summary|+ เพิ่มสรุป
 עריכת סיכום|Edit summary|แก้ไขสรุป
 סיכום חדש|New summary|สรุปใหม่
