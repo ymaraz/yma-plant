@@ -96,4 +96,4 @@ const FACTS={
  ymafreeze:[['ymafreeze','fz_home'],'frz',s=>[['משטחים במקררים',s.c.length],['משטחים בהקפאה',inside(s.z).length]]],
  ymapack:[PK,'pack',s=>[['משטחים שנארזו',np(s.L)],['ארוז (ק״ג)',sum(s.L,x=>x.w)],['נשלח ללקוחות (ק״ג)',sum(s.L.filter(x=>x.n),x=>x.w)]]]};
 async function facts(app,P){const [n,k,f]=FACTS[app];if(!can(...n))return null;return f(await source(k,P))}
-return {REPORTS:REPORTS.filter(ok),every:REPORTS,make,facts,old}};
+return {REPORTS:REPORTS.filter(ok),every:REPORTS,make,facts,old,source,sorting}};

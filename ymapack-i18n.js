@@ -597,5 +597,30 @@ YmaPack בלבד|YmaPack only|เฉพาะ YmaPack
 צריך לבחור לפחות דבר אחד|Choose at least one|เลือกอย่างน้อยหนึ่งรายการ
 הקוד כבר תפוס|The code is already taken|รหัสนี้ถูกใช้แล้ว
 למחוק את הסיכום?|Delete the summary?|ลบสรุปนี้หรือไม่
-המשטחים והתעודות לא נמחקים, רק האפשרות לסכם כך.|Pallets and notes are not deleted, only this way of summing.|พาเลทและใบส่งของไม่ถูกลบ ลบเฉพาะรูปแบบสรุปนี้`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});
+המשטחים והתעודות לא נמחקים, רק האפשרות לסכם כך.|Pallets and notes are not deleted, only this way of summing.|พาเลทและใบส่งของไม่ถูกลบ ลบเฉพาะรูปแบบสรุปนี้
+נתונים להשלמה|Missing data|ข้อมูลที่ต้องกรอก
+ממלאים ישר בשורה, ו-Enter עובר לשורה הבאה. מה שנשמר יורד מהרשימה.|Fill in on the line; Enter moves to the next one. What is saved leaves the list.|กรอกในแถวได้เลย กด Enter ไปแถวถัดไป รายการที่บันทึกแล้วจะหายจากรายการ
+מכסים בלי משקל ריק|Lids without an empty weight|ฝาที่ไม่มีน้ำหนักเปล่า
+תחתיות בלי משקל ריק|Bottoms without an empty weight|ก้นกล่องที่ไม่มีน้ำหนักเปล่า
+פריטים בלי מינימום במלאי|Items without a stock minimum|รายการที่ไม่มีสต็อกขั้นต่ำ
+מגדלים בלי מייל|Growers without an email|ผู้ปลูกที่ไม่มีอีเมล
+משפיע על הנטו של המשטח|Affects the pallet’s net weight|มีผลต่อน้ำหนักสุทธิของพาเลท
+מדבקות, מאסטרים ועוד|Stickers, masters and more|สติกเกอร์ กล่องใหญ่ และอื่นๆ
+אי אפשר לשלוח להם תעודות|Notes cannot be sent to them|ส่งใบให้ไม่ได้
+אותו ערך לכל השורות שמוצגות|The same value for all the lines shown|ค่าเดียวกันทุกแถวที่แสดง
+מילוי|Fill|กรอก
+לא נדרש|Not needed|ไม่จำเป็น
+סומן לא נדרש|Marked as not needed|ทำเครื่องหมายว่าไม่จำเป็น
+חזרה למה שחסר|Back to what is missing|กลับไปที่ข้อมูลที่ขาด
+החזרה לרשימה|Back to the list|คืนสู่รายการ
+חזר לרשימה|Back in the list|คืนสู่รายการแล้ว
+שמירת מה שמילאתי|Save what I filled in|บันทึกที่กรอก
+ממתינות לשמירה:|Waiting to be saved:|รอบันทึก:
+אין שורות שסומנו|No lines are marked|ไม่มีแถวที่ทำเครื่องหมาย
+הכול מלא|Everything is filled in|กรอกครบแล้ว
+אין שורות ריקות|There are no empty lines|ไม่มีแถวว่าง
+צריך לרשום ערך|Write a value|ต้องใส่ค่า
+עוד לא מולאו שורות|No lines were filled in yet|ยังไม่ได้กรอกแถวใด
+כתובת מייל לא תקינה:|The email address is not valid:|อีเมลไม่ถูกต้อง:
+ערך לא תקין:|The value is not valid:|ค่าไม่ถูกต้อง:`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]});
 window.YMA_PAT=(window.YMA_PAT||[]).concat([[/^כבר יש סיכום כזה, בקוד (\d+)$/g,['This summary already exists, code $1','มีสรุปนี้แล้ว รหัส $1']],[/^עריכת הזמנה פרטית מגדל (\d+)$/g,["Edit grower's private order $1",'แก้ไขคำสั่งซื้อส่วนตัว $1']],[/^תעודה (\d+) נשמרה, וההזמנות עודכנו$/g,['Note $1 was saved, and the orders were updated','บันทึกใบ $1 แล้ว และอัปเดตคำสั่งซื้อแล้ว']],[/^ההזמנה נמצאת בתעודה (\d+)\. צריך להסיר אותה מהתעודה קודם$/g,['The order is in note $1. Remove it from the note first','คำสั่งซื้ออยู่ในใบ $1 ให้นำออกจากใบก่อน']],[/^עריכת תעודת משלוח (\d+)$/g,['Edit delivery note $1','แก้ไขใบส่งของ $1']],[/^נבחרו לתעודה \((\d+)\)$/g,['Chosen for the note ($1)','เลือกไว้ในใบ ($1)']],[/^משטחים זמינים \((\d+)\)$/g,['Available pallets ($1)','พาเลทที่พร้อม ($1)']],[/^(\d+) זמינים · (\d+) נבחרו$/g,['$1 available · $2 chosen','พร้อม $1 · เลือก $2']],[/^([\d,]+) משטחים · ([\d,]+) אריזות · ([\d.,]+) ק״ג$/g,['$1 pallets · $2 packages · $3 kg','$1 พาเลท · $2 บรรจุภัณฑ์ · $3 กก.']],[/^([\d,]+) אריזות · ([\d.,]+) ק״ג$/g,['$1 packages · $2 kg','$1 บรรจุภัณฑ์ · $2 กก.']],[/^(?:בחירת|החזרת|הסרת) משטח (.+)$/g,['Pallet $1','พาเลท $1']],[/^משטח (.+) נשמר$/g,['Pallet $1 was saved','บันทึกพาเลท $1 แล้ว']],[/^שורה (\d+)$/g,['Line $1','แถว $1']],[/^נבחרו (\d+) מתוך (\d+)$/g,['$1 of $2 chosen','เลือก $1 จาก $2']],[/^אושרו (\d+)$/g,['$1 confirmed','ยืนยัน $1']],[/^משטח (\S+) סומן$/g,['Pallet $1 marked','เลือกพาเลท $1 แล้ว']],[/תעודת מיון (\d+) נשמרה/g,['Sorting note $1 was saved','บันทึกใบคัด $1 แล้ว']],[/תעודת מיון (\d+)/g,['Sorting note $1','ใบคัด $1']],[/תעודת כניסה (\d+) נשמרה/g,['Entry note $1 was saved','บันทึกใบรับเข้า $1 แล้ว']],[/תעודת כניסה (\d+)/g,['Entry note $1','ใบรับเข้า $1']],[/^תעודה (\d+)$/g,['Note $1','ใบ $1']],[/(\d+) ימים/g,['$1 days','$1 วัน']]])})();

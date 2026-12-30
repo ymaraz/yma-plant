@@ -60,7 +60,9 @@ const A={xlsx,print:()=>window.print(),
 document.addEventListener('click',e=>{const b=e.target.closest('main [data-a]');if(b)busy(b,()=>A[b.dataset.a](b.dataset.id,b))()});
 async function loadSaved(){saved=await run(db.from('yr_reports').select('id,name,def').order('name'));$('#mine').innerHTML=saved.map(s=>`<a href="#mix/${s.id}">${K(s.name)}</a>`).join('');$('#mineG').hidden=!saved.length}
 
-const V={};
+const V={};let CK=null;
+// ---- What needs checking (ymareport-check.js)
+V.check=my=>{sheets=[];return CK.show(my,main,head,x=>x===seq,APPS)};
 // ---- Home
 V.home=async my=>{const L=APPS().filter(a=>R.REPORTS.some(r=>r.app===a.key)),pr=rep('progress');sheets=[];
  if(!main.querySelector('[data-home]'))main.innerHTML=head('כל הדוחות במקום אחד')+`<div data-home class="stk">${pr?`<section class="card"><div class="sp hdr"><h2>התקדמות העבודות העונה</h2><a class="btn2" href="#r/progress">לדוח המלא</a></div><div id="pg">${wait}</div></section>`:''}<div class="yt">${L.map(a=>`<section class="yc" style="--c:${a.line};--b:${a.bg};--i:${a.ink}"><h2${dir(a.name)}>${a.name}</h2><div class="yf" data-f="${a.key}">${wait}</div><a class="btn2" href="#all/${a.key}"><span>לדוחות</span> (${R.REPORTS.filter(r=>r.app===a.key).length})</a></section>`).join('')}</div></div>`;
@@ -93,7 +95,7 @@ V.mix=async(my,id)=>{const s=id&&saved.find(x=>x.id===id);if(id&&!s){location.re
  if(my===seq)sheets=L.filter(r=>got.get(r.id)?.rows.length).map(r=>[r,got.get(r.id),got.get(r.id).rows])};
 function pick(){$$('[data-p]').forEach(e=>e.onchange=()=>{if(e.dataset.p==='m'&&!e.value)return;P[e.dataset.p]=e.value;again()})}
 
-// ---- Addresses: #home, #all, #all/<app>, #r/<report>, #mix, #mix/<saved report>
+// ---- Addresses: #home, #check, #all, #all/<app>, #r/<report>, #mix, #mix/<saved report>
 const again=()=>{const y=scrollY;route();scrollTo(0,y)};
 function route(){const my=++seq,[v,a]=location.hash.slice(1).split('/'),k=V[v]?v:'home';if(k!=='r')delete main.dataset.r;if(k!=='mix')delete main.dataset.mix;const at=k==='r'&&rep(a)?'#all/'+rep(a).app:location.hash||'#home';
  $$('nav a').forEach(x=>{const h=x.getAttribute('href');h===at||k==='home'&&h==='#home'?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});
@@ -104,10 +106,11 @@ const getMe=id=>run(db.from('profiles').select('full_name,role,packing_only,perm
 function live(id){const C=window.ymaCore,b=C.bell(db,id,$('#bell'));C.theme(db).catch(()=>{});
  C.sync(db,async t=>{if(t.has('notif'))b.load();if(t.has('design'))C.theme(db).catch(()=>{});
   if(t.has('perms')){const n=await getMe(id).catch(()=>null);if(n&&JSON.stringify(n)!==JSON.stringify(me))return location.reload()}
-  if(R.old(t))C.whenIdle('screen',again)})}
+  if(R.old(t)|location.hash==='#check')C.whenIdle('screen',again)})}
 (async()=>{const g=$('#gate');try{const {data:{session}}=await db.auth.getSession();if(!session){g.innerHTML='<h2>צריך להיכנס ל-YMARAZ</h2><p>הכניסה ל-YmaReport היא דרך המערכת הראשית.</p><a class="btn" href="/">לכניסה</a>';return}
  me=await getMe(session.user.id);if(!window.ymaPerms.visible(me,APP))throw new Error('YmaReport פתוח למנהלים בלבד.');
  R=window.yrData({db,run,can:(a,s)=>window.ymaPerms.visible(me,a)&&window.ymaPerms.can(me,a,s,'v'),num,sum,cmp,today,add});
+ CK=window.yrCheck({$,$$,esc,db,run,can:(a,s)=>window.ymaPerms.visible(me,a)&&window.ymaPerms.can(me,a,s,'v'),see:a=>window.ymaPerms.visible(me,a),source:R.source,sorting:R.sorting,num,cmp,today,add,K,dlg,busy,toast,again,edit:()=>(me.role==='admin'||me.perms?.[APP]?.ro!==true)&&window.ymaPerms.visible(me,'ymawatermelon')&&window.ymaPerms.can(me,'ymawatermelon','fields','e')});Object.assign(A,CK.A);
  $('#apps').innerHTML=APPS().filter(a=>R.REPORTS.some(r=>r.app===a.key)).map(a=>`<a href="#all/${a.key}">${dot(a)}<span${dir(a.name)}>${a.name}</span><small>${R.REPORTS.filter(r=>r.app===a.key).length}</small></a>`).join('');
  await loadSaved();$('#who').textContent=me.full_name||'';live(session.user.id);g.hidden=true;$('#shell').hidden=false;route()}catch(e){g.innerHTML=`<h2>לא ניתן לפתוח את YmaReport</h2><p>${esc(e.message)}</p><a class="btn" href="/">חזרה ל-YMARAZ</a>`}})();
 })();

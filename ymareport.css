@@ -19,3 +19,8 @@ main .btn2,main .btn{display:inline-flex;gap:6px;align-items:center;justify-cont
 @media(min-width:821px){#apps,#mine{display:flex;flex-direction:column;gap:2px}.brand{padding:0 16px;gap:6px}.brand b{font-size:16px;white-space:nowrap}}
 @media print{.gt tfoot{display:table-row-group}.ym{display:block}.ys{break-inside:auto}.ys h3{break-after:avoid}.gt tr{break-inside:avoid}}
 td.lg{white-space:normal!important;min-width:260px}
+
+/* What needs checking */
+.ck_{display:grid;grid-template-columns:52px minmax(0,1fr) max-content;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.ck_>b{font-size:24px;text-align:center;color:#a3231b}.ck_.ok>b,.okk{color:#17803f}.okk{font-weight:700}.dark .ck_>b{color:#ff9b93}.dark .ck_.ok>b,.dark .okk{color:#a7e8bf}.ck_ strong{font-weight:700}.ck_ button,.ck_ .btn2{min-height:44px}[dir=rtl] .ckh{text-align:right}.dark .ckh{color:var(--ink)!important}
+.dn{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--ink);flex:none}.dn span{flex:1}.dn input{width:130px;margin:0}
+@media(max-width:560px){.ck_{grid-template-columns:40px minmax(0,1fr)}.ck_>.btn2,.ck_>button,.ck_>.okk{grid-column:2;justify-self:start}}

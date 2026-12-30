@@ -147,4 +147,68 @@
 אין דוחות פתוחים עבורך ב-YmaReport. פנה למנהל.|No YmaReport reports are open for you. Ask a manager.|ไม่มีรายงาน YmaReport สำหรับคุณ ติดต่อผู้จัดการ
 הכניסה ל-YmaReport היא דרך המערכת הראשית.|Sign in to YmaReport through the main system.|เข้าสู่ YmaReport ผ่านระบบหลัก
 YmaReport פתוח למנהלים בלבד.|YmaReport is open to managers only.|YmaReport เปิดให้ผู้จัดการเท่านั้น
-לא ניתן לפתוח את YmaReport|YmaReport cannot be opened|เปิด YmaReport ไม่ได้`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]})})();
+לא ניתן לפתוח את YmaReport|YmaReport cannot be opened|เปิด YmaReport ไม่ได้
+ריסוס|Spraying|การพ่นยา
+יומן ריסוסים|Spray log|บันทึกการพ่นยา
+לבדיקה|To check|ต้องตรวจสอบ
+מה שנראה חסר או לא מתאים, בכל היישומים. שורה שתיקנתם נעלמת מכאן לבד.|What looks missing or does not fit, in all the apps. A line you put right leaves by itself.|สิ่งที่ขาดหรือไม่ตรงกันในทุกแอป แถวที่แก้ไขแล้วจะหายไปเอง
+דורש טיפול|Needs attention|ต้องจัดการ
+כל הבדיקות|All checks|การตรวจทั้งหมด
+תקין|OK|ปกติ
+ועוד|and more|และอีก
+בתאריך|On|วันที่
+מספר|No.|เลขที่
+תיקון|Fix|แก้ไข
+להשלמה|Fill in|กรอกข้อมูล
+דיווחי נוכחות בלי כניסה או בלי יציאה|Attendance without clock-in or clock-out|ลงเวลาไม่มีเข้าหรือไม่มีออก
+מתחילת החודש הקודם|Since the start of last month|ตั้งแต่ต้นเดือนที่แล้ว
+דיווחים שחופפים בשעות|Reports with overlapping hours|รายงานที่เวลาทับซ้อนกัน
+אותו עובד, אותו יום|Same worker, same day|คนงานเดียวกัน วันเดียวกัน
+תעודות משלוח פתוחות|Open delivery notes|ใบส่งของที่ยังเปิดอยู่
+תעודות שעוד לא נסגרו|Notes not closed yet|ใบที่ยังไม่ปิด
+לתעודות|To the notes|ไปที่ใบ
+תעודות כניסה שלא הסתיימו|Entry notes not finished|ใบรับเข้าที่ยังไม่เสร็จ
+קבלת תוצרת|Incoming produce|รับผลผลิต
+לקבלת תוצרת|To incoming produce|ไปที่รับผลผลิต
+מלאי אריזות במינוס|Packaging stock below zero|สต็อกบรรจุภัณฑ์ติดลบ
+יצא יותר ממה שנקלט|More went out than came in|ออกมากกว่ารับเข้า
+למלאי|To stock|ไปที่สต็อก
+מספר משטח כפול|Pallet number used twice|เลขพาเลทซ้ำ
+אותו מספר ביותר ממשטח אחד|The same number on more than one pallet|เลขเดียวกันมากกว่าหนึ่งพาเลท
+לתעודות משטח|To pallets|ไปที่พาเลท
+נתונים חסרים בטבלאות|Data missing in the tables|ข้อมูลที่ขาดในตาราง
+משקלים, מינימום ומיילים|Weights, minimums and emails|น้ำหนัก ขั้นต่ำ และอีเมล
+מכסים בלי משקל ריק|lids without an empty weight|ฝาที่ไม่มีน้ำหนักเปล่า
+תחתיות בלי משקל ריק|bottoms without an empty weight|ก้นกล่องที่ไม่มีน้ำหนักเปล่า
+פריטים בלי מינימום במלאי|items without a stock minimum|รายการที่ไม่มีสต็อกขั้นต่ำ
+מגדלים בלי מייל|growers without an email|ผู้ปลูกที่ไม่มีอีเมล
+עבודות בשדה|Field work|งานในแปลง
+עבודות באיחור|Overdue jobs|งานเลยกำหนด
+אבטיח, ענבים ותמרים|Watermelon, grapes and dates|แตงโม องุ่น และอินทผลัม
+ל-YmaTask|To YmaTask|ไปที่ YmaTask
+ל-YmaVehicles|To YmaVehicles|ไปที่ YmaVehicles
+חלקות אבטיח בלי מספר מנהרות|Watermelon plots without a tunnel count|แปลงแตงโมที่ไม่มีจำนวนอุโมงค์
+בלי המספר אין סה״כ מים בתוכנית ההשקיה|Without it the irrigation plan has no total water|ถ้าไม่มีตัวเลขนี้ แผนการให้น้ำจะไม่มียอดรวม
+חלקות ענבים בלי דונם|Grape plots without dunams|แปลงองุ่นที่ไม่มีจำนวนดูนัม
+נדרש לחישוב כמות החומר בריסוס|Needed to work out the amount of material|ใช้คำนวณปริมาณสาร
+ריסוסים בלי תאריך|Sprayings without a date|การพ่นยาที่ไม่มีวันที่
+ליומן הריסוסים|To the spray log|ไปที่บันทึกการพ่นยา
+חומרי ריסוס בלי ימי המתנה|Spray materials without waiting days|สารที่ไม่มีวันรอ
+הימים מהריסוס עד הקטיף, לפי התווית|The days from spraying to harvest, by the label|จำนวนวันจากพ่นยาถึงเก็บเกี่ยวตามฉลาก
+קטיף שמתוכנן מוקדם מדי אחרי ריסוס|Harvest planned too soon after spraying|เก็บเกี่ยวเร็วเกินไปหลังพ่นยา
+לפי ימי ההמתנה ברשימת החומרים|By the waiting days in the materials list|ตามวันรอในรายการสาร
+הוראות ייצור תקועות|Stuck production orders|ใบสั่งผลิตที่ติดขัด
+הוראות בסטטוס תקוע|Orders with the status Stuck|ใบสั่งที่มีสถานะติดขัด
+להוראות ייצור|To production orders|ไปที่ใบสั่งผลิต
+מגדלים שהמיון שלהם לא מתאים|Growers whose sorting does not fit|ผู้ปลูกที่ข้อมูลการคัดไม่ตรง
+מוין יותר משנכנס, או יצא יותר ממה שמוין|More sorted than came in, or more went out than was sorted|คัดมากกว่ารับเข้า หรือออกมากกว่าที่คัด
+למיון מגדלים|To growers’ sorting|ไปที่การคัดของผู้ปลูก
+טסטים שעבר זמנם|Overdue vehicle tests|ตรวจสภาพเลยกำหนด
+טיפולים שעבר זמנם|Overdue services|บำรุงรักษาเลยกำหนด
+כלי עבודה ורכבים|Machines and vehicles|เครื่องจักรและยานพาหนะ
+הכול תקין. אין כרגע מה לתקן.|Everything is fine. There is nothing to fix now.|ทุกอย่างปกติ ไม่มีอะไรต้องแก้ไข
+מספר מנהרות בחלקות האבטיח|Tunnel count of the watermelon plots|จำนวนอุโมงค์ของแปลงแตงโม
+אפשר למלא חלק ולהמשיך אחר כך|You can fill in some and go on later|กรอกบางส่วนแล้วทำต่อภายหลังได้
+עוד לא מולאו שורות|No lines were filled in yet|ยังไม่ได้กรอกแถวใด
+שמירה|Save|บันทึก
+ביטול|Cancel|ยกเลิก`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]})})();

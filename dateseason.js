@@ -24,7 +24,7 @@ async function load(){const s=(await run(db.from('yma_seasons').select('season')
  const h=can('home'),G=['stock','proc','priv','sort','grow'].some(x=>can(x));
  [D.types,D.orders,D.goals,D.stock,D.proc,D.priv,D.days,D.growers,D.pack,D.privL]=await Promise.all([h||can('orders')||can('stock')||can('arch')?run(db.from('ds_types').select('*').order('sort')):[],all('ds_orders',h||can('orders')),all('ds_goals',h||can('stock')),all('ds_stock',h||can('stock')||can('sort')),all('ds_proc',h||can('proc')||can('sort')),all('ds_private',h||can('priv')),all('ds_days',h||can('day')),
   G?run(db.from('yg_growers').select('id,name,code,active,email').eq('crop','d')):[],h||can('sort')||can('day')?run(db.rpc('ds_pack')):{growers:[],months:[]},can('priv')?run(db.rpc('ds_private_lists')):{sizes:[],packs:[]}]);D.privL.codes||={size:{},pack:{}};
- if(can('sort'))await ymaMail.load(db,SEASON);
+ if(can('orders'))await S.LD.load();if(can('sort'))await ymaMail.load(db,SEASON);
  D.orders.sort((a,b)=>a.created_at.localeCompare(b.created_at));D.stock.sort((a,b)=>cmp(a.no,b.no));D.proc.sort((a,b)=>cmp(b.no,a.no));D.priv.sort((a,b)=>a.created_at.localeCompare(b.created_at));D.days.sort((a,b)=>b.day.localeCompare(a.day));D.growers.sort((a,b)=>cmp(a.code||a.name,b.code||b.name))}
 // ---- Pieces of a screen
 const head=(t,s='',b='')=>`<div class="head"><div><h1>${t}</h1>${s?`<div class="mut">${s}</div>`:''}</div><div class="row noprint">${b}</div></div>`;

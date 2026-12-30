@@ -29,3 +29,10 @@ nav .gp a small,nav .gp button small{margin-inline-start:auto;color:var(--mut);f
 @media(min-width:821px){.brand{padding:0 16px;gap:6px}.brand b{font-size:16px;white-space:nowrap}}
 @page ykcal{size:A4 landscape;margin:8mm}
 @media print{.kz{page:ykcal}.kw,.kz .card{overflow:visible}.kw>div,.kg{min-width:0;gap:3px}.kg button{min-height:88px;break-inside:avoid}.kg em{white-space:normal;font-size:10px}.kt,.kg em,.ke{print-color-adjust:exact;-webkit-print-color-adjust:exact}.kr{break-inside:avoid}.ka{display:none}}
+
+/* The spray log */
+.sfm{display:flex;flex-direction:column;gap:16px}.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.sfm>label{flex:none}.sg small{display:block;margin-top:4px}.sd{display:flex;gap:6px}.sd input{flex:1 1 0;min-width:0}.sd select{flex:0 0 80px;padding-inline:4px}
+.s3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.sb{background:color-mix(in srgb,var(--ink) 4%,var(--sur));border-radius:14px;padding:12px 16px;font-size:14px;color:var(--mut)}.sb b{display:block;font-size:22px;line-height:1.35;color:var(--ink)}.sb .r,#sl .r{color:#a3231b}.dark .sb .r,.dark #sl .r{color:#ff9b93}
+.sw{grid-column:1/-1;margin:0;padding:12px 16px;border-radius:12px;font-weight:700}.sw.bad{background:#fde3e3;color:#7f1717}.sw.good{background:#dff3e6;color:#14582f}.sw.mid{background:#fef3c7;color:#6b4a00}
+.slk{min-height:0;padding:2px 4px;background:none;color:var(--acc);text-decoration:underline;font-size:14px}.kp small{font-size:13px;font-weight:400}
+dialog.wide{width:min(980px,96vw)}.mt input,.mt select{margin:0;min-width:84px}.mt td{padding:5px 4px}.mt td:first-child input{min-width:170px}.mt th{white-space:normal;vertical-align:bottom}.mt input[type=checkbox]{min-width:0;width:22px;min-height:22px}.dn{display:flex;align-items:center;gap:14px;font-size:15px;flex:none}.dn span{flex:1}.dn input{width:130px;margin:0}

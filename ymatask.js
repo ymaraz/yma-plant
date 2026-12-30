@@ -1,4 +1,4 @@
-// YmaTask: the field work of the watermelon, the grapes and the dates in one place. Nothing is kept here: every job is read from the tables of its own app and saved back to them,
+// YmaTask: the field work of the watermelon, the grapes and the dates in one place. Nothing but the spray log is kept here: every job is read from the tables of its own app and saved back to them,
 // so whatever is added or changed there shows here, and the other way round. Open to main admins and to farm managers; each crop also needs the permission of its own app.
 (function(){'use strict';
 const URL_='https://gpwrehoxxpachupxjlba.supabase.co',KEY='sb_publishable_iqwwoVIyRKXMpodxjN01ng_-eAJ4I86',APP='ymatask';
@@ -32,25 +32,25 @@ const season=async a=>(await run(db.from('yma_seasons').select('season').eq('app
 const crews=async(k,t,s)=>window.ymaPerms.can(me,C[k].app,{grape:'yg_crew',date:'yd_crew'}[k],'v')?(await all(t,q=>q.eq('season',s))).map(x=>x.lead_id):[];
 const GET={
 async melon(){const [f,p,t,a,g]=await Promise.all(['fields','plantings','tasks','field_activities','teams'].map(x=>all(x))),fn=new Map(f.map(x=>[x.id,(x.name||'').trim()])),pl=new Map(p.map(x=>[x.id,x]));
- return {plots:f.map(x=>({id:x.id,name:(x.name||'').trim()})).sort((x,y)=>cmp(x.name,y.name)),teams:g,leads:g.filter(x=>x.active!==false).map(x=>x.lead_id),link:!a.length||'lead_id' in a[0],
+ return {plots:f.map(x=>({id:x.id,name:(x.name||'').trim(),dunam:x.area_dunam})).sort((x,y)=>cmp(x.name,y.name)),teams:g,leads:g.filter(x=>x.active!==false).map(x=>x.lead_id),link:!a.length||'lead_id' in a[0],
  L:[...t.map(x=>{const q=pl.get(x.planting_id);return q&&{id:x.id,k:'task',job:x.title,pid:q.field_id,due:x.due_date,done:x.status==='done',on:x.completed_at,lead:g.find(y=>y.id===x.team_id)?.lead_id||null,r:x,p:q,ord:x.task_type==='hormone'?1:2}}),
   ...a.map(x=>({id:x.id,k:'act',job:x.title,pid:x.field_id,due:x.due_date,done:x.status==='done',on:x.completed_at,lead:x.lead_id||null,extra:x.extra,r:x,ord:x.category==='treatment'?3:4+x.sort_order/1000}))].filter(x=>x&&fn.has(x.pid)).map(x=>({...x,plot:fn.get(x.pid),sub:''}))}},
-async grape(){const s=await season('ymagrape'),by=q=>q.eq('season',s),[p,j,t,g,l]=await Promise.all([all('yg_plots'),all('yg_jobs'),all('yg_tasks',by),all('yg_sprays',by),crews('grape','yg_works',s)]),link=!t.length||'lead_id' in t[0],P=p.filter(x=>x.active).sort((a,b)=>a.sort-b.sort);
- return {plots:P.map(x=>({id:x.id,name:x.name})),leads:l,link,L:[...t.map(x=>{const q=P.find(y=>y.id===x.plot_id),b=j.find(y=>y.id===x.job_id);return q&&b&&{id:x.id,k:'yg',job:x.title||b.name,pid:q.id,plot:q.name,sub:'',due:x.due_on,done:x.done,on:x.done_on,lead:x.lead_id||null,extra:b.extra,r:x,ord:b.sort}}).filter(Boolean),
-  ...g.map(x=>({id:x.id,k:'spray',job:'ריסוס '+(x.material||''),pid:'',plot:x.plots?'חלקות '+x.plots:'לא נרשמה חלקה',sub:'',due:x.spray_on,done:x.done,on:x.spray_on,lead:null,r:x,ord:900}))]}},
+async grape(){const s=await season('ymagrape'),by=q=>q.eq('season',s),[p,j,t,l]=await Promise.all([all('yg_plots'),all('yg_jobs'),all('yg_tasks',by),crews('grape','yg_works',s)]),link=!t.length||'lead_id' in t[0],P=p.filter(x=>x.active).sort((a,b)=>a.sort-b.sort);
+ return {plots:P.map(x=>({id:x.id,name:x.name,dunam:x.dunam})),leads:l,link,L:t.map(x=>{const q=P.find(y=>y.id===x.plot_id),b=j.find(y=>y.id===x.job_id);return q&&b&&{id:x.id,k:'yg',job:x.title||b.name,pid:q.id,plot:q.name,sub:'',due:x.due_on,done:x.done,on:x.done_on,lead:x.lead_id||null,extra:b.extra,r:x,ord:b.sort}}).filter(Boolean)}},
 async date(){const s=await season('ymadate'),by=q=>q.eq('season',s),[f,p,j,t,l]=await Promise.all([all('yd_farms'),all('yd_plots'),all('yd_jobs'),all('yd_tasks',by),crews('date','yd_works',s)]),P=p.filter(x=>x.active).sort((a,b)=>a.sort-b.sort),farm=i=>f.find(x=>x.id===i)?.name||'';
- return {plots:P.map(x=>({id:x.id,name:x.name,sub:farm(x.farm_id)})),leads:l,link:!t.length||'lead_id' in t[0],L:t.filter(x=>!x.later).map(x=>{const q=P.find(y=>y.id===x.plot_id),b=j.find(y=>y.id===x.job_id);return q&&b&&{id:x.id,k:'yd',job:b.name,pid:q.id,plot:q.name,sub:farm(q.farm_id),due:x.due_on,done:x.done,on:x.done_on,lead:x.lead_id||null,extra:b.extra,r:x,ord:b.sort}}).filter(Boolean)}}};
+ return {plots:P.map(x=>({id:x.id,name:x.name,sub:farm(x.farm_id),dunam:x.dunam})),leads:l,link:!t.length||'lead_id' in t[0],L:t.filter(x=>!x.later).map(x=>{const q=P.find(y=>y.id===x.plot_id),b=j.find(y=>y.id===x.job_id);return q&&b&&{id:x.id,k:'yd',job:b.name,pid:q.id,plot:q.name,sub:farm(q.farm_id),due:x.due_on,done:x.done,on:x.done_on,lead:x.lead_id||null,extra:b.extra,r:x,ord:b.sort}}).filter(Boolean)}}};
 let staff=[];
-async function load(ks=mine()){const [w]=await Promise.all([db.from('workers').select('id,full_name').order('full_name').then(r=>r.data||staff),...ks.map(async k=>{const d=await GET[k](),at=new Map(d.plots.map((p,i)=>[p.id,i]));d.leads=[...new Set(d.leads.filter(Boolean))];d.L.forEach(x=>x.crop=k);d.L.sort((a,b)=>a.ord-b.ord||(at.get(a.pid)??999)-(at.get(b.pid)??999));D[k]=d})]);staff=w}
+async function load(ks=mine()){const [w]=await Promise.all([db.from('workers').select('id,full_name,active').order('full_name').then(r=>r.data||staff),SP.load(),...ks.map(async k=>{const d=await GET[k](),at=new Map(d.plots.map((p,i)=>[p.id,i]));d.leads=[...new Set(d.leads.filter(Boolean))];d.L.forEach(x=>x.crop=k);d.L.sort((a,b)=>a.ord-b.ord||(at.get(a.pid)??999)-(at.get(b.pid)??999));D[k]=d})]);staff=w}
 const name=i=>staff.find(w=>w.id===i)?.full_name||'';
-const canMark=x=>edits(x.crop)&&(x.k!=='spray'||D.grape.link),canLead=x=>x.k==='task'||x.k!=='spray'&&D[x.crop].link;
+// A spray is changed only in the spray log
+const canMark=x=>edits(x.crop)&&x.k!=='spray',canLead=x=>x.k==='task'||x.k!=='spray'&&D[x.crop].link;
 
 // ---- Saving, each job by the rules of its own app
-const TB={act:'field_activities',yg:'yg_tasks',yd:'yd_tasks',spray:'yg_sprays'},kinds=L=>[...new Set(L.map(x=>x.k))];
+const TB={act:'field_activities',yg:'yg_tasks',yd:'yd_tasks'},kinds=L=>[...new Set(L.map(x=>x.k))];
 const put=async(t,L,v)=>{const r=await run(db.from(t).update(v).in('id',L.map(x=>x.id)).select('id'));if(r.length!==L.length)throw new Error('חלק מהמשימות לא נשמרו. רעננו את המסך ובדקו')};
 async function write(L,v){for(const k of kinds(L)){const l=L.filter(x=>x.k===k);
  if(k==='task')for(const x of l)await run(db.rpc(v?'complete_task':'reopen_task',{p_task_id:x.id}));
- else await put(TB[k],l,k==='act'?{status:v?'done':'pending',completed_at:v?new Date().toISOString():null}:k==='spray'?{done:v}:k==='yg'?v?{done:true}:{done:false,done_on:null}:v?{done:true,later:false}:{done:false,later:false,done_on:null})}}
+ else await put(TB[k],l,k==='act'?{status:v?'done':'pending',completed_at:v?new Date().toISOString():null}:k==='yg'?v?{done:true}:{done:false,done_on:null}:v?{done:true,later:false}:{done:false,later:false,done_on:null})}}
 // Taking back a cleared mark brings back the day that was written
 async function restore(L){await write(L,L[0].done);if(L[0].done)for(const x of L)if(x.r.done_on)await put(TB[x.k],[x],{done_on:x.r.done_on})}
 const fresh=async k=>{await load([k]);again()};
@@ -67,7 +67,7 @@ async function setDates(L,v){v=v||null;const l=L.filter(x=>(x.due||null)!==v);if
  const one=l.length===1,same=l.every(x=>x.due===l[0].due),moves=l.flatMap(x=>[...(one?[]:[[x.plot,x.due,v,1]]),...(x.k==='task'?chain(x.p,fld(x),v).map(m=>[one?m[0]:x.plot+' · '+m[0],m[1],m[2]]):[])]);
  if(!await window.ymaDate.ask({sub:one?l[0].plot:'',name:l[0].job+(one?'':' · '+l.length+' חלקות'),from:same?l[0].due:undefined,to:v,moves,head:one?undefined:'התאריכים שיתעדכנו'})){window.ymaDate.say();return false}
  for(const k of kinds(l)){const g=l.filter(x=>x.k===k);if(k==='task')for(const x of g){const f=fld(x),r=await run(db.from('plantings').update({[f+'_date']:v,[f+'_manual']:true}).eq('id',x.p.id).eq(f+'_date',x.due).select('id'));if(!r.length)throw new Error('התאריך השתנה בינתיים. רעננו את המסך')}
-  else await put(TB[k],g,{[k==='act'?'due_date':k==='spray'?'spray_on':'due_on']:v})}
+  else await put(TB[k],g,{[k==='act'?'due_date':'due_on']:v})}
  return true}
 async function setLead(L,w){const l=L.filter(x=>canLead(x)&&(x.lead||'')!==w);for(const k of kinds(l)){const g=l.filter(x=>x.k===k);await put(k==='task'?'tasks':TB[k],g,k==='task'?{team_id:w?D.melon.teams.find(t=>t.lead_id===w).id:null}:{lead_id:w||null})}}
 
@@ -90,9 +90,9 @@ const V={
 home(){const L=list().filter(x=>!x.done),t=today(),t1=add(t,1);main.innerHTML=head('משימות השדה',`${wday(t)}, ${fmt(t)}`,print)
  +`<div class="kc">${mine().filter(k=>!crop||k===crop).map(k=>{const A=D[k].L,o=A.filter(x=>!x.done),n=A.length-o.length;return `<section style="${col(k)}"><div class="sp"><h2>${C[k].name}</h2><span dir="ltr">${C[k].label}</span></div><div class="n"><div><b>${o.filter(late).length}</b><span>באיחור</span></div><div><b>${o.filter(near).length}</b><span>7 ימים קרובים</span></div><div><b>${o.filter(x=>!x.due).length}</b><span>ללא תאריך</span></div></div><i><s style="width:${A.length?n/A.length*100:0}%"></s></i><p>בוצעו ${n} מתוך ${A.length} העונה</p></section>`}).join('')}</div>`
  +(sect('באיחור',L.filter(late).sort(sortD),true,true)+sect('היום',L.filter(x=>x.due===t))+sect('מחר',L.filter(x=>x.due===t1))+sect('בהמשך השבוע הקרוב',L.filter(x=>near(x)&&x.due>t1).sort(sortD))||none('אין משימות באיחור או בשבוע הקרוב'))},
-week(){if(!wk)wk=add(today(),-utc(today()).getUTCDay());const L=list(),t=today();main.innerHTML=head('לוח שבועי','לחיצה על משימה פותחת אותה לשינוי תאריך וצוות',print)
+week(){if(!wk)wk=add(today(),-utc(today()).getUTCDay());const L=list().concat(SP.jobs()),t=today();main.innerHTML=head('לוח שבועי','לחיצה על משימה פותחת אותה לשינוי תאריך וצוות',print)
  +`<div class="km"><span class="row noprint">${mv('wk',-7,'שבוע קודם')}${mv('wk',0,'השבוע')}${mv('wk',7,'שבוע הבא')}</span><h2><bdi dir="ltr">${dm(wk)} – ${fmt(add(wk,6))}</bdi></h2></div><div class="kw"><div>${[0,1,2,3,4,5,6].map(i=>{const d=add(wk,i);return `<section class="${d===t?'now':''}"><h2>${wday(d)}</h2><span class="mut">${dm(d)}${d===t?' · <span>היום</span>':''}</span>${groups(L.filter(x=>x.due===d)).map(l=>{const a=l[0];return `<button type="button" class="ke${a.done?' d':''}" style="${col(a.crop)}" data-a="edit" data-i="${reg(l)}"${canMark(a)&&!a.done?'':' disabled'}><small>${C[a.crop].name}</small><b>${a.done?'✓ ':''}${esc(a.job)}</b><span>${l.map(x=>K(x.plot)).join(', ')}</span></button>`}).join('')}</section>`}).join('')}</div></div>`},
-cal(){const t=today();if(!mon)mon=t.slice(0,7);if(!day)day=t;const L=list(),[y,m]=mon.split('-').map(Number),f=mon+'-01',s=add(f,-utc(f).getUTCDay()),n=new Date(Date.UTC(y,m,0)).getUTCDate(),w=Math.ceil((utc(f).getUTCDay()+n)/7)*7,here=L.filter(x=>x.due&&x.due.slice(0,7)===mon);
+cal(){const t=today();if(!mon)mon=t.slice(0,7);if(!day)day=t;const L=list().concat(SP.jobs()),[y,m]=mon.split('-').map(Number),f=mon+'-01',s=add(f,-utc(f).getUTCDay()),n=new Date(Date.UTC(y,m,0)).getUTCDate(),w=Math.ceil((utc(f).getUTCDay()+n)/7)*7,here=L.filter(x=>x.due&&x.due.slice(0,7)===mon);
  main.innerHTML=head('לוח שנה','לחיצה על יום מציגה מתחת ללוח את המשימות שלו',print)+`<div class="kz"><div class="km" style="margin-bottom:12px"><span class="row noprint">${mv('mon',-1,'חודש קודם')}${mv('mon',0,'החודש')}${mv('mon',1,'חודש הבא')}</span><h2>${K(utc(f).toLocaleDateString('he-IL',{month:'long',year:'numeric',timeZone:'UTC'}))}</h2><span class="mut">${jobsN(here.length)}</span></div>
  <section class="card" style="padding:14px;overflow-x:auto"><div class="kg">${[0,1,2,3,4,5,6].map(i=>`<b>${wday(add(s,i))}</b>`).join('')}${Array.from({length:w},(_,i)=>{const d=add(s,i),g=groups(L.filter(x=>x.due===d));return `<button type="button" data-a="day" data-id="${d}" class="${d.slice(0,7)===mon?'':'o'}${d===t?' now':''}" aria-pressed="${d===day}"><strong>${d.slice(0,7)===mon?+d.slice(8):dm(d)}</strong>${g.slice(0,3).map(l=>`<em style="${col(l[0].crop)}">${l[0].done?'✓ ':''}<span>${esc(l[0].job)}</span> · ${l.length>1?`<span>${l.length} חלקות</span>`:K(l[0].plot)}</em>`).join('')}${g.length>3?`<small>+${g.length-3}</small>`:''}</button>`}).join('')}</div></section></div>`
  +(sect(`${wday(day)}, ${fmt(day)}`,L.filter(x=>x.due===day))||none(`<span>אין משימות ביום הזה</span> (${fmt(day)})`))},
@@ -127,20 +127,23 @@ const A={print:()=>window.print(),new:create,edit:b=>edit(G[b.dataset.i]),many:b
  mon:b=>{const n=+b.dataset.id,[y,m]=mon.split('-').map(Number);mon=n?new Date(Date.UTC(y,m-1+n,1)).toISOString().slice(0,7):'';day=!mon||mon===today().slice(0,7)?today():list().filter(x=>x.due?.startsWith(mon)).map(x=>x.due).sort()[0]||mon+'-01';again()}};
 document.addEventListener('click',e=>{const b=e.target.closest('main [data-a]');if(b&&!b.disabled)busy(b,async()=>A[b.dataset.a](b))();const c=e.target.closest('[data-crop]');if(c){crop=c.dataset.crop;try{sessionStorage.setItem('ykCrop',crop)}catch{}again()}});
 
-// ---- Addresses: #home, #week, #cal, #all, #none
+// The spray log (ymatask-spray.js)
+const SP=window.ykSpray({$,$$,esc,db,run,all,K,cmp,fmt,dm,today,add,toast,busy,mine,edits,C,D,col,V,A,main,dlg,head,again:()=>again(),name,staff:()=>staff,crop:()=>crop});
+
+// ---- Addresses: #home, #week, #cal, #all, #none, #spray
 const again=()=>{const y=scrollY;route();scrollTo(0,y)};
 function route(){const M=mine();if(!M.length){main.innerHTML='<div class="card empty">אין משימות פתוחות עבורך ב-YmaTask. פנה למנהל.</div>';return}if(crop&&!M.includes(crop))crop='';
- const v=location.hash.slice(1),k=V[v]?v:'home',o=list().filter(x=>!x.done);G=[];
- $('#views').innerHTML=[['home','היום והשבוע',o.filter(x=>late(x)||near(x)).length],['week','לוח שבועי'],['cal','לוח שנה'],['all','כל המשימות',o.length],['none','ללא תאריך',o.filter(x=>!x.due).length]].map(([a,t,n])=>`<a href="#${a}"${a===k?' aria-current="page"':''}><span>${t}</span>${n===undefined?'':`<small>${n}</small>`}</a>`).join('');
+ const [v,sub]=location.hash.slice(1).split('/'),k=V[v]?v:'home',o=list().filter(x=>!x.done);G=[];
+ $('#views').innerHTML=[['home','היום והשבוע',o.filter(x=>late(x)||near(x)).length],['week','לוח שבועי'],['cal','לוח שנה'],['all','כל המשימות',o.length],['none','ללא תאריך',o.filter(x=>!x.due).length],['spray','יומן ריסוסים',SP.count()||undefined]].map(([a,t,n])=>`<a href="#${a}"${a===k?' aria-current="page"':''}><span>${t}</span>${n===undefined?'':`<small>${n}</small>`}</a>`).join('');
  $('#crops').innerHTML='<small>גידול</small>'+(M.length>1?[['','כל הגידולים','#4a6510']]:[]).concat(M.map(x=>[x,C[x].name,C[x].c])).map(([a,t,c])=>`<button type="button" data-crop="${a}" aria-pressed="${a===crop||M.length===1}"><i class="yd" style="--c:${c}"></i><span>${t}</span><small>${M.filter(x=>!a||x===a).reduce((n,x)=>n+D[x].L.filter(y=>!y.done).length,0)}</small></button>`).join('');
- V[k]()}
+ V[k](sub)}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 const getMe=id=>run(db.from('profiles').select('full_name,role,packing_only,perms').eq('id',id).maybeSingle());
 // A change in any of the three apps, or by another user, reaches this screen without a reload
 function live(id){const S=window.ymaCore,b=S.bell(db,id,$('#bell')),old=new Set();S.theme(db).catch(()=>{});
  S.sync(db,async t=>{if(t.has('notif'))b.load();if(t.has('design'))S.theme(db).catch(()=>{});
   if(t.has('perms')){const n=await getMe(id).catch(()=>null);if(n&&JSON.stringify(n)!==JSON.stringify(me))return location.reload()}
-  mine().filter(k=>C[k].t.some(x=>t.has(x))).forEach(k=>old.add(k));if(old.size)S.whenIdle('screen',async()=>{const l=[...old];old.clear();await load(l);again()})})}
+  mine().filter(k=>C[k].t.some(x=>t.has(x))||t.has('spray')).forEach(k=>old.add(k));if(old.size)S.whenIdle('screen',async()=>{const l=[...old];old.clear();await load(l);again()})})}
 (async()=>{const g=$('#gate');try{const {data:{session}}=await db.auth.getSession();if(!session){g.innerHTML='<h2>צריך להיכנס ל-YMARAZ</h2><p>הכניסה ל-YmaTask היא דרך המערכת הראשית.</p><a class="btn" href="/">לכניסה</a>';return}
  me=await getMe(session.user.id);if(!window.ymaPerms.visible(me,APP))throw new Error('YmaTask פתוח למנהלים בלבד.');await load();$('#who').textContent=me.full_name||'';live(session.user.id);g.hidden=true;$('#shell').hidden=false;route()}catch(e){g.innerHTML=`<h2>לא ניתן לפתוח את YmaTask</h2><p>${esc(e.message)}</p><a class="btn" href="/">חזרה ל-YMARAZ</a>`}})();
 })();

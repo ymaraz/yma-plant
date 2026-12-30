@@ -302,5 +302,23 @@
 אין עדיין פרי ארוז או באגירה|No packed or stored fruit yet|ยังไม่มีผลไม้ที่บรรจุหรือเก็บไว้
 הפרש: מה שמוין, פחות בתהליך, בררה, אגירה וארוז. פחת: ההפרש והבררה מתוך מה שנכנס.|Difference: what was sorted, less in process, cull, storage and packed. Waste: the difference and the cull out of what came in.|ส่วนต่าง: ที่คัดแล้ว ลบกำลังดำเนินการ คัดทิ้ง สต็อก และบรรจุ ของเสีย: ส่วนต่างและคัดทิ้งเทียบกับที่รับเข้า
 עוד אין|Not yet|ยังไม่มี
-מספר התעודה מופיע לבד אחרי ששומרים "הזמנה פרטית מגדל" ב-YmaPack. הזמנה שיש לה תעודה משנים דרך התעודה.|The note number appears by itself after "Grower's private order" is saved in YmaPack. An order that has a note is changed through the note.|หมายเลขใบจะแสดงเองหลังบันทึก "คำสั่งซื้อส่วนตัวของผู้ปลูก" ใน YmaPack คำสั่งซื้อที่มีใบแล้วให้แก้ไขผ่านใบ`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]})})();
+מספר התעודה מופיע לבד אחרי ששומרים "הזמנה פרטית מגדל" ב-YmaPack. הזמנה שיש לה תעודה משנים דרך התעודה.|The note number appears by itself after "Grower's private order" is saved in YmaPack. An order that has a note is changed through the note.|หมายเลขใบจะแสดงเองหลังบันทึก "คำสั่งซื้อส่วนตัวของผู้ปลูก" ใน YmaPack คำสั่งซื้อที่มีใบแล้วให้แก้ไขผ่านใบ
+מכסה להוראה|Lid for order|ฝาสำหรับใบสั่ง
+בחירת מכסה|Choose a lid|เลือกฝา
+אין תמונה|No picture|ไม่มีรูป
+חיפוש לפי שם או קוד|Search by name or code|ค้นหาตามชื่อหรือรหัส
+קוד|Code|รหัส
+לא נמצאו מכסים|No lids found|ไม่พบฝา
+עוד אין תמונה למכסה הזה|This lid has no picture yet|ฝานี้ยังไม่มีรูป
+בוחרים מכסה מהרשימה|Choose a lid from the list|เลือกฝาจากรายการ
+בחירת המכסה להוראה|Use this lid for the order|ใช้ฝานี้ในใบสั่ง
+צילום או קובץ|Photo or file|ถ่ายรูปหรือเลือกไฟล์
+החלפת התמונה|Change the picture|เปลี่ยนรูป
+הסרת התמונה|Remove the picture|ลบรูป
+להסיר? לחצו שוב|Remove? Press again|ลบหรือไม่ กดอีกครั้ง
+בלי מכסה|No lid|ไม่มีฝา
+מעלה…|Uploading…|กำลังอัปโหลด…
+מעלים תמונה פעם אחת לכל מכסה, והיא מופיעה בכל ההוראות שלו.|Add a picture once for each lid, and it shows in all its orders.|เพิ่มรูปครั้งเดียวต่อฝา แล้วจะแสดงในทุกใบสั่ง
+לא ניתן לקרוא את התמונה. נסו קובץ JPG או PNG.|The picture cannot be read. Try a JPG or PNG file.|อ่านรูปไม่ได้ ลองไฟล์ JPG หรือ PNG
+התמונה גדולה מדי|The picture is too large|รูปใหญ่เกินไป`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]})})();
 window.YMA_PAT=[[/^הסתרת כל מה שהושלם \((\d+)\)$/g,['Hide everything that is done ($1)','ซ่อนทั้งหมดที่เสร็จแล้ว ($1)']],[/^הסרת משטח (.+)$/g,['Remove pallet $1','ลบพาเลท $1']]].concat(window.YMA_PAT||[]);
