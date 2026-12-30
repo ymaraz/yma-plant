@@ -149,7 +149,7 @@
 לרשום תעודת כניסה|Record an entry note|บันทึกใบรับเข้า
 לערוך ולסיים תעודת כניסה|Edit and finish an entry note|แก้ไขและปิดใบรับเข้า
 למחוק תעודת כניסה|Delete an entry note|ลบใบรับเข้า
-ניווט בית אריזה|Packing house navigation|เมนูโรงคัดบรรจุ
+ניווט YmaPack|YmaPack navigation|เมนู YmaPack
 בית אריזה|Packing house|โรงคัดบรรจุ
 איזה גידול להציג|Which crop to show|แสดงพืชชนิดใด
 הכול|All|ทั้งหมด
@@ -202,7 +202,7 @@
 טבלת קישור|Linking table|ตารางเชื่อมโยง
 כל שורה נרשמת פעם אחת. לוחצים על הגידולים שהיא שייכת אליהם, ואפשר לסמן כמה יחד.|Each row is written once. Press the crops it belongs to; you can choose several.|บันทึกแต่ละแถวครั้งเดียว กดพืชที่เกี่ยวข้อง เลือกได้หลายชนิด
 אילו גידולים פעילים|Active crops|พืชที่ใช้งานอยู่
-גידול לא פעיל נעלם מכל המסכים של בית האריזה, ואי אפשר לדווח עליו. מה שכבר נרשם נשמר, וחוזר כשמפעילים אותו שוב.|An inactive crop disappears from all packing house screens and can’t be reported on. What was recorded is kept and returns when it is turned on again.|พืชที่ปิดจะหายจากทุกหน้าจอโรงคัดบรรจุและรายงานไม่ได้ ข้อมูลเดิมยังอยู่และกลับมาเมื่อเปิดอีกครั้ง
+גידול לא פעיל נעלם מכל המסכים של YmaPack, ואי אפשר לדווח עליו. מה שכבר נרשם נשמר, וחוזר כשמפעילים אותו שוב.|An inactive crop disappears from all YmaPack screens and can’t be reported on. What was recorded is kept and returns when it is turned on again.|พืชที่ปิดจะหายจากทุกหน้าจอ YmaPack และรายงานไม่ได้ ข้อมูลเดิมยังอยู่และกลับมาเมื่อเปิดอีกครั้ง
 רק מנהל ראשי יכול להפעיל או לכבות גידול|Only a main admin can turn a crop on or off|เฉพาะผู้ดูแลหลักเปิดหรือปิดพืชได้
 הוספת שורה|Add a row|เพิ่มแถว
 מה מוסיפים|What to add|เพิ่มอะไร
@@ -258,12 +258,12 @@
 אין גישה|No access|ไม่มีสิทธิ์
 צפייה בלבד|View only|ดูอย่างเดียว
 צפייה ועריכה|View and edit|ดูและแก้ไข
-רק ההגדרות של בית האריזה|Only the packing house settings|เฉพาะการตั้งค่าของโรงคัดบรรจุ
+רק ההגדרות של YmaPack|Only YmaPack settings|เฉพาะการตั้งค่าของ YmaPack
 מי נכנס לבית האריזה|Who can enter the packing house|ใครเข้าโรงคัดบรรจุได้
-אין מסכים פתוחים עבורך בבית האריזה. פנה למנהל.|No packing house screens are open for you. Ask a manager.|ไม่มีหน้าจอโรงคัดบรรจุที่เปิดให้คุณ ติดต่อผู้จัดการ
-הכניסה לבית האריזה היא דרך המערכת הראשית.|The packing house opens through the main system.|เข้าโรงคัดบรรจุผ่านระบบหลัก
-אין לך גישה לבית האריזה. מנהל ראשי יכול לפתוח אותה בניהול הרשאות.|You have no access to the packing house. An admin can open it in Permissions.|คุณไม่มีสิทธิ์เข้าโรงคัดบรรจุ ผู้ดูแลระบบเปิดให้ได้ในการจัดการสิทธิ์
-לא ניתן לפתוח את בית האריזה|The packing house can’t be opened|เปิดโรงคัดบรรจุไม่ได้
+אין מסכים פתוחים עבורך ב-YmaPack. פנה למנהל.|No YmaPack screens are open for you. Ask a manager.|ไม่มีหน้าจอ YmaPack ที่เปิดให้คุณ ติดต่อผู้จัดการ
+הכניסה ל-YmaPack היא דרך המערכת הראשית.|YmaPack opens through the main system.|เข้า YmaPack ผ่านระบบหลัก
+אין לך גישה ל-YmaPack. מנהל ראשי יכול לפתוח אותה בניהול הרשאות.|You have no access to YmaPack. An admin can open it in Permissions.|คุณไม่มีสิทธิ์เข้า YmaPack ผู้ดูแลระบบเปิดให้ได้ในการจัดการสิทธิ์
+לא ניתן לפתוח את YmaPack|YmaPack can’t be opened|เปิด YmaPack ไม่ได้
 הדפסת מדבקה אחרי השמירה|Print a label after saving|พิมพ์ฉลากหลังบันทึก
 נבדק ביופי של ירקות|Checked at Yofi Shel Yerakot|ตรวจที่ Yofi Shel Yerakot แล้ว
 בדיקת מחירים|Price check|ตรวจราคา
@@ -271,10 +271,11 @@
 כל המגדלים והלקוחות במקום אחד. מתעדכן לבד.|All growers and customers in one place. Updates by itself.|ผู้ปลูกและลูกค้าทั้งหมดในที่เดียว อัปเดตเอง
 לפי חלקה|By plot|ตามแปลง
 ללא חלקה|No plot|ไม่มีแปลง
-מי רואה ועובד רק בבית האריזה|Who sees and works only in the packing house|ใครเห็นและทำงานเฉพาะในโรงคัดบรรจุ
-בית אריזה בלבד|Packing house only|เฉพาะโรงคัดบรรจุ
-משתמש שמסומן "בית אריזה בלבד" רואה רק את היישום הזה, עם כל הגידולים. הסימון הופך אותו למנהל משק לבית האריזה בלבד.|A user marked “Packing house only” sees just this app, with all crops. Marking makes him a farm manager for the packing house only.|ผู้ใช้ที่เลือก "เฉพาะโรงคัดบรรจุ" จะเห็นเฉพาะแอปนี้ พร้อมพืชทุกชนิด และเป็นผู้จัดการเฉพาะโรงคัดบรรจุ
-לסמן כמשתמש בית אריזה בלבד? הוא יראה רק את בית האריזה.|Mark as packing house only? He will see only the packing house.|ตั้งเป็นผู้ใช้เฉพาะโรงคัดบรรจุ? จะเห็นเฉพาะโรงคัดบรรจุ
+מי רואה ועובד רק ב-YmaPack|Who sees and works only in YmaPack|ใครเห็นและทำงานเฉพาะใน YmaPack
+משתמשי YmaPack|YmaPack users|ผู้ใช้ YmaPack
+YmaPack בלבד|YmaPack only|เฉพาะ YmaPack
+משתמש שמסומן "YmaPack בלבד" רואה רק את היישום הזה, עם כל הגידולים. הסימון הופך אותו למנהל משק ב-YmaPack בלבד.|A user marked “YmaPack only” sees just this app, with all crops. Marking makes him a farm manager for YmaPack only.|ผู้ใช้ที่เลือก "เฉพาะ YmaPack" จะเห็นเฉพาะแอปนี้ พร้อมพืชทุกชนิด และเป็นผู้จัดการเฉพาะ YmaPack
+לסמן כמשתמש YmaPack בלבד? הוא יראה רק את YmaPack.|Mark as YmaPack only? He will see only YmaPack.|ตั้งเป็นผู้ใช้เฉพาะ YmaPack? จะเห็นเฉพาะ YmaPack
 לבטל את הסימון? המשתמש יישאר מנהל משק.|Remove the mark? The user stays a farm manager.|ยกเลิกหรือไม่? ผู้ใช้จะยังเป็นผู้จัดการฟาร์ม
 לבטל את הסימון? המשתמש יחזור להרשאת עובד.|Remove the mark? The user goes back to worker.|ยกเลิกหรือไม่? ผู้ใช้จะกลับเป็นคนงาน
 אין משתמשים להצגה|No users to show|ไม่มีผู้ใช้

@@ -12,7 +12,7 @@ const css=D.createElement('style');css.textContent=`.ylw{display:flex;justify-co
 #gate:has(>.ylw){position:fixed;inset:0;z-index:99999;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;display:flex;align-items:center;justify-content:center;background:var(--page,#f4f7f2)}
 #gate>.ylw{padding:0;font-size:clamp(28px,8vw,56px)}
 @media (prefers-reduced-motion:reduce){.ylw>i{animation-duration:3s}}`;D.head.append(css);
-const lang=()=>{try{return localStorage.getItem('ymaLang')||'he'}catch{return 'he'}},OTHER={'בית אריזה':{en:'Packing house',th:'โรงคัดบรรจุ'}};
+const lang=()=>{try{return localStorage.getItem('ymaLang')||'he'}catch{return 'he'}},OTHER={};
 const home=/^\/(index\.html)?$/.test(location.pathname);
 // The main page holds both the start page and YmaWatermelon
 function name(){if(home){const p=D.getElementById('portal');return !p||p.classList.contains('hidden')?'YmaWatermelon':'Y.M.A.RAZ'}const t=(D.title||'').split(/\s[|–-]\s/)[0].trim()||'Y.M.A.RAZ';return OTHER[t]?.[lang()]||t}

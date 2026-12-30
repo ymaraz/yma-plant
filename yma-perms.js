@@ -95,8 +95,8 @@ const APPS=[
  base(u){return u.role==='manager'&&!u.packing_only}},
 // The packing work of all crops. The yg_ screens hold for the grapes and the dates. grantOnly: a plain worker sees the app only after he was given something in it.
 // The database asks the same question by this app's key (yg_can, perm_ok, perm_grant).
-{key:'ymapack',name:'בית אריזה',color:'#0d5f56',defaultOpen:true,grantOnly:true,may:()=>true,
- settings:[['defaults','ברירת מחדל','ערכות למשטח חדש, שם העסק ומספר תעודה ראשון','/ymapack.html#set/defaults','pk_set'],['print','בקרת מדפסות','גודל, עותקים והדפסה לבד','/ymapack.html#set/print','pk_print'],['cols','בקרת דוחות','מה מופיע בתעודה המודפסת','/ymapack.html#set/cols','pk_print'],['packers','משתמשי בית אריזה','מי רואה ועובד רק בבית האריזה','/ymapack.html#set/packers'],['season','חילוף עונה','סגירת העונה ופתיחת עונה חדשה','/ymapack.html#set/season'],['arc','ארכיון','העונות הקודמות, לצפייה בלבד','/ymapack.html#set/arc','pk_arch'],['trash','סל מחזור','שחזור של מה שנמחק, עד 30 יום','/ymapack.html#set/trash','pk_trash']],
+{key:'ymapack',name:'YmaPack',color:'#0d5f56',defaultOpen:true,grantOnly:true,may:()=>true,
+ settings:[['defaults','ברירת מחדל','ערכות למשטח חדש, שם העסק ומספר תעודה ראשון','/ymapack.html#set/defaults','pk_set'],['print','בקרת מדפסות','גודל, עותקים והדפסה לבד','/ymapack.html#set/print','pk_print'],['cols','בקרת דוחות','מה מופיע בתעודה המודפסת','/ymapack.html#set/cols','pk_print'],['packers','משתמשי YmaPack','מי רואה ועובד רק ב-YmaPack','/ymapack.html#set/packers'],['season','חילוף עונה','סגירת העונה ופתיחת עונה חדשה','/ymapack.html#set/season'],['arc','ארכיון','העונות הקודמות, לצפייה בלבד','/ymapack.html#set/arc','pk_arch'],['trash','סל מחזור','שחזור של מה שנמחק, עד 30 יום','/ymapack.html#set/trash','pk_trash']],
  tile:{href:'/ymapack.html',bg:'#e9f6f3',line:'#8fc7ba',ink:'#0b4a43',ring:'#c8e8e0',icon:'<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#0d5f56" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.500v9L12 21l-9-4.500z"/><path d="M3 7.500 12 12l9-4.500M12 12v9M7.500 5.250l9 4.500"/></svg>',
   text:{he:'משטחים, תעודות, משלוחים, מלאי',en:'Pallets, notes, shipments, stock',th:'พาเลท ใบส่งของ การจัดส่ง สต็อก'}},
  screens:[
@@ -160,7 +160,7 @@ function own(u,key){const a=APPS.find(x=>x.key===key);return access(u,key)?(a.se
 let copy=null;
 let D,people=[],cur,app,db_,q='',picked=new Set(),note='';
 const LV=[['none','אין גישה'],['view','צפייה בלבד'],['edit','צפייה ועריכה']];
-const roleName=u=>u.packing_only?'בית אריזה':u.role==='manager'?'מנהל משק':'עובד';
+const roleName=u=>u.packing_only?'YmaPack בלבד':u.role==='manager'?'מנהל משק':'עובד';
 const acts=(u,a)=>a.screens.flatMap(([k,,,x])=>Object.keys(x).filter(t=>a.base(u,k,t)).map(t=>[k,t]));
 // none, view (every change is refused, also by the database), edit, or custom: set screen by screen
 function level(u,key){const a=APPS.find(x=>x.key===key);if(!a.may(u))return null;if(!access(u,key))return 'none';if(u.perms?.[key]?.ro===true)return 'view';return acts(u,a).every(([k,t])=>u.perms?.[k]?.[t]!==false)&&!grants(u,a).length?'edit':'custom'}
