@@ -52,6 +52,30 @@
 הנתונים יגיעו מקבלת התוצרת ומתעודות המשטח בבית האריזה|The figures come from incoming produce and pallet notes in the packing house|ข้อมูลจะมาจากการรับผลผลิตและใบพาเลทในโรงคัดบรรจุ
 הוראה|Order|ใบสั่ง
 יעד|Target|เป้าหมาย
+מכסה|Lid|ฝา
+משטח אחד|One pallet|หนึ่งพาเลท
+בלי סוג|No type|ไม่มีประเภท
+בחירת סוג|Choose a type|เลือกประเภท
+הושלמו|Done|เสร็จแล้ว
+ארכיון הוראות|Orders archive|คลังใบสั่ง
+הסתרה|Hide|ซ่อน
+הצגת המוסתרים|Show hidden|แสดงที่ซ่อน
+סגירה|Close|ปิด
+משטח אחד מוסתר|One pallet is hidden|ซ่อนหนึ่งพาเลท
+משטחים מוסתרים|pallets are hidden|พาเลทถูกซ่อน
+הושלמה ועברה לארכיון.|is done and moved to the archive.|เสร็จแล้วและย้ายไปคลัง
+חזרה להוראות הפעילות.|is back in the active orders.|กลับไปยังใบสั่งที่ใช้งาน
+משטחים שלא הושלמו:|Pallets not done:|พาเลทที่ยังไม่เสร็จ:
+הוספת משטח|Add a pallet|เพิ่มพาเลท
+הוספת הוראה|Add an order|เพิ่มใบสั่ง
+הוספת תאריך|Add a date|เพิ่มวันที่
++ הוספת משטח: מקלידים מספר ו-Enter|+ Add a pallet: type a number and press Enter|+ เพิ่มพาเลท: พิมพ์หมายเลขแล้วกด Enter
++ הוספת הוראה: מקלידים מספר ו-Enter|+ Add an order: type a number and press Enter|+ เพิ่มใบสั่ง: พิมพ์หมายเลขแล้วกด Enter
++ הוספת תאריך: מקלידים תאריך ו-Enter|+ Add a date: type a date and press Enter|+ เพิ่มวันที่: พิมพ์วันที่แล้วกด Enter
+אין הוראות בארכיון|No orders in the archive|ไม่มีใบสั่งในคลัง
+אין עדיין הוראות|No orders yet|ยังไม่มีใบสั่ง
+חסר מספר הוראה|An order number is missing|ไม่มีหมายเลขใบสั่ง
+חסר תאריך|A date is missing|ไม่มีวันที่
 כיסוי|Cover|ฝาครอบ
 הוראות שהסתיימו|Finished orders|ใบสั่งที่จบแล้ว
 + הוראה חדשה|+ New order|+ ใบสั่งใหม่
@@ -279,3 +303,4 @@
 הפרש: מה שמוין, פחות בתהליך, בררה, אגירה וארוז. פחת: ההפרש והבררה מתוך מה שנכנס.|Difference: what was sorted, less in process, cull, storage and packed. Waste: the difference and the cull out of what came in.|ส่วนต่าง: ที่คัดแล้ว ลบกำลังดำเนินการ คัดทิ้ง สต็อก และบรรจุ ของเสีย: ส่วนต่างและคัดทิ้งเทียบกับที่รับเข้า
 עוד אין|Not yet|ยังไม่มี
 מספר התעודה מופיע לבד אחרי ששומרים "הזמנה פרטית מגדל" בבית האריזה. הזמנה שיש לה תעודה משנים דרך התעודה.|The note number appears by itself after "Grower's private order" is saved in the packing house. An order that has a note is changed through the note.|หมายเลขใบจะแสดงเองหลังบันทึก "คำสั่งซื้อส่วนตัวของผู้ปลูก" ในโรงบรรจุ คำสั่งซื้อที่มีใบแล้วให้แก้ไขผ่านใบ`.split('\n').forEach(l=>{const [h,e,t]=l.split('|');D[h]=[e,t]})})();
+window.YMA_PAT=[[/^הסתרת כל מה שהושלם \((\d+)\)$/g,['Hide everything that is done ($1)','ซ่อนทั้งหมดที่เสร็จแล้ว ($1)']],[/^הסרת משטח (.+)$/g,['Remove pallet $1','ลบพาเลท $1']]].concat(window.YMA_PAT||[]);
