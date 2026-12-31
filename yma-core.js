@@ -2,10 +2,12 @@
 // A new app loads this file and calls ymaCore.theme(db), ymaCore.bell(db,userId,slot) and ymaCore.sync(db,topics=>...).
 // Topics: people, fields, design, perms, time, notif. A new table joins with a yma_signal trigger in the database.
 (function(){'use strict';
+// Yami, the personal assistant, in every app but YmaTime. yami.js asks the server whether this user may have him
+if(!/^\/(ymatime|clock)(\.html)?$/.test(location.pathname)){const s=document.createElement('script');s.src='/yami.js';s.async=true;document.head.append(s)}
 if(!window.ymaLoad){const s=document.createElement('script');s.src='/yma-load.js';document.head.append(s)} // the name of the app while it loads; best placed right after the <title> of the page
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ---- Live sync: a push channel, with a check every 30 seconds in case it drops
-function sync(db,on){window.ymaWords?.start(db);let last=null,set=new Set(),t=0,busy=false;
+function sync(db,on){window.ymaCore.db=db;window.ymaWords?.start(db);let last=null,set=new Set(),t=0,busy=false;
  const add=k=>{set.add(k);if(!t)t=setTimeout(()=>{t=0;const s=set;set=new Set();window.ymaWords?.changed(s);try{on(s)}catch(e){console.warn(e)}},500)};
  const poll=async()=>{if(busy||document.hidden)return;busy=true;try{if(last===null){const {data,error}=await db.from('yma_changes').select('id').order('id',{ascending:false}).limit(1);if(!error)last=data[0]?.id??0}else{const {data,error}=await db.from('yma_changes').select('id,topic').gt('id',last).order('id').limit(500);if(!error)data.forEach(r=>{last=Math.max(last,r.id);add(r.topic)})}}catch{}finally{busy=false}};
  poll();setInterval(poll,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
