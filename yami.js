@@ -1,14 +1,41 @@
 // Yami, the personal assistant, at the bottom right of every app. yma-core.js loads this file; the answers come from api/yami.js.
+// He speaks only Hebrew, in every language of the site.
 // He lives in a shadow root, so the styles and the translation of the page do not touch him. He opens beside the page on a wide screen and over it on a phone.
 (function(){'use strict';if(window.yami)return;window.yami=true;
-const D=document,L=(()=>{try{return localStorage.getItem('ymaLang')}catch{}})(),lang=['en','th'].includes(L)?L:'he',li={he:0,en:1,th:2}[lang],rtl=lang==='he';
-const TX={ask:['שאל את Yami','Ask Yami','ถาม Yami'],sub:['העוזר האישי שלך','Your personal assistant','ผู้ช่วยส่วนตัวของคุณ'],hi:['היי, אני Yami. במה אפשר לעזור?','Hi, I am Yami. How can I help?','สวัสดี ฉันคือ Yami มีอะไรให้ช่วยไหม'],ph:['שאל את Yami…','Ask Yami…','ถาม Yami…'],send:['שלח','Send','ส่ง'],close:['סגירת Yami','Close Yami','ปิด Yami'],fresh:['שיחה חדשה','New chat','เริ่มแชทใหม่'],busy:['Yami בודק בנתונים…','Yami is checking the data…','Yami กำลังตรวจสอบข้อมูล…'],
-to:['אל','To','ถึง'],subj:['נושא','Subject','เรื่อง'],body:['הטיוטה, אפשר לשנות','The draft, you can edit it','ร่าง แก้ไขได้'],copy:['העתקה','Copy','คัดลอก'],copied:['הועתק','Copied','คัดลอกแล้ว'],mail:['פתיחה במייל','Open in mail','เปิดในอีเมล'],note:['Yami לא שולח. אתה שולח בעצמך.','Yami does not send. You send it yourself.','Yami ไม่ส่งเอง คุณเป็นคนส่ง'],
-card:['הבינה המלאכותית של Yami עוד לא הופעלה. מנהל ראשי מפעיל אותה.','The AI of Yami is not on yet. A main admin turns it on.','AI ของ Yami ยังไม่เปิดใช้งาน ผู้ดูแลหลักเป็นผู้เปิด'],limit:['נגמרה מכסת השאלות של היום. אפשר לשאול אותי שוב מחר.','The questions for today are used up. You can ask me again tomorrow.','โควตาคำถามของวันนี้หมดแล้ว ถามใหม่ได้พรุ่งนี้'],auth:['צריך להתחבר מחדש לאתר.','Please sign in again.','กรุณาเข้าสู่ระบบอีกครั้ง'],net:['אין חיבור לאינטרנט. נסה שוב.','No internet connection. Try again.','ไม่มีอินเทอร์เน็ต ลองอีกครั้ง'],err:['לא הצלחתי לענות. נסה שוב בעוד רגע.','I could not answer. Try again in a moment.','ตอบไม่ได้ ลองอีกครั้งในอีกสักครู่']},t=k=>TX[k][li];
-const Q={day:['מה חשוב היום?','What is important today?','วันนี้มีอะไรสำคัญ'],late:['מה באיחור?','What is late?','งานไหนเลยกำหนด'],pack:['כמה נארז היום?','How much was packed today?','วันนี้แพ็คไปเท่าไร'],
-ymawatermelon:['מה יש היום באבטיח?','What is planned today in the watermelon?','วันนี้แตงโมมีงานอะไร'],ymagrape:['אילו ריסוסים עוד לא בוצעו בענבים?','Which grape sprays are not done yet?','องุ่นยังไม่ได้พ่นยาอะไรบ้าง'],ymadate:['אילו עבודות נשארו בתמרים?','Which jobs are left in the dates?','อินทผลัมเหลืองานอะไรบ้าง'],dateseason:['כמה נשאר בהוראות הייצור?','How much is left in the production orders?','ใบสั่งผลิตเหลือเท่าไร'],ymafreeze:['מה יוצא מההקפאה בימים הקרובים?','What leaves the freezer in the coming days?','อะไรจะออกจากห้องแช่แข็งเร็ว ๆ นี้'],ymapack:['כמה פרי עוד לא מוין?','How much fruit is not sorted yet?','ผลไม้ที่ยังไม่คัดมีเท่าไร'],ymareport:['תסכם לי את השבוע','Sum up my week','สรุปสัปดาห์นี้ให้หน่อย'],ymavehicles:['למי נגמר הטסט בחודש הקרוב?','Whose test ends in the coming month?','รถคันไหนต้องตรวจสภาพเดือนหน้า']};
+const D=document;
+const TX={ask:'שאל את Yami',
+sub:'העוזר האישי שלך',
+hi:'היי, אני Yami. במה אפשר לעזור?',
+ph:'שאל את Yami…',
+send:'שלח',
+close:'סגירת Yami',
+fresh:'שיחה חדשה',
+busy:'Yami בודק בנתונים…',
+to:'אל',
+subj:'נושא',
+body:'הטיוטה, אפשר לשנות',
+copy:'העתקה',
+copied:'הועתק',
+mail:'פתיחה במייל',
+note:'Yami לא שולח. אתה שולח בעצמך.',
+card:'הבינה המלאכותית של Yami עוד לא הופעלה. מנהל ראשי מפעיל אותה.',
+limit:'נגמרה מכסת השאלות של היום. אפשר לשאול אותי שוב מחר.',
+auth:'צריך להתחבר מחדש לאתר.',
+net:'אין חיבור לאינטרנט. נסה שוב.',
+err:'לא הצלחתי לענות. נסה שוב בעוד רגע.'},t=k=>TX[k];
+const Q={day:'מה חשוב היום?',
+late:'מה באיחור?',
+pack:'כמה נארז היום?',
+ymawatermelon:'מה יש היום באבטיח?',
+ymagrape:'אילו ריסוסים עוד לא בוצעו בענבים?',
+ymadate:'אילו עבודות נשארו בתמרים?',
+dateseason:'כמה נשאר בהוראות הייצור?',
+ymafreeze:'מה יוצא מההקפאה בימים הקרובים?',
+ymapack:'כמה פרי עוד לא מוין?',
+ymareport:'תסכם לי את השבוע',
+ymavehicles:'למי נגמר הטסט בחודש הקרוב?'};
 const page=(location.pathname.match(/^\/([a-z]+)/)||[])[1]||'',here=()=>{if(page&&page!=='index')return page;const p=D.getElementById('portal');return !p||p.classList.contains('hidden')?'ymawatermelon':'portal'};
-const chips=()=>{const h=here();return [...new Set([Q[h]?h:null,'day',h==='ymatask'||h==='portal'?'late':null,'pack'].filter(Boolean))].map(k=>Q[k][li])};
+const chips=()=>{const h=here();return [...new Set([Q[h]?h:null,'day',h==='ymatask'||h==='portal'?'late':null,'pack'].filter(Boolean))].map(k=>Q[k])};
 const el=(n,c,x)=>{const e=D.createElement(n);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const CSS=`:host{all:initial}*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 #w{font:16px/1.45 Heebo,'Noto Sans Thai',Arial,sans-serif;color:#193324}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #a678d8;outline-offset:2px}
@@ -36,16 +63,16 @@ function draft(d){const b=el('div','d');if(d.to)b.append(el('span','',t('to')+':
  const link=()=>{const u='mailto:?subject='+encodeURIComponent(d.subject||'')+'&body='+encodeURIComponent(d.body);m.href=u;m.hidden=u.length>1900};link();
  c.onclick=async()=>{try{await navigator.clipboard.writeText(d.body)}catch{a.select();D.execCommand('copy')}c.textContent=t('copied');mood('wink');setTimeout(()=>c.textContent=t('copy'),1800)};r.append(c,m);b.append(a,r,el('small','',t('note')));return b}
 function bubble(m){if(m.role==='user')return el('div','u',m.text);const b=el('div','y');b.append(el('div','',m.text));for(const x of m.rows||[]){const r=el('div','r');r.append(el('span','',x.a),el('span','',x.b));b.append(r)}
- if(m.draft)b.append(draft(m.draft));if(m.link&&/^\/[a-z]*(\.html)?(#[a-z/]+)?$/.test(m.link.href)){const a=el('a','',(rtl?'':'→ ')+m.link.name+(rtl?' ←':''));a.href=m.link.href;a.onclick=()=>{if(innerWidth<=820)show(false)};b.append(a)}return b}
+ if(m.draft)b.append(draft(m.draft));if(m.link&&/^\/[a-z]*(\.html)?(#[a-z/]+)?$/.test(m.link.href)){const a=el('a','',m.link.name+' ←');a.href=m.link.href;a.onclick=()=>{if(innerWidth<=820)show(false)};b.append(a)}return b}
 function draw(){const l=$('#l');l.replaceChildren(bubble({role:'assistant',text:t('hi')}),...talk.map(bubble));if(busy)l.append(el('div','w',t('busy')));const q=$('#q');q.replaceChildren(...chips().map(x=>{const b=el('button','',x);b.type='button';b.disabled=busy;b.onclick=()=>ask(x);return b}));q.hidden=talk.length>5&&innerWidth<=820;$('#s').disabled=busy;$('#n').hidden=!talk.length;
  const last=l.lastElementChild;if(last&&talk.length&&!busy)l.scrollTop=Math.max(0,last.offsetTop-l.offsetTop-60);else l.scrollTop=l.scrollHeight}
 // What he said is given back to him as text, so a question may continue the one before it. A question that got no answer is left out
 const past=()=>talk.filter((m,i)=>!m.bad&&!talk[i+1]?.bad).map(m=>({role:m.role,content:m.role==='user'?m.text:[m.text,...(m.rows||[]).map(x=>x.a+': '+x.b),m.draft?.body].filter(Boolean).join('\n')}));
 async function ask(x){x=x.trim();if(!x||busy)return;talk.push({role:'user',text:x});busy=true;draw();mood('think');const c=ctl=new AbortController(),clock=setTimeout(()=>c.abort(),65000);let a;
- try{const k=await token();if(!k)a={bad:'auth'};else{const r=await fetch('/api/yami',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+k},body:JSON.stringify({messages:past().slice(-10),app:here(),lang})}),j=await r.json().catch(()=>({}));a=r.ok&&j.text?j:{bad:['card','auth','limit'].includes(j.error)?j.error:'err'}}}catch(e){a={bad:navigator.onLine===false?'net':'err'}}
+ try{const k=await token();if(!k)a={bad:'auth'};else{const r=await fetch('/api/yami',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+k},body:JSON.stringify({messages:past().slice(-10),app:here()})}),j=await r.json().catch(()=>({}));a=r.ok&&j.text?j:{bad:['card','auth','limit'].includes(j.error)?j.error:'err'}}}catch(e){a={bad:navigator.onLine===false?'net':'err'}}
  clearTimeout(clock);if(ctl!==c)return;busy=false;talk.push(a.bad?{role:'assistant',text:t(a.bad),bad:true}:{role:'assistant',text:a.text,rows:a.rows,link:a.link,draft:a.draft});store();draw();mood(a.bad||a.mood==='unsure'?'oops':a.draft?'happy':'explain')}
 function show(v){$('#p').hidden=!v;$('#f').hidden=v;D.documentElement.classList.toggle('yami-open',v);if(v){mood(busy?'think':talk.length?'listen':'hello');draw();if(innerWidth>820)$('#i').focus()}else $('#f').focus({preventScroll:true})}
-function build(){P=window.yamiPics;const s=el('style');s.id='yamiPage';s.textContent=PAGE;D.head.append(s);host=el('div');host.id='yami';host.setAttribute('translate','no');R=host.attachShadow({mode:'open'});const c=el('style');c.textContent=CSS;const w=el('div');w.id='w';w.dir=rtl?'rtl':'ltr';w.lang=lang;
+function build(){P=window.yamiPics;const s=el('style');s.id='yamiPage';s.textContent=PAGE;D.head.append(s);host=el('div');host.id='yami';host.setAttribute('translate','no');R=host.attachShadow({mode:'open'});const c=el('style');c.textContent=CSS;const w=el('div');w.id='w';w.dir='rtl';w.lang='he';
  w.innerHTML='<button id="f" type="button" dir="ltr"><img alt=""><span></span></button><section id="p" hidden><div class="h"><img alt=""><div><b>Yami</b><small></small></div><button id="n" type="button"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.500 3.500a2.100 2.100 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button><button id="x" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div id="l" aria-live="polite"></div><div class="c"><div id="q"></div><form><input id="i" type="text" maxlength="1000" autocomplete="off" enterkeyhint="send"><button id="s" class="b"></button></form></div></section>';
  R.append(c,w);$('#f img').src=P.hello;$('#f span').textContent=t('ask');$('#f span').dir=w.dir;$('#f').setAttribute('aria-label',t('ask'));$('.h small').textContent=t('sub');$('#p').setAttribute('aria-label','Yami');for(const [i,k] of [['#x','close'],['#n','fresh']]){$(i).title=t(k);$(i).setAttribute('aria-label',t(k))}$('#i').placeholder=t('ph');$('#i').setAttribute('aria-label',t('ph'));$('#s').textContent=t('send');
  $('#f').onclick=()=>show(true);$('#x').onclick=()=>show(false);$('#n').onclick=()=>{ctl=null;busy=false;talk=[];store();draw();mood('hello');$('#i').focus()};$('form').onsubmit=e=>{e.preventDefault();const i=$('#i'),v=i.value;if(busy||!v.trim())return;i.value='';ask(v)};
