@@ -1,9 +1,9 @@
 // Yami, the personal assistant: answers questions about the data of the site, through Cloudflare Workers AI or Vercel AI Gateway.
 // Every number is read with the asking user's own token, so the database gives him only what he may see in the apps themselves.
 // The tools below only read. Yami cannot change a record or send anything: a mail is only a draft that the user sends by himself.
-// OPEN: who may use it. 'admin' while it is being tested, then 'manager' for main admins and managers.
+// OPEN: who may use it. Main admins only while it is being tested. YAMI_OPEN=manager in Vercel opens it to the managers too.
 export const config = { maxDuration: 60 };
-const OPEN = 'admin', MODEL = process.env.YAMI_MODEL?.trim() || 'anthropic/claude-haiku-5.5', STEPS = 6, ROWS = 60;
+const OPEN = process.env.YAMI_OPEN?.trim() === 'manager' ? 'manager' : 'admin', MODEL = process.env.YAMI_MODEL?.trim() || 'anthropic/claude-haiku-5.5', STEPS = 6, ROWS = 60;
 
 const CROP = { melon: 'אבטיח', grape: 'ענבים', date: 'תמרים', mango: 'מנגו' }, PC = { melon: 'm', grape: 'g', date: 'd', mango: 'o' };
 const num = v => Number(v) || 0, sum = (L, f) => Math.round(L.reduce((n, x) => n + num(f(x)), 0) * 100) / 100, trim = s => String(s ?? '').trim();
@@ -66,7 +66,7 @@ async function vehicles(R, a) {
   const L = v.filter(x => !x.deleted_at && (like(x.name, a.name) || like(x.license, a.name))).sort((x, y) => x.sort - y.sort), next = (x, k) => e.filter(y => y.vehicle_id === x.id && !y.deleted_at && y.kind === k).sort((p, q) => cmp(q.done_on || '', p.done_on || '') || cmp(q.created_at, p.created_at))[0]?.next_on || null;
   const row = (x, k) => { const d = next(x, k); return { vehicle: x.name, license: x.license, day: d, days_left: d ? days(t, d) : null }; }, by = (k, f) => L.map(x => row(x, k)).filter(x => x.day && f(x.days_left)).sort((x, y) => x.days_left - y.days_left);
   if (a.name) return cut(L.map(x => ({ vehicle: x.name, license: x.license, test: next(x, 'test') || 'no date in the site', service: next(x, 'service') || 'no date in the site' })));
-  return { within_days: n, vehicles: L.length, tests_late: by('test', d => d < 0), tests_due: by('test', d => d >= 0 && d <= n), tests_without_a_date: L.filter(x => !next(x, 'test')).length, services_late: by('service', d => d < 0), services_due: by('service', d => d >= 0 && d <= n), services_without_a_date: L.filter(x => !next(x, 'service')).length };
+  return { within_days: n, vehicles: L.length, טסט_באיחור: by('test', d => d < 0), טסט_קרוב: by('test', d => d >= 0 && d <= n), כלים_בלי_תאריך_טסט: L.filter(x => !next(x, 'test')).length, טיפול_באיחור: by('service', d => d < 0), טיפול_קרוב: by('service', d => d >= 0 && d <= n), כלים_בלי_תאריך_טיפול: L.filter(x => !next(x, 'service')).length };
 }
 
 const S = (properties = {}, required = []) => ({ type: 'object', properties, required, additionalProperties: false }), T = (description, e) => ({ type: 'string', description, ...(e ? { enum: e } : {}) });
@@ -108,10 +108,10 @@ const TOOLS = {
     return cut(o.filter(x => a.include_finished || !(x.archived || x.st === 2)).map(x => { const d = (x.pallets || []).filter(p => p.st === 2).length, g = x.goal ?? (x.pallets || []).length; return { order: x.no, machine: { big: 'מכונה גדולה', small: 'מכונה קטנה', org: 'אורגני', erel: 'Erel' }[x.board] || x.board, type: t.find(y => y.code === x.type)?.name || x.type, status: ['לא התחיל', 'בעבודה', 'הושלם', 'תקוע'][x.st], pallets_wanted: num(g), pallets_finished: d, pallets_left: Math.max(0, num(g) - d), packaging: x.pack, note: x.note }; }));
   }],
   dates_stock: ['Stock of dates kept for small packages in DateSeason (אגירה), by type, not packed yet.', S({ grower: GR }), async (R, a) => { const [s, t] = await Promise.all([R.all('ds_stock', await R.season('dateseason')), R.all('ds_types', '', '*', 'code')]), L = s.filter(x => !x.packed && like(x.grower, a.grower)), v = l => ({ pallets: l.length, boxes: sum(l, x => x.boxes), kg: sum(l, x => x.kg) }); return { totals: v(L), by_type: tally(L, x => t.find(y => y.code === x.type)?.name || x.type, v) }; }],
-  growers_sorting: ['Sorting of dates by grower this season (מיון מגדלים), in kg: came in, sorted, not sorted, in process, culls, stock, packed, loss.', S({ grower: GR }), async (R, a) => {
+  growers_sorting: ['Sorting of dates by grower this season (מיון מגדלים), in kg, with the captions of the site. משקל פחת is the בררה and what was sorted and is nowhere.', S({ grower: GR }), async (R, a) => {
     const s = await R.season('dateseason'), [pk, pr, st] = await Promise.all([R.rpc('ds_pack'), R.all('ds_proc', s), R.all('ds_stock', s)]), m = new Map(), g = n => { n = trim(n); if (!m.has(n)) m.set(n, { i: 0, s: 0, c: 0, a: 0, p: 0, k: 0 }); return m.get(n); };
     for (const x of pk.growers || []) { const o = g(x.g); for (const k of ['i', 's', 'c', 'a']) o[k] += num(x[k]); } for (const x of pr) if (!x.back) g(x.grower).p += num(x.kg); for (const x of st) if (!x.packed) g(x.grower).k += num(x.kg);
-    return cut([...m].filter(([n]) => like(n, a.grower)).sort((x, y) => cmp(x[0], y[0])).map(([n, o]) => ({ grower: n || 'ללא מגדל', came_in: o.i, sorted: o.s, not_sorted: Math.max(0, o.i - o.s), in_process: o.p, culls: o.c, stock: o.k, packed: o.a, loss: Math.round((o.s - o.p - o.c - o.k - o.a) * 100) / 100 })));
+    return cut([...m].filter(([n]) => like(n, a.grower)).sort((x, y) => cmp(x[0], y[0])).map(([n, o]) => { const w = Math.round((o.s - o.p - o.k - o.a) * 100) / 100, b = o.i || o.s; return { 'מגדל': n || 'ללא מגדל', 'נכנס': o.i, 'מוין': o.s, 'לא מוין': Math.max(0, o.i - o.s), 'בתהליך': o.p, 'בררה': o.c, 'ארוז לאריזות קטנות': o.k, 'ארוז': o.a, 'משקל פחת': w, 'אחוז פחת': b ? Math.round(w / b * 1000) / 10 : 0 }; }));
   }],
   private_orders: ['Private orders of growers (הזמנות פרטיות) that were not taken yet, or all.', S({ grower: GR, include_taken: { type: 'boolean' } }), async (R, a) => cut((await R.all('ds_private', await R.season('dateseason'))).filter(x => (a.include_taken || !x.taken) && like(x.grower, a.grower)).map(x => ({ grower: x.grower, size: x.size, quality: x.quality, packaging: x.pack, quantity: x.qty, ready: x.ready, taken: x.taken, note_no: x.note_no })))],
   freezer: ['Freezer room 29 (הקפאה): pallets inside, how many days, and when each ends its 14-day cycle. Also how many pallets stand in the fridges.', S({ grower: GR }), async (R, a) => {
@@ -127,7 +127,7 @@ const TOOLS = {
     if (now.length) out.jobs_due_today = { total: now.length, by_job: g(now) };
     if (i?.not_sorted_kg) out.fruit_not_sorted_kg = i.not_sorted_kg;
     const c = (f?.rows || []).filter(x => x.cycle_ends <= add(t, 3)); if (c.length) out.freezer_cycles_ending = c;
-    for (const k of ['tests_late', 'tests_due', 'services_late', 'services_due']) if (v?.[k]?.length) out[k] = v[k];
+    for (const k of ['טסט_באיחור', 'טסט_קרוב', 'טיפול_באיחור', 'טיפול_קרוב']) if (v?.[k]?.length) out[k] = v[k];
     const s = (o?.rows || []).filter(x => x.status === 'תקוע'); if (s.length) out.stuck_orders = s;
     return Object.keys(out).length ? out : { nothing: 'nothing needs attention today' };
   }],
@@ -143,16 +143,16 @@ const LINKS = { task: ['YmaTask', '/ymatask.html'], spray: ['YmaTask', '/ymatask
 const ANSWER = { type: 'function', function: { name: 'answer', description: 'The answer that the user sees. Always finish with this.', parameters: S({
   text: T('One or two short sentences. With rows, only the heading or the main number'), rows: { type: 'array', maxItems: 12, description: 'A short list, when it helps', items: S({ a: T('What it is'), b: T('Its value or day') }, ['a', 'b']) }, link: T('The screen with the full data', Object.keys(LINKS)), mood: T('sure when the data answers. unsure when data is missing or the question is unclear', ['sure', 'unsure']),
   draft: S({ to: T('Name of the grower or person'), subject: T('Subject'), body: T('The mail') }, ['subject', 'body']) }, ['text', 'mood']) } };
-const LANG = { he: 'Hebrew', en: 'English', th: 'Thai' }, NAMES = { ymawatermelon: 'YmaWatermelon', ymagrape: 'YmaGrape', ymadate: 'YmaDate', dateseason: 'DateSeason', ymafreeze: 'YmaFreeze', ymapack: 'YmaPack', ymareport: 'YmaReport', ymatask: 'YmaTask', ymavehicles: 'YmaVehicles', portal: 'the start page' };
-const rules = (app, lang) => `You are Yami, the friendly personal assistant inside YMARAZ, the management site of an Israeli farm and packing house: watermelon, grapes, Medjool dates, mango.
-Today is ${today()} (${new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Jerusalem' })}), Israel. The week starts on Sunday. The user is now in ${NAMES[app] || NAMES.portal}. Answer in ${LANG[lang] || LANG.he}, in plain short words.
+const NAMES = { ymawatermelon: 'YmaWatermelon', ymagrape: 'YmaGrape', ymadate: 'YmaDate', dateseason: 'DateSeason', ymafreeze: 'YmaFreeze', ymapack: 'YmaPack', ymareport: 'YmaReport', ymatask: 'YmaTask', ymavehicles: 'YmaVehicles', portal: 'the start page' };
+const rules = app => `You are Yami, the friendly personal assistant inside YMARAZ, the management site of an Israeli farm and packing house: watermelon, grapes, Medjool dates, mango.
+Today is ${today()} (${new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Jerusalem' })}), Israel. The week starts on Sunday. The user is now in ${NAMES[app] || NAMES.portal}. Always write only in Hebrew, in plain short words, also when the question is in another language. Names of apps and materials stay as they are in the data.
 Rules:
 - Every number, name and day about the farm comes from the tools in this turn, never from memory or a guess. Read again for a new question. Use the totals the tools give; do not add up long lists yourself.
 - When nothing was recorded, say so plainly. "No records" is not the same as zero work: say that nothing is written in the site. When a tool says no access, say the user has no permission for that data.
 - For "what is important today" call important_today and give everything it returns, one row for each job, vehicle or subject, with the number of jobs. Do not add other things.
-- An empty list means there is none in that period. Never answer with a day outside the period that was asked. When many records have no date in the site, say how many.
-- טסט is the yearly test of a vehicle. טיפול is its service.
-- A mail about sorting: call growers_sorting first. One grower in it: write the draft for him. More than one and no name was given: ask for which grower.
+- An empty list means there is none in that period. Never answer with a day outside the period that was asked. When asked about a test or a service, also say how many vehicles have no date in the site.
+- טסט is the yearly test of a vehicle and טיפול is its service: two different things. Use the word that the data uses.
+- A mail about sorting: call growers_sorting first. One grower in it: write the draft for him. More than one and no name was given: ask for which grower. In sorting use exactly the captions of the data (נכנס, מוין, בררה, ארוז לאריזות קטנות, משקל פחת), never other words for them. Leave out lines that are 0.
 - Send the answer by calling the answer tool. Never write JSON, asterisks or the names of tools and links in the text.
 - Write days like 31.12. Weights in ק״ג. Show at most 12 rows, the most important first, and say how many more there are.
 - You only read and write drafts. You cannot change data or send anything. If asked to, say so and give the link to the screen where the user can do it. For a mail, message or letter fill draft; write it warmly, with real numbers from the tools, and sign with nothing. The user sends it himself.
@@ -209,7 +209,7 @@ export default async function handler(req, res) {
     const b = req.body || {}, talk = (Array.isArray(b.messages) ? b.messages : []).slice(-10).filter(m => ['user', 'assistant'].includes(m?.role) && typeof m.content === 'string' && m.content.trim()).map(m => ({ role: m.role, content: m.content.slice(0, m.role === 'user' ? 1000 : 2500) }));
     while (talk[0]?.role === 'assistant') talk.shift();
     if (talk.at(-1)?.role !== 'user') return res.status(400).json({ error: 'empty' });
-    const R = reader(url, key, auth), msgs = [{ role: 'system', content: rules(b.app, b.lang) }, ...talk], tools = [...Object.entries(TOOLS).map(([name, [description, parameters]]) => ({ type: 'function', function: { name, description, parameters } })), ANSWER], end = Date.now() + 50000;
+    const R = reader(url, key, auth), msgs = [{ role: 'system', content: rules(b.app) }, ...talk], tools = [...Object.entries(TOOLS).map(([name, [description, parameters]]) => ({ type: 'function', function: { name, description, parameters } })), ANSWER], end = Date.now() + 50000;
 
     for (let i = 0; i < STEPS; i++) {
       const last = i === STEPS - 1 || end - Date.now() < 15000;
