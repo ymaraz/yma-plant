@@ -144,6 +144,27 @@ async function me(url, key, auth) {
   const r = p.ok ? (await p.json())[0] : null; return r && { ...r, ok: r.role === 'admin' || (OPEN === 'manager' && r.role === 'manager') };
 }
 
+// Where the answers come from: Cloudflare Workers AI when its two settings exist in Vercel (a free daily amount, no card), and Vercel AI Gateway otherwise
+function service(req) {
+  const id = process.env.CLOUDFLARE_ACCOUNT_ID?.trim(), cf = process.env.CLOUDFLARE_API_TOKEN?.trim();
+  if (cf && /^[0-9a-f]{32}$/i.test(id || '')) return { cf: true, url: `https://api.cloudflare.com/client/v4/accounts/${id}/ai/v1/chat/completions`, token: cf, model: process.env.YAMI_CF_MODEL?.trim() || '@cf/openai/gpt-oss-120b', more: { reasoning_effort: 'low' } };
+  const token = process.env.AI_GATEWAY_API_KEY?.trim() || req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN;
+  return token ? { url: 'https://ai-gateway.vercel.sh/v1/chat/completions', token, model: MODEL, more: {} } : null;
+}
+// One step of the talk. In the last step only the answer tool is left. A busy service gets one more try
+async function ask(ai, messages, tools, last, end) {
+  let more = ai.more;
+  for (let n = 0; ; n++) {
+    const g = await fetch(ai.url, { method: 'POST', signal: AbortSignal.timeout(Math.max(5000, end - Date.now())), headers: { Authorization: `Bearer ${ai.token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: ai.model, max_tokens: 2500, messages, tools: last ? [ANSWER] : tools, tool_choice: last && !ai.cf ? { type: 'function', function: { name: 'answer' } } : 'auto', ...more }) });
+    if (g.ok) { const message = (await g.json()).choices?.[0]?.message; return message ? { message } : { error: 'busy' }; }
+    const t = (await g.text().catch(() => '')).slice(0, 300); console.error('ai', ai.cf ? 'cloudflare' : 'gateway', g.status, t);
+    if (g.status === 429 && ai.cf && /3036|daily free allocation/i.test(t)) return { error: 'limit' };
+    if ([401, 402, 403].includes(g.status)) return { error: 'card' };
+    if (n || end - Date.now() < 12000) return { error: 'busy' };
+    if (g.status === 400) more = {}; else await new Promise(k => setTimeout(k, 1200));
+  }
+}
+
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (!['GET', 'POST'].includes(req.method)) return res.status(405).json({ error: 'Method not allowed' });
@@ -155,8 +176,8 @@ export default async function handler(req, res) {
     if (!u) return res.status(401).json({ error: 'auth' });
     if (req.method === 'GET') return res.status(200).json({ on: u.ok });
     if (!u.ok) return res.status(403).json({ error: 'closed' });
-    const token = process.env.AI_GATEWAY_API_KEY?.trim() || req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN;
-    if (!token) return res.status(503).json({ error: 'card' });
+    const ai = service(req);
+    if (!ai) return res.status(503).json({ error: 'card' });
 
     const b = req.body || {}, talk = (Array.isArray(b.messages) ? b.messages : []).slice(-10).filter(m => ['user', 'assistant'].includes(m?.role) && typeof m.content === 'string' && m.content.trim()).map(m => ({ role: m.role, content: m.content.slice(0, m.role === 'user' ? 1000 : 2500) }));
     while (talk[0]?.role === 'assistant') talk.shift();
@@ -165,9 +186,9 @@ export default async function handler(req, res) {
 
     for (let i = 0; i < STEPS; i++) {
       const last = i === STEPS - 1 || end - Date.now() < 15000;
-      const g = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', { method: 'POST', signal: AbortSignal.timeout(Math.max(5000, end - Date.now())), headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: MODEL, max_tokens: 2500, messages: msgs, tools, tool_choice: last ? { type: 'function', function: { name: 'answer' } } : 'auto' }) });
-      if (!g.ok) { console.error('gateway', g.status, (await g.text().catch(() => '')).slice(0, 300)); return res.status(502).json({ error: [401, 402, 403].includes(g.status) ? 'card' : 'busy' }); }
-      const m = (await g.json()).choices?.[0]?.message || {}, calls = m.tool_calls || [], parse = c => { try { return JSON.parse(c.function.arguments || '{}'); } catch { return null; } };
+      const g = await ask(ai, msgs, tools, last, end);
+      if (g.error) return res.status(g.error === 'limit' ? 429 : 502).json({ error: g.error });
+      const m = g.message, calls = m.tool_calls || [], parse = c => { try { const v = c.function.arguments; return v && typeof v === 'object' ? v : JSON.parse(v || '{}'); } catch { return null; } };
       const fin = calls.find(c => c.function?.name === 'answer'), a = fin && parse(fin);
       if (a?.text || !calls.length) {
         const x = a || { text: trim(m.content), mood: 'sure' }; if (!x.text) return res.status(502).json({ error: 'busy' });
