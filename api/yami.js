@@ -1,4 +1,4 @@
-// Yami, the personal assistant: answers questions about the data of the site, through Vercel AI Gateway.
+// Yami, the personal assistant: answers questions about the data of the site, through Cloudflare Workers AI or Vercel AI Gateway.
 // Every number is read with the asking user's own token, so the database gives him only what he may see in the apps themselves.
 // The tools below only read. Yami cannot change a record or send anything: a mail is only a draft that the user sends by himself.
 // OPEN: who may use it. 'admin' while it is being tested, then 'manager' for main admins and managers.
@@ -60,6 +60,15 @@ async function pallets(R) {
   });
 }
 
+// Tests and services of vehicles. Late and due are decided here, not by the AI
+async function vehicles(R, a) {
+  const t = today(), n = Math.min(400, Math.max(1, Math.round(num(a.within_days)) || 30)), [v, e] = await Promise.all([R.all('yv_vehicles'), R.all('yv_events')]);
+  const L = v.filter(x => !x.deleted_at && (like(x.name, a.name) || like(x.license, a.name))).sort((x, y) => x.sort - y.sort), next = (x, k) => e.filter(y => y.vehicle_id === x.id && !y.deleted_at && y.kind === k).sort((p, q) => cmp(q.done_on || '', p.done_on || '') || cmp(q.created_at, p.created_at))[0]?.next_on || null;
+  const row = (x, k) => { const d = next(x, k); return { vehicle: x.name, license: x.license, day: d, days_left: d ? days(t, d) : null }; }, by = (k, f) => L.map(x => row(x, k)).filter(x => x.day && f(x.days_left)).sort((x, y) => x.days_left - y.days_left);
+  if (a.name) return cut(L.map(x => ({ vehicle: x.name, license: x.license, test: next(x, 'test') || 'no date in the site', service: next(x, 'service') || 'no date in the site' })));
+  return { within_days: n, vehicles: L.length, tests_late: by('test', d => d < 0), tests_due: by('test', d => d >= 0 && d <= n), tests_without_a_date: L.filter(x => !next(x, 'test')).length, services_late: by('service', d => d < 0), services_due: by('service', d => d >= 0 && d <= n), services_without_a_date: L.filter(x => !next(x, 'service')).length };
+}
+
 const S = (properties = {}, required = []) => ({ type: 'object', properties, required, additionalProperties: false }), T = (description, e) => ({ type: 'string', description, ...(e ? { enum: e } : {}) });
 const DATES = { from: T('First day, YYYY-MM-DD'), to: T('Last day, YYYY-MM-DD') }, CR = T('Crop. Leave out for all', ['melon', 'grape', 'date', 'mango']), GR = T('Part of a grower name');
 const TOOLS = {
@@ -109,9 +118,18 @@ const TOOLS = {
     const t = today(), [f, c, r] = await Promise.all([R.all('ds_freezer', await R.season('ymafreeze')), R.all('ds_cells'), R.all('ds_rooms')]), L = f.filter(x => !x.date_out && like(x.grower, a.grower)).map(x => ({ pallet: x.no, grower: x.grower, in: x.date_in, days_inside: Math.max(0, days(x.date_in, t)), cycle_ends: add(x.date_in, Math.max(1, Math.ceil(Math.max(0, days(x.date_in, t)) / 14)) * 14) })).sort((x, y) => cmp(x.cycle_ends, y.cycle_ends));
     return { inside: L.length, went_out: f.filter(x => x.date_out).length, fridges: r.map(x => ({ room: x.name, pallets: c.filter(y => y.room === x.id).length, places: x.nr * x.nc })), ...cut(L) };
   }],
-  vehicles: ['Vehicles: next test (טסט) and service (טיפול) of each, and which are late or due within 30 days.', S({ name: T('Part of a vehicle name') }), async (R, a) => {
-    const t = today(), [v, e] = await Promise.all([R.all('yv_vehicles'), R.all('yv_events')]);
-    return cut(v.filter(x => !x.deleted_at && (like(x.name, a.name) || like(x.license, a.name))).sort((x, y) => x.sort - y.sort).map(x => { const n = k => { const l = e.filter(y => y.vehicle_id === x.id && !y.deleted_at && y.kind === k).sort((p, q) => cmp(q.done_on || '', p.done_on || '') || cmp(q.created_at, p.created_at))[0]; return !l?.next_on ? null : { day: l.next_on, days_left: days(t, l.next_on) }; }; return { vehicle: x.name, license: x.license, kind: { loader: 'יעה', tractor: 'טרקטור', forklift: 'מלגזה', lift: 'כלי גובה', trailer: 'נגרר' }[x.cat] || x.cat, next_test: n('test'), next_service: n('service') }; }));
+  vehicles: ['Tests (טסט) and services (טיפול) of vehicles. Give within_days for a question about a period, such as 30 for the coming month: the answer lists only what is late or due in it. Give a name for one vehicle.', S({ within_days: { type: 'integer', description: 'How many days ahead. 30 when not said' }, name: T('Part of a vehicle name or licence number') }), async (R, a) => vehicles(R, a)],
+  important_today: ['Everything that needs attention today, in one call: late jobs, jobs due today, fruit not sorted, freezer cycles, vehicles, stuck production orders. Use it for "what is important today".', S(), async R => {
+    const t = today(), safe = async f => { try { return await f(); } catch (e) { if (e.denied) return null; throw e; } };
+    const [J, i, f, v, o] = await Promise.all([jobs(R), safe(() => TOOLS.intake[2](R, {})), safe(() => TOOLS.freezer[2](R, {})), safe(() => vehicles(R, { within_days: 14 })), safe(() => TOOLS.production_orders[2](R, {}))]);
+    const late = J.filter(x => !x.done && x.due && x.due < t), now = J.filter(x => !x.done && x.due === t), g = l => tally(l, x => x.crop + ' · ' + x.job, y => ({ jobs: y.length, plots: [...new Set(y.map(x => x.plot))].slice(0, 12).join(', '), oldest: y.map(x => x.due).sort()[0] })).slice(0, 12), out = {};
+    if (late.length) out.late_jobs = { total: late.length, by_job: g(late) };
+    if (now.length) out.jobs_due_today = { total: now.length, by_job: g(now) };
+    if (i?.not_sorted_kg) out.fruit_not_sorted_kg = i.not_sorted_kg;
+    const c = (f?.rows || []).filter(x => x.cycle_ends <= add(t, 3)); if (c.length) out.freezer_cycles_ending = c;
+    for (const k of ['tests_late', 'tests_due', 'services_late', 'services_due']) if (v?.[k]?.length) out[k] = v[k];
+    const s = (o?.rows || []).filter(x => x.status === 'תקוע'); if (s.length) out.stuck_orders = s;
+    return Object.keys(out).length ? out : { nothing: 'nothing needs attention today' };
   }],
   work_hours: ['Working hours of one month from YmaTime: hours by worker, and who has missing days or missing clock in/out.', S({ month: T('YYYY-MM. Leave out for this month'), worker: T('Part of a worker name') }), async (R, a) => {
     const m = /^\d{4}-(0[1-9]|1[0-2])$/.test(a.month || '') ? a.month : today().slice(0, 7), A = { p_from: m + '-01', p_to: add(add(m + '-28', 4).slice(0, 7) + '-01', -1) }, [d, w, y] = await Promise.all([R.rpc('yt_data', A), R.rpc('yt_people'), R.rpc('yt_days', A)]), nm = i => w.find(x => x.id === i)?.name || 'עובד שנמחק', hr = n => Math.round(n / 60 * 100) / 100;
@@ -131,7 +149,11 @@ Today is ${today()} (${new Date().toLocaleDateString('en-US', { weekday: 'long',
 Rules:
 - Every number, name and day about the farm comes from the tools in this turn, never from memory or a guess. Read again for a new question. Use the totals the tools give; do not add up long lists yourself.
 - When nothing was recorded, say so plainly. "No records" is not the same as zero work: say that nothing is written in the site. When a tool says no access, say the user has no permission for that data.
-- "What is important today" means: jobs late and due today, fruit not sorted, freezer cycles ending within 3 days, tests and services late or within 14 days, stuck production orders. Leave out what is empty.
+- For "what is important today" call important_today and give everything it returns, one row for each job, vehicle or subject, with the number of jobs. Do not add other things.
+- An empty list means there is none in that period. Never answer with a day outside the period that was asked. When many records have no date in the site, say how many.
+- טסט is the yearly test of a vehicle. טיפול is its service.
+- A mail about sorting: call growers_sorting first. One grower in it: write the draft for him. More than one and no name was given: ask for which grower.
+- Send the answer by calling the answer tool. Never write JSON, asterisks or the names of tools and links in the text.
 - Write days like 31.12. Weights in ק״ג. Show at most 12 rows, the most important first, and say how many more there are.
 - You only read and write drafts. You cannot change data or send anything. If asked to, say so and give the link to the screen where the user can do it. For a mail, message or letter fill draft; write it warmly, with real numbers from the tools, and sign with nothing. The user sends it himself.
 - Questions that have nothing to do with the farm or the site: answer in one sentence that you help with YMARAZ.
@@ -147,9 +169,14 @@ async function me(url, key, auth) {
 // Where the answers come from: Cloudflare Workers AI when its two settings exist in Vercel (a free daily amount, no card), and Vercel AI Gateway otherwise
 function service(req) {
   const id = process.env.CLOUDFLARE_ACCOUNT_ID?.trim(), cf = process.env.CLOUDFLARE_API_TOKEN?.trim();
-  if (cf && /^[0-9a-f]{32}$/i.test(id || '')) return { cf: true, url: `https://api.cloudflare.com/client/v4/accounts/${id}/ai/v1/chat/completions`, token: cf, model: process.env.YAMI_CF_MODEL?.trim() || '@cf/openai/gpt-oss-120b', more: { reasoning_effort: 'low' } };
+  if (cf && /^[0-9a-f]{32}$/i.test(id || '')) return { cf: true, url: `https://api.cloudflare.com/client/v4/accounts/${id}/ai/v1/chat/completions`, token: cf, model: process.env.YAMI_CF_MODEL?.trim() || '@cf/openai/gpt-oss-120b', more: { reasoning_effort: 'medium' } };
   const token = process.env.AI_GATEWAY_API_KEY?.trim() || req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN;
   return token ? { url: 'https://ai-gateway.vercel.sh/v1/chat/completions', token, model: MODEL, more: {} } : null;
+}
+// Some models write the answer as text in the shape of the answer tool, without calling it
+function written(v) {
+  const t = trim(v), i = t.indexOf('{'), j = t.lastIndexOf('}'); if (i < 0 || j < i) return null;
+  try { let o = JSON.parse(t.slice(i, j + 1)); o = o.arguments || o.parameters || o; if (typeof o === 'string') o = JSON.parse(o); return typeof o?.text === 'string' && o.text.trim() ? o : null; } catch { return null; }
 }
 // One step of the talk. In the last step only the answer tool is left. A busy service gets one more try
 async function ask(ai, messages, tools, last, end) {
@@ -189,9 +216,9 @@ export default async function handler(req, res) {
       const g = await ask(ai, msgs, tools, last, end);
       if (g.error) return res.status(g.error === 'limit' ? 429 : 502).json({ error: g.error });
       const m = g.message, calls = m.tool_calls || [], parse = c => { try { const v = c.function.arguments; return v && typeof v === 'object' ? v : JSON.parse(v || '{}'); } catch { return null; } };
-      const fin = calls.find(c => c.function?.name === 'answer'), a = fin && parse(fin);
+      const fin = calls.find(c => c.function?.name === 'answer'), a = (fin && parse(fin)) || (calls.length ? null : written(m.content));
       if (a?.text || !calls.length) {
-        const x = a || { text: trim(m.content), mood: 'sure' }; if (!x.text) return res.status(502).json({ error: 'busy' });
+        const x = a || { text: trim(m.content).replace(/\*\*|__|^#+ /gm, ''), mood: 'sure' }; if (!x.text) return res.status(502).json({ error: 'busy' });
         const s = (v, n) => String(v ?? '').slice(0, n), l = LINKS[x.link], d = x.draft?.body ? { to: s(x.draft.to, 120), subject: s(x.draft.subject, 200), body: s(x.draft.body, 4000) } : undefined;
         return res.status(200).json({ text: s(x.text, 1500), rows: (Array.isArray(x.rows) ? x.rows : []).slice(0, 12).map(r => ({ a: s(r?.a, 200), b: s(r?.b, 120) })), link: l && { name: l[0], href: l[1] }, mood: x.mood === 'unsure' ? 'unsure' : 'sure', draft: d });
       }
