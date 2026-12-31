@@ -19,17 +19,33 @@ const bare = v => trim(v).toLowerCase().replace(/["'׳״]/g, ''), who = (v, q) =
 const range = a => { const f = isDay(a.from) ? a.from : null, t = isDay(a.to) ? a.to : null; return { f, t, has: d => (!f || (d || '') >= f) && (!t || (!!d && d <= t)) }; };
 
 // ---- Reading, always as the user
-function reader(url, key, auth) {
-  const h = { apikey: key, Authorization: auth, 'Content-Type': 'application/json' }, seen = new Map();
+// The database gives an empty list, not an error, for data that the user may not see. These are its own permission checks, asked before the read,
+// so that Yami says "no permission" and never "there is none". A main admin sees everything, so nothing is asked for him
+const GATE = {}, gate = (label, fn, args, ...tables) => { for (const t of tables) GATE[t] = { label, fn, args }; };
+gate('עבודות באבטיח', null, null, 'tasks', 'field_activities', 'plantings'); gate('השקיה באבטיח', null, null, 'irrigations');
+gate('עבודות בענבים', 'yg_any', { p_screens: ['yg_home', 'yg_tasks'] }, 'yg_jobs', 'yg_tasks'); gate('השקיה בענבים', 'yg_any', { p_screens: ['yg_irr', 'yg_data'] }, 'yg_irrigations');
+gate('עבודות בתמרים', 'yd_any', { p_screens: ['yd_home', 'yd_tasks', 'yd_data'] }, 'yd_jobs', 'yd_tasks'); gate('השקיה בתמרים', 'yd_any', { p_screens: ['yd_irr', 'yd_data'] }, 'yd_irrigations');
+gate('יומן ריסוסים', 'yk_any', { p_write: false }, 'yk_sprays', 'yk_materials'); gate('כלי רכב', 'yv_ok', { p_edit: false }, 'yv_vehicles', 'yv_events');
+gate('קבלת תוצרת, מיון ראשוני וארגזים', 'pk_see', {}, 'pk_intake', 'pk_sort_notes', 'pk_crates'); gate('משטחים ותעודות', 'yg_any', { p_screens: ['yg_pal', 'yg_note', 'yg_work', 'yg_stock', 'yg_data'] }, 'yg_pallets', 'yg_notes');
+gate('הוראות ייצור', 'ds_any', { p_screens: ['ds_home', 'ds_orders', 'ds_arch'] }, 'ds_orders'); gate('אגירה', 'ds_any', { p_screens: ['ds_home', 'ds_stock', 'ds_sort', 'ds_arch'] }, 'ds_stock'); gate('מיון מגדלים', 'ds_any', { p_screens: ['ds_home', 'ds_proc', 'ds_sort', 'ds_arch'] }, 'ds_proc');
+gate('הזמנות פרטיות', 'ds_any', { p_screens: ['ds_home', 'ds_priv', 'ds_arch'] }, 'ds_private'); gate('הקפאה', 'fz_any', { p_screens: ['fz_home', 'fz_frz', 'fz_arch'] }, 'ds_freezer'); gate('מקררים', 'fz_any', { p_screens: ['fz_home', 'fz_cool'] }, 'ds_cells', 'ds_rooms');
+
+function reader(url, key, auth, user = { role: 'admin' }) {
+  const h = { apikey: key, Authorization: auth, 'Content-Type': 'application/json' }, seen = new Map(), no = new Set(), asked = new Map();
   const bad = r => { const e = new Error('read'); e.denied = [401, 403].includes(r.status); throw e; };
+  const may = async t => {
+    const g = GATE[t]; if (!g || user.role === 'admin') return;
+    const k = g.fn + JSON.stringify(g.args); if (!asked.has(k)) asked.set(k, g.fn ? rpc(g.fn, g.args) : Promise.resolve(!user.packing_only && String(user.perms?.ymawatermelon?.v) !== 'false'));
+    if (await asked.get(k) !== true) { no.add(g.label); const e = new Error('read'); e.denied = true; throw e; }
+  };
   const all = (t, q = '', cols = '*', order = 'id') => {
     const k = t + q + cols; if (seen.has(k)) return seen.get(k);
-    const p = (async () => { const out = []; for (let i = 0; i < 20000; i += 1000) { const r = await fetch(`${url}/rest/v1/${t}?select=${encodeURIComponent(cols)}${q}&order=${order}&limit=1000&offset=${i}`, { headers: h }); if (!r.ok) bad(r); const a = await r.json(); out.push(...a); if (a.length < 1000) break; } return out; })();
+    const p = (async () => { await may(t); const out = []; for (let i = 0; i < 20000; i += 1000) { const r = await fetch(`${url}/rest/v1/${t}?select=${encodeURIComponent(cols)}${q}&order=${order}&limit=1000&offset=${i}`, { headers: h }); if (!r.ok) bad(r); const a = await r.json(); out.push(...a); if (a.length < 1000) break; } return out; })();
     seen.set(k, p); return p;
   };
   const rpc = async (n, b = {}) => { const r = await fetch(`${url}/rest/v1/rpc/${n}`, { method: 'POST', headers: h, body: JSON.stringify(b) }); if (!r.ok) bad(r); return r.json(); };
   const season = async app => { const s = (await all('yma_seasons', '', '*', 'app')).find(x => x.app === app)?.season; return s ? `&season=eq.${s}` : ''; };
-  return { all, rpc, season };
+  return { all, rpc, season, no };
 }
 
 // ---- The field jobs of the three crops, by the rules of YmaTask
@@ -132,7 +148,7 @@ const TOOLS = {
     const c = (f?.rows || []).filter(x => x.cycle_ends <= add(t, 3)); if (c.length) out.freezer_cycles_ending = c;
     for (const k of ['טסט_באיחור', 'טסט_קרוב', 'טיפול_באיחור', 'טיפול_קרוב']) if (v?.[k]?.length) out[k] = v[k];
     const s = (o?.rows || []).filter(x => x.status === 'תקוע'); if (s.length) out.stuck_orders = s;
-    return Object.keys(out).length ? out : { nothing: 'nothing needs attention today' };
+    return Object.keys(out).length ? out : { nothing: 'nothing needs attention today in what the user may see' };
   }],
   work_hours: ['Working hours of one month from YmaTime: hours by worker, and who has missing days or missing clock in/out.', S({ month: T('YYYY-MM. Leave out for this month'), worker: T('Part of a worker name') }), async (R, a) => {
     const m = /^\d{4}-(0[1-9]|1[0-2])$/.test(a.month || '') ? a.month : today().slice(0, 7), A = { p_from: m + '-01', p_to: add(add(m + '-28', 4).slice(0, 7) + '-01', -1) }, [d, w, y] = await Promise.all([R.rpc('yt_data', A), R.rpc('yt_people'), R.rpc('yt_days', A)]), nm = i => w.find(x => x.id === i)?.name || 'עובד שנמחק', hr = n => Math.round(n / 60 * 100) / 100;
@@ -151,7 +167,7 @@ const rules = app => `You are Yami, the friendly personal assistant inside YMARA
 Today is ${today()} (${new Date().toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Asia/Jerusalem' })}), Israel. The week starts on Sunday. The user is now in ${NAMES[app] || NAMES.portal}. Always write only in Hebrew, in plain short words, also when the question is in another language. Names of apps and materials stay as they are in the data.
 Rules:
 - Every number, name and day about the farm comes from the tools in this turn, never from memory or a guess. Read again for a new question. Use the totals the tools give; do not add up long lists yourself.
-- When nothing was recorded, say so plainly. "No records" is not the same as zero work: say that nothing is written in the site. When a tool says no access, say the user has no permission for that data.
+- When nothing was recorded, say so plainly. "No records" is not the same as zero work: say that nothing is written in the site. When a tool says no access, say the user has no permission for that data. With user_has_no_permission_for: never say there are none of those; add in a few words that the user has no permission for them, when the question is about them.
 - For "what is important today" call important_today and give everything it returns, one row for each job, vehicle or subject, with the number of jobs. Do not add other things.
 - An empty list means there is none in that period. Never answer with a day outside the period that was asked. When asked about a test or a service, also say how many vehicles have no date in the site, and which ones of that kind passed their day and were not marked as done.
 - טסט is the yearly test of a vehicle and טיפול is its service: two different things. Use the word that the data uses.
@@ -165,7 +181,7 @@ Rules:
 
 async function me(url, key, auth) {
   const u = await fetch(`${url}/auth/v1/user`, { headers: { apikey: key, Authorization: auth } }); if (!u.ok) return null;
-  const id = (await u.json()).id, p = await fetch(`${url}/rest/v1/profiles?id=eq.${encodeURIComponent(id)}&select=role,first_setup`, { headers: { apikey: key, Authorization: auth } });
+  const id = (await u.json()).id, p = await fetch(`${url}/rest/v1/profiles?id=eq.${encodeURIComponent(id)}&select=role,first_setup,packing_only,perms`, { headers: { apikey: key, Authorization: auth } });
   const r = p.ok ? (await p.json())[0] : null; return r && { ...r, ok: r.role === 'admin' || (OPEN === 'manager' && r.role === 'manager') };
 }
 
@@ -212,7 +228,7 @@ export default async function handler(req, res) {
     const b = req.body || {}, talk = (Array.isArray(b.messages) ? b.messages : []).slice(-10).filter(m => ['user', 'assistant'].includes(m?.role) && typeof m.content === 'string' && m.content.trim()).map(m => ({ role: m.role, content: m.content.slice(0, m.role === 'user' ? 1000 : 2500) }));
     while (talk[0]?.role === 'assistant') talk.shift();
     if (talk.at(-1)?.role !== 'user') return res.status(400).json({ error: 'empty' });
-    const R = reader(url, key, auth), msgs = [{ role: 'system', content: rules(b.app) }, ...talk], tools = [...Object.entries(TOOLS).map(([name, [description, parameters]]) => ({ type: 'function', function: { name, description, parameters } })), ANSWER], end = Date.now() + 50000;
+    const R = reader(url, key, auth, u), msgs = [{ role: 'system', content: rules(b.app) }, ...talk], tools = [...Object.entries(TOOLS).map(([name, [description, parameters]]) => ({ type: 'function', function: { name, description, parameters } })), ANSWER], end = Date.now() + 50000;
 
     for (let i = 0; i < STEPS; i++) {
       const last = i === STEPS - 1 || end - Date.now() < 15000;
@@ -228,7 +244,7 @@ export default async function handler(req, res) {
       msgs.push({ role: 'assistant', content: m.content || '', tool_calls: calls });
       msgs.push(...await Promise.all(calls.slice(0, 8).map(async c => {
         const t = Object.hasOwn(TOOLS, c.function?.name) ? TOOLS[c.function.name] : null, p = parse(c); let out;
-        try { out = t && p ? await t[2](R, p) : { error: 'bad call' }; } catch (e) { if (!e.denied) console.error('tool', c.function?.name, e.name, e.message); out = { error: e.denied ? 'no access' : 'could not read, try once more' }; }
+        try { out = t && p ? await t[2](R, p) : { error: 'bad call' }; if (R.no.size) out = { ...(Array.isArray(out) ? { rows: out } : out), user_has_no_permission_for: [...R.no] }; } catch (e) { if (!e.denied) console.error('tool', c.function?.name, e.name, e.message); out = { error: e.denied ? 'no access: the user has no permission for this data' + (R.no.size ? ' (' + [...R.no].join(', ') + ')' : '') : 'could not read, try once more' }; }
         return { role: 'tool', tool_call_id: c.id, content: JSON.stringify(out).slice(0, 24000) };
       })), ...calls.slice(8).map(c => ({ role: 'tool', tool_call_id: c.id, content: '{"error":"too many calls at once"}' })));
     }
