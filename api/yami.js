@@ -1,9 +1,9 @@
 // Yami, the personal assistant: answers questions about the data of the site, through Cloudflare Workers AI or Vercel AI Gateway.
 // Every number is read with the asking user's own token, so the database gives him only what he may see in the apps themselves.
 // The tools below only read. Yami cannot change a record or send anything: a mail is only a draft that the user sends by himself.
-// OPEN: who may use it. Main admins only while it is being tested. YAMI_OPEN=manager in Vercel opens it to the managers too.
+// Who may use him: main admins, managers unless he was closed for them, and any user he was opened for (Yami in the permissions screen, yma-perms.js).
 export const config = { maxDuration: 60 };
-const OPEN = process.env.YAMI_OPEN?.trim() === 'manager' ? 'manager' : 'admin', MODEL = process.env.YAMI_MODEL?.trim() || 'anthropic/claude-haiku-5.5', STEPS = 6, ROWS = 60;
+const MODEL = process.env.YAMI_MODEL?.trim() || 'anthropic/claude-haiku-5.5', STEPS = 6, ROWS = 60;
 
 const CROP = { melon: 'אבטיח', grape: 'ענבים', date: 'תמרים', mango: 'מנגו' }, PC = { melon: 'm', grape: 'g', date: 'd', mango: 'o' };
 const num = v => Number(v) || 0, sum = (L, f) => Math.round(L.reduce((n, x) => n + num(f(x)), 0) * 100) / 100, trim = s => String(s ?? '').trim();
@@ -182,7 +182,7 @@ Rules:
 async function me(url, key, auth) {
   const u = await fetch(`${url}/auth/v1/user`, { headers: { apikey: key, Authorization: auth } }); if (!u.ok) return null;
   const id = (await u.json()).id, p = await fetch(`${url}/rest/v1/profiles?id=eq.${encodeURIComponent(id)}&select=role,first_setup,packing_only,perms`, { headers: { apikey: key, Authorization: auth } });
-  const r = p.ok ? (await p.json())[0] : null; return r && { ...r, ok: r.role === 'admin' || (OPEN === 'manager' && r.role === 'manager') };
+  const r = p.ok ? (await p.json())[0] : null; return r && { ...r, ok: r.role === 'admin' || (r.role === 'manager' ? r.perms?.yami?.v !== false : r.perms?.yami?.v === true) };
 }
 
 // Where the answers come from: Cloudflare Workers AI when its two settings exist in Vercel (a free daily amount, no card), and Vercel AI Gateway otherwise
