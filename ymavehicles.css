@@ -20,3 +20,4 @@ nav .gp a small,nav .gp button small{margin-inline-start:auto;padding:0;color:va
 @media(max-width:820px){nav .gp{flex:none;min-width:max-content}nav .gp a,nav .gp button{width:auto;white-space:nowrap}nav .gp>small{display:none}}
 @media(min-width:821px){.brand{padding:0 14px;gap:6px}.brand b{font-size:16px;white-space:nowrap}}
 @media print{.vb{display:none}.vt>div,.vp{print-color-adjust:exact;-webkit-print-color-adjust:exact}.vr{break-inside:avoid}}
+.vy{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.vy [aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:700}

@@ -100,7 +100,14 @@
 צריך לרשום את סוג הפילטר|Write the filter type|กรอกประเภทไส้กรอง
 תאריך ביצוע|Date done|วันที่ทำ
 המועד הבא|Next date|วันครั้งถัดไป
-המועד הבא מתמלא לשנה קדימה, ואפשר לשנות אותו.|The next date is filled in for a year ahead, and can be changed.|วันครั้งถัดไปกรอกไว้หนึ่งปีข้างหน้าและแก้ไขได้
+המועד הבא בעוד|Next date in|ครั้งถัดไปในอีก
+שנה|1 year|1 ปี
+שנתיים|2 years|2 ปี
+3 שנים|3 years|3 ปี
+4 שנים|4 years|4 ปี
+בלי תאריך ביצוע|No date done|ไม่มีวันที่ทำ
+צריך למלא לפחות תאריך אחד|Fill in at least one date|กรอกอย่างน้อยหนึ่งวันที่
+אפשר לבחור כל תאריך. אם לא ידוע מתי בוצע, מוחקים את תאריך הביצוע וממלאים רק את המועד הבא.|Any date can be chosen. If the date done is not known, clear it and fill in only the next date.|เลือกวันที่ใดก็ได้ ถ้าไม่ทราบวันที่ทำ ให้ลบออกแล้วกรอกเฉพาะวันครั้งถัดไป
 המועד הבא צריך להיות אחרי תאריך הביצוע|The next date must be after the date done|วันครั้งถัดไปต้องหลังวันที่ทำ
 התאריך לא תקין|The date is not valid|วันที่ไม่ถูกต้อง
 הערה|Note|หมายเหตุ
