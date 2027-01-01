@@ -20,7 +20,7 @@ const cmp=(a,b)=>String(a).localeCompare(String(b),'he',{numeric:true}),K=v=>`<b
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(new Date()),fmt=s=>s?s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4):'',gap=d=>Math.round((Date.parse(d)-Date.parse(today()))/864e5);
 const year=s=>{const [y,m,d]=s.split('-');return (+y+1)+'-'+m+'-'+(m==='02'&&d==='29'?'28':d)};
 
-const CAT={loader:'יעה',tractor:'טרקטורים',forklift:'מלגזות',lift:'כלי גובה',trailer:'נגררים'},KIND={test:'טסט',service:'טיפול'},KINDS=['test','service'];
+const CAT={loader:'יעה',tractor:'טרקטורים',forklift:'מלגזות',lift:'כלי גובה',trailer:'נגררים',car:'רכבים'},KIND={test:'טסט',service:'טיפול'},KINDS=['test','service'];
 const FT=['שמן מנוע','אוויר חיצוני','אוויר פנימי','הידראולי החזרה','הידראולי לחץ','דלק','דלק מקדים'];
 const COL=[['name','שם'],['license',"מס' רישוי"],['tool_no',"מס' כלי"],['owner','אחראי'],['company','חברה'],['model','דגם'],['chassis',"מס' שילדה"],['engine',"מס' מנוע"],['engine_model','דגם מנוע'],['vehicle_no',"מס' רכב"]],TXT=['name','owner'];
 const show=(k,v)=>!v?'-':TXT.includes(k)?esc(v):K(v);
