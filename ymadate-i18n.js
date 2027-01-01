@@ -27,6 +27,7 @@
 נחל דרום|Stream south|ลำธารใต้
 דונם|Dunam|ดูนัม
 שנה הבאה|Next year|ปีหน้า
+לביצוע השנה|To do this year|ต้องทำปีนี้
 נדחו לשנה הבאה|Put off to next year|เลื่อนไปปีหน้า
 גרם|g|กรัม
 גרם לעץ|g per tree|กรัมต่อต้น
